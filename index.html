@@ -3,1317 +3,380 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ | CSC Centre - PAN, Ayushman, PM Kisan & All Online Services</title>
-<meta name="description" content="શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ - પાનકાર્ડ ₹150, આયુષ્માન કાર્ડ, PM કિસાન KYC ₹50, ઈ-નિર્માણ, PF, આવકનો દાખલો, 8-અ/7-12 ઉતારો PDF, PVC કાર્ડ પ્રિન્ટિંગ - All India Delivery. Mobile/WhatsApp: 8511566026">
+<title>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ | PVC કાર્ડ પ્રિન્ટિંગ - All India Courier</title>
+<meta name="description" content="શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ, કોસમાડી અંકલેશ્વર - બધા PVC કાર્ડ પ્રિન્ટિંગ ₹150, પેમેન્ટ પછી ઓલ ઇન્ડિયા કુરિયર. WhatsApp: 8511566026">
 <style>
-:root{
-  --primary:#12263a; --primary2:#1b3a5c; --accent:#ff7a18; --accent2:#ffb020;
-  --green:#149a4b; --green-d:#0e7a3b; --bg:#f3f6fa; --white:#fff;
-  --text:#1e293b; --muted:#5b6b7f; --line:#e2e8f0; --radius:18px;
-  --shadow:0 12px 32px rgba(18,38,58,.12);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+:root{--primary:#12263a;--primary2:#1b3a5c;--accent:#ff7a18;--accent2:#ffb020;--green:#149a4b;--green-d:#0e7a3b;--bg:#f3f6fa;--white:#fff;--text:#1e293b;--muted:#5b6b7f;--line:#e2e8f0;--radius:18px;--shadow:0 12px 32px rgba(18,38,58,.12)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:"Segoe UI","Nirmala UI","Noto Sans Gujarati",system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
-a{text-decoration:none;color:inherit}
-img{max-width:100%}
-.container{width:min(1180px,92%);margin:0 auto}
-
-/* TOPBAR */
+a{text-decoration:none;color:inherit}.container{width:min(1180px,92%);margin:0 auto}
 .topbar{background:var(--primary);color:#cbd9e8;font-size:.86rem;padding:9px 0}
-.topbar .container{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
-.topbar a{color:#fff;font-weight:700}
-.topbar a:hover{color:var(--accent2)}
-
-/* NAVBAR */
+.topbar .container{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}.topbar a{color:#fff;font-weight:700}
 header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);box-shadow:0 2px 18px rgba(0,0,0,.09)}
 .nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;position:relative}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-icon{width:54px;height:54px;flex:0 0 54px;border-radius:15px;background:linear-gradient(135deg,var(--accent),#e3540a);display:grid;place-items:center;color:#fff;font-weight:900;font-size:1rem;text-align:center;line-height:1.15;box-shadow:var(--shadow)}
-.logo-text strong{display:block;font-size:1.05rem;line-height:1.2;color:var(--primary)}
-.logo-text span{font-size:.74rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
-nav{display:flex;align-items:center;gap:4px}
-nav a{padding:10px 13px;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--primary);transition:.2s;white-space:nowrap}
-nav a:hover,nav a.active{background:var(--primary);color:#fff}
-nav a.nav-cta{background:var(--green);color:#fff!important;margin-left:6px}
-nav a.nav-cta:hover{background:var(--green-d)}
+.logo{display:flex;align-items:center;gap:12px}.logo-icon{width:54px;height:54px;flex:0 0 54px;border-radius:15px;background:linear-gradient(135deg,var(--accent),#e3540a);display:grid;place-items:center;color:#fff;font-weight:900;font-size:1rem;text-align:center;line-height:1.15}
+.logo-text strong{display:block;font-size:1.05rem;line-height:1.2;color:var(--primary)}.logo-text span{font-size:.74rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+nav{display:flex;align-items:center;gap:4px}nav a{padding:10px 13px;border-radius:999px;font-weight:700;font-size:.92rem;color:var(--primary);white-space:nowrap}
+nav a:hover,nav a.active{background:var(--primary);color:#fff}nav a.nav-cta{background:var(--green);color:#fff!important;margin-left:6px}
 .hamburger{display:none;border:0;background:var(--primary);color:#fff;width:46px;height:46px;border-radius:12px;font-size:1.3rem;cursor:pointer;place-items:center}
-
-/* HERO */
 .hero{background:linear-gradient(130deg,var(--primary) 0%,var(--primary2) 60%,#7a3a08 135%);color:#fff;padding:60px 0 52px}
 .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:42px;align-items:center}
 .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);padding:8px 15px;border-radius:999px;font-size:.84rem;font-weight:700;margin-bottom:20px}
 .dot{width:9px;height:9px;background:#4ade80;border-radius:50%;box-shadow:0 0 0 5px rgba(74,222,128,.18)}
-.hero h1{font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.18;margin-bottom:14px}
-.hero h1 span{color:var(--accent2)}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.18;margin-bottom:14px}.hero h1 span{color:var(--accent2)}
 .hero .sub{color:#d7e5f2;max-width:640px;font-size:1.03rem;margin-bottom:24px}
 .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;border:0;cursor:pointer;transition:.2s;font-size:.95rem;font-family:inherit}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--accent2);color:#111827}
-.btn-wa{background:#22c55e;color:#fff}
-.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
-.btn-outline:hover{background:#fff;color:var(--primary)}
-.btn-dark{background:var(--primary);color:#fff}
-.btn-green{background:var(--green);color:#fff;width:100%}
-.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:32px}
-.hero-stats div strong{display:block;font-size:1.3rem}
-.hero-stats div span{font-size:.82rem;color:#a9c4dd}
-
-/* PROFILE CARD */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:800;border:0;cursor:pointer;font-size:.95rem;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}.btn-primary{background:var(--accent2);color:#111827}.btn-wa{background:#22c55e;color:#fff}
+.btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}.btn-green{background:var(--green);color:#fff;width:100%}
+.hero-stats{display:flex;gap:30px;flex-wrap:wrap;margin-top:32px}.hero-stats div strong{display:block;font-size:1.3rem}.hero-stats div span{font-size:.82rem;color:#a9c4dd}
 .profile-card{background:#fff;color:var(--text);border-radius:24px;padding:24px 22px;box-shadow:0 24px 50px rgba(0,0,0,.28);text-align:center}
-/* EDIT: Photo બદલવા માટે નીચેના .photo-placeholder div ને આ img થી બદલો:
-   <img src="your-photo.jpg" alt="Your Photo" style="width:170px;height:170px;border-radius:50%;object-fit:cover;border:4px solid #e2e8f0;"> */
 .photo-placeholder{width:170px;height:170px;margin:4px auto 16px;border-radius:50%;background:linear-gradient(135deg,#ffe8d1,#d6f5e3);border:4px dashed #94a3b8;display:grid;place-items:center;color:var(--primary)}
-.photo-placeholder .initials{font-size:2.5rem;font-weight:900;line-height:1}
-.photo-placeholder small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
-.profile-card h3{color:var(--primary);font-size:1.28rem}
-.profile-card .role{color:var(--muted);font-size:.92rem}
-.rating{color:#f59e0b;font-weight:800;margin:8px 0 4px;font-size:.95rem}
-.profile-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.profile-links a{padding:12px 8px;border-radius:12px;font-weight:800;font-size:.9rem;color:#fff}
-.call-btn{background:var(--primary)} .whatsapp-btn{background:#22c55e}
-.mail-line{margin-top:12px;font-size:.88rem;color:var(--muted)}
-.mail-line a{color:var(--primary);font-weight:700}
-
-/* PAGES */
-.page{display:none;padding:52px 0 16px}
-.page.active{display:block;animation:fade .35s ease}
+.photo-placeholder .initials{font-size:2.2rem;font-weight:900;line-height:1.1}.photo-placeholder small{display:block;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.profile-card h3{color:var(--primary);font-size:1.25rem}.profile-card .role{color:var(--muted);font-size:.92rem}
+.rating{color:#f59e0b;font-weight:800;margin:8px 0 4px}
+.profile-links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.profile-links a{padding:12px 8px;border-radius:12px;font-weight:800;font-size:.9rem;color:#fff}
+.call-btn{background:var(--primary)}.whatsapp-btn{background:#22c55e}.mail-line{margin-top:12px;font-size:.88rem;color:var(--muted)}.mail-line a{color:var(--primary);font-weight:700}
+.page{display:none;padding:52px 0 16px}.page.active{display:block;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.section-head{text-align:center;max-width:740px;margin:0 auto 32px}
-.section-head .tag{display:inline-block;background:#ffe8d1;color:#9a4a08;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:12px}
-.section-head h2{font-size:clamp(1.65rem,3vw,2.25rem);color:var(--primary);margin-bottom:10px}
-.section-head p{color:var(--muted)}
-
-/* SEARCH + FILTERS */
+.section-head{text-align:center;max-width:760px;margin:0 auto 32px}.section-head .tag{display:inline-block;background:#ffe8d1;color:#9a4a08;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:12px}
+.section-head h2{font-size:clamp(1.65rem,3vw,2.25rem);color:var(--primary);margin-bottom:10px}.section-head p{color:var(--muted)}
 .search-box{max-width:640px;margin:0 auto 18px;display:flex;background:#fff;border:2px solid var(--line);border-radius:999px;overflow:hidden;box-shadow:var(--shadow)}
-.search-box input{flex:1;border:0;outline:0;padding:15px 20px;font-size:1rem;min-width:0;font-family:inherit}
-.search-box button{border:0;background:var(--primary);color:#fff;padding:0 22px;font-weight:800;cursor:pointer;font-family:inherit}
-.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}
-.chip{border:2px solid var(--line);background:#fff;color:var(--primary);padding:9px 18px;border-radius:999px;font-weight:800;font-size:.9rem;cursor:pointer;font-family:inherit;transition:.2s}
-.chip:hover{border-color:var(--accent)}
-.chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.no-result{display:none;text-align:center;color:var(--muted);padding:36px 10px;font-size:1.05rem}
-
-/* CARDS */
+.search-box input{flex:1;border:0;outline:0;padding:15px 20px;font-size:1rem;min-width:0;font-family:inherit}.search-box button{border:0;background:var(--primary);color:#fff;padding:0 22px;font-weight:800;cursor:pointer;font-family:inherit}
+.chips{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:28px}.chip{border:2px solid var(--line);background:#fff;color:var(--primary);padding:9px 18px;border-radius:999px;font-weight:800;font-size:.9rem;cursor:pointer;font-family:inherit}.chip.active{background:var(--primary);color:#fff}
+.no-result{display:none;text-align:center;color:var(--muted);padding:36px 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 6px 20px rgba(18,38,58,.05);transition:.2s;display:flex;flex-direction:column}
-.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#ffd9b3}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 6px 20px rgba(18,38,58,.05);display:flex;flex-direction:column}.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 .icon{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;margin-bottom:14px;background:#fff3e6}
-.card h3{color:var(--primary);font-size:1.07rem;margin-bottom:4px}
-.card .en{color:var(--muted);font-size:.83rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
-.card p{color:var(--muted);font-size:.93rem}
-details{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
-details summary{cursor:pointer;font-weight:800;color:var(--accent);font-size:.9rem;list-style:none}
-details summary::-webkit-details-marker{display:none}
-details summary:hover{text-decoration:underline}
-details summary::after{content:" ▾";color:var(--muted)}
-details[open] summary::after{content:" ▴"}
-details ul{list-style:none;margin-top:8px}
-details ul li{font-size:.9rem;color:#334155;padding:4px 0 4px 20px;position:relative}
-details ul li::before{content:"•";position:absolute;left:6px;color:var(--accent);font-weight:900}
-.card-foot{margin-top:auto;padding-top:16px}
-.charge-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.card h3{color:var(--primary);font-size:1.07rem;margin-bottom:4px}.card .en{color:var(--muted);font-size:.83rem;font-weight:700;text-transform:uppercase;margin-bottom:8px}.card p{color:var(--muted);font-size:.93rem}
+details{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}details summary{cursor:pointer;font-weight:800;color:var(--accent);font-size:.9rem;list-style:none}details ul{list-style:none;margin-top:8px}details ul li{font-size:.9rem;color:#334155;padding:4px 0 4px 20px;position:relative}details ul li::before{content:"•";position:absolute;left:6px;color:var(--accent);font-weight:900}
+.card-foot{margin-top:auto;padding-top:16px}.charge-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .charge{display:inline-block;background:#e7f8ee;color:#116b35;font-size:.85rem;font-weight:800;padding:6px 12px;border-radius:999px;border:1px solid #bfe9cf}
-.charge small{font-weight:600;color:#4b7a5e}
-.wa-btn{display:inline-flex;align-items:center;gap:6px;background:#22c55e;color:#fff;font-weight:800;font-size:.88rem;padding:9px 16px;border-radius:999px;transition:.2s}
-.wa-btn:hover{background:var(--green-d)}
-.card-link{display:inline-flex;margin-top:6px;color:var(--accent);font-weight:800;font-size:.92rem}
-.card-link:hover{text-decoration:underline}
-.amount{display:inline-block;background:#fff3e6;color:#9a4a08;font-size:.85rem;font-weight:800;padding:6px 12px;border-radius:999px;border:1px solid #ffdfc2;margin-top:8px}
-.book-btn{display:inline-flex;align-items:center;gap:6px;background:var(--primary);color:#fff;font-weight:800;font-size:.88rem;padding:9px 16px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;transition:.2s}
-.book-btn:hover{background:var(--accent)}
-.mini-book{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#fff7ed;color:#9a4a08;border:1.5px solid #fed7aa;font-weight:800;font-size:.85rem;padding:8px 14px;border-radius:999px;cursor:pointer;font-family:inherit;transition:.2s}
-.mini-book:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-
-/* STEPS / PANELS */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-bottom:8px}
-.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center}
-.step .num{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:1.3rem;font-weight:900}
-.step h3{color:var(--primary);margin-bottom:8px}
-.step p{color:var(--muted);font-size:.93rem}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:26px}
-.panel{background:#fff;border-radius:var(--radius);border:1px solid var(--line);padding:26px;box-shadow:0 6px 20px rgba(18,38,58,.05)}
-.panel h3{color:var(--primary);margin-bottom:14px}
-.check-list{list-style:none}
-.check-list li{padding:9px 0 9px 30px;position:relative;color:#334155;border-bottom:1px solid #f1f5f9;font-size:.95rem}
-.check-list li:last-child{border:0}
-.check-list li::before{content:"✓";position:absolute;left:0;top:9px;width:21px;height:21px;border-radius:50%;background:#dcfce7;color:#15803d;display:grid;place-items:center;font-size:.78rem;font-weight:900}
+.amount{display:inline-block;background:#fff3e6;color:#9a4a08;font-size:.85rem;font-weight:800;padding:6px 12px;border-radius:999px;border:1px solid #ffdfc2}
+.wa-btn{display:inline-flex;align-items:center;gap:6px;background:#22c55e;color:#fff;font-weight:800;font-size:.88rem;padding:9px 16px;border-radius:999px;border:0;cursor:pointer;font-family:inherit}
+.order-btn{display:inline-flex;align-items:center;gap:6px;background:var(--primary);color:#fff;font-weight:800;font-size:.88rem;padding:9px 16px;border-radius:999px;border:0;cursor:pointer;font-family:inherit}.order-btn:hover{background:var(--accent)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center}
+.step .num{width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:1.3rem;font-weight:900}.step h3{color:var(--primary);margin-bottom:8px}.step p{color:var(--muted);font-size:.93rem}
+.panel{background:#fff;border-radius:var(--radius);border:1px solid var(--line);padding:26px}.panel h3{color:var(--primary);margin-bottom:14px}
+.check-list{list-style:none}.check-list li{padding:9px 0 9px 30px;position:relative;color:#334155;border-bottom:1px solid #f1f5f9;font-size:.95rem}.check-list li::before{content:"✓";position:absolute;left:0;top:9px;width:21px;height:21px;border-radius:50%;background:#dcfce7;color:#15803d;display:grid;place-items:center;font-size:.78rem;font-weight:900}
 .notice{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:var(--radius);padding:18px 22px;margin-top:24px;font-size:.94rem}
-.notice strong{color:#9a3412}
-.tag-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.tag-chips span{background:#eef4fb;color:var(--primary);font-weight:700;font-size:.85rem;padding:7px 13px;border-radius:999px}
-
-/* TABLE */
-.table-wrap{overflow-x:auto;background:#fff;border-radius:var(--radius);border:1px solid var(--line);box-shadow:0 6px 20px rgba(18,38,58,.05);margin-top:24px}
-table{width:100%;border-collapse:collapse;min-width:620px}
-th{background:var(--primary);color:#fff;text-align:left;padding:15px 18px;font-size:.93rem}
-td{padding:14px 18px;border-bottom:1px solid #eef2f7;color:#334155;font-size:.93rem}
-tr:hover td{background:#f8fafc}
-
-/* PVC BANNER */
-.pvc-banner{background:linear-gradient(130deg,#14532d,#149a4b);color:#fff;border-radius:26px;padding:36px;margin:44px 0 6px}
-.pvc-banner h2{margin-bottom:8px}
-.pvc-banner p{color:#bbf7d0;margin-bottom:16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px}
+.table-wrap{overflow-x:auto;background:#fff;border-radius:var(--radius);border:1px solid var(--line);margin-top:24px}table{width:100%;border-collapse:collapse;min-width:620px}th{background:var(--primary);color:#fff;text-align:left;padding:15px 18px}td{padding:14px 18px;border-bottom:1px solid #eef2f7;color:#334155;font-size:.93rem}
+.pvc-banner{background:linear-gradient(130deg,#14532d,#149a4b);color:#fff;border-radius:26px;padding:36px;margin:44px 0 6px}.pvc-banner h2{margin-bottom:8px}.pvc-banner p{color:#bbf7d0;margin-bottom:16px}
+.tag-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tag-chips span{background:#eef4fb;color:var(--primary);font-weight:700;font-size:.85rem;padding:7px 13px;border-radius:999px}
 .pvc-banner .tag-chips span{background:rgba(255,255,255,.16);color:#fff}
-.pvc-banner .amount{background:#fff;color:#14532d;border:0}
-
-/* CONTACT */
-.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}
-.contact-item{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
-.contact-item .icon{flex:0 0 54px;margin:0}
-.contact-item h4{color:var(--primary)}
-.contact-item p{color:var(--muted);font-size:.94rem}
-.contact-item a{color:var(--green-d);font-weight:800}
-form label{display:block;font-weight:800;font-size:.9rem;color:var(--primary);margin:14px 0 6px}
-form input,form select,form textarea{width:100%;padding:13px 15px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff;outline:none}
-form input:focus,form select:focus,form textarea:focus{border-color:var(--accent)}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.form-msg{display:none;margin-top:14px;background:#dcfce7;color:#14532d;padding:12px 15px;border-radius:12px;font-weight:700}
-.map-placeholder{height:210px;border-radius:18px;background:linear-gradient(135deg,#dbeafe,#e0e7ff);display:grid;place-items:center;text-align:center;color:var(--primary);padding:20px;border:2px dashed #93c5fd}
-/* EDIT: Map માટે તમારો Google Maps iframe અહીં મૂકો */
-
-.cta{background:linear-gradient(130deg,var(--accent),#e3540a);color:#fff;border-radius:26px;padding:38px;text-align:center;margin:44px auto 8px}
-.cta h2{margin-bottom:10px}
-.cta p{color:#ffe9d6;margin-bottom:20px}
-.cta .btn{background:#fff;color:#9a3412}
-
-/* FOOTER */
-footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22px}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;margin-bottom:30px}
-footer h4{color:#fff;margin-bottom:14px}
-footer a{display:block;padding:6px 0;font-size:.93rem}
-footer a:hover{color:var(--accent2)}
-.footer-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;text-align:center;font-size:.87rem;color:#8fa8c0}
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}.contact-item{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}.contact-item .icon{flex:0 0 54px;margin:0}.contact-item h4{color:var(--primary)}.contact-item p{color:var(--muted);font-size:.94rem}.contact-item a{color:var(--green-d);font-weight:800}
+form label{display:block;font-weight:800;font-size:.9rem;color:var(--primary);margin:14px 0 6px}form input,form select,form textarea{width:100%;padding:13px 15px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff;outline:none}form input:focus,form select:focus,form textarea:focus{border-color:var(--accent)}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cta{background:linear-gradient(130deg,var(--accent),#e3540a);color:#fff;border-radius:26px;padding:38px;text-align:center;margin:44px auto 8px}.cta p{color:#ffe9d6;margin-bottom:20px}.cta .btn{background:#fff;color:#9a3412}
+footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22px}.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px;margin-bottom:30px}footer h4{color:#fff;margin-bottom:14px}footer a{display:block;padding:6px 0;font-size:.93rem}footer a:hover{color:var(--accent2)}.footer-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:18px;text-align:center;font-size:.87rem;color:#8fa8c0}
 .floating-wa{position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:50%;background:#22c55e;color:#fff;display:grid;place-items:center;font-size:1.6rem;box-shadow:0 12px 25px rgba(0,0,0,.28);z-index:1200}
-.floating-wa:hover{background:var(--green-d)}
-
-/* ===== BOOKING MODAL (નવું) ===== */
 .modal-overlay{position:fixed;inset:0;background:rgba(10,25,47,.65);z-index:2000;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px}
-.modal-overlay.open{display:flex}
-.modal{background:#fff;width:min(690px,100%);border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.35);margin:auto;animation:fade .3s ease;overflow:hidden}
-.modal-head{background:linear-gradient(130deg,var(--primary),var(--primary2));color:#fff;padding:22px 24px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
-.modal-head h2{font-size:1.3rem}
-.modal-head p{color:#c9dbec;font-size:.9rem}
-.modal-close{background:rgba(255,255,255,.15);border:0;color:#fff;width:40px;height:40px;border-radius:12px;font-size:1.15rem;cursor:pointer;flex:0 0 40px;font-family:inherit}
-.modal-close:hover{background:rgba(255,255,255,.3)}
-.modal-body{padding:22px 24px 26px}
-.book-section{margin-bottom:24px}
-.book-section>h4{color:var(--primary);font-size:1.02rem;margin-bottom:4px}
-.book-section .hint{color:var(--muted);font-size:.88rem;margin-bottom:10px}
-.docs-box{background:#f8fafc;border:1.5px dashed #94a3b8;border-radius:16px;padding:16px 18px}
-.docs-box h4{color:var(--primary);margin-bottom:4px}
-.call-options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.call-opt{border:2px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;cursor:pointer;background:#fff;transition:.15s;position:relative;font-family:inherit}
-.call-opt:hover{border-color:var(--accent)}
-.call-opt.selected{border-color:var(--green);background:#f0fdf4;box-shadow:0 0 0 3px rgba(20,154,75,.15)}
-.call-opt .co-icon{font-size:1.7rem;display:block;margin-bottom:6px}
-.call-opt strong{display:block;color:var(--primary);font-size:.95rem;line-height:1.3}
-.call-opt small{color:var(--muted);font-size:.8rem}
-.rec-badge{position:absolute;top:-10px;right:10px;background:var(--accent);color:#fff;font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:999px}
-.call-note{background:#eef4fb;border-radius:12px;padding:12px 15px;font-size:.9rem;color:#23405e;margin-top:12px;line-height:1.55}
-.date-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.date-chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:10px 16px;font-weight:800;color:var(--primary);cursor:pointer;font-family:inherit;font-size:.92rem}
-.date-chip.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.date-input{padding:11px 14px;border:2px solid var(--line);border-radius:12px;font:inherit;font-weight:700;color:var(--primary);width:auto}
-.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
-.slot{border:2px solid #bfe9cf;background:#f0fdf4;color:#14532d;border-radius:14px;padding:11px 6px;text-align:center;font-weight:800;font-size:.92rem;cursor:pointer;font-family:inherit;transition:.15s}
-.slot small{display:block;font-size:.72rem;font-weight:700;color:#4b7a5e}
-.slot:hover{border-color:var(--green);transform:translateY(-1px)}
-.slot.selected{background:var(--green);color:#fff;border-color:var(--green-d)}
-.slot.selected small{color:#bbf7d0}
-.slot.booked{background:#fef2f2;border-color:#fecaca;color:#991b1b;cursor:not-allowed}
-.slot.booked small{color:#b91c1c}
-.slot.past{background:#f1f5f9;border-color:#e2e8f0;color:#94a3b8;cursor:not-allowed}
-.slot:disabled{opacity:.85}
-.slots-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.83rem;color:var(--muted);margin-top:12px}
-.legend-dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
-.summary-box{background:#fff7ed;border:1.5px solid #fed7aa;border-radius:16px;padding:16px 18px}
-.summary-box h4{color:#9a4a08;margin-bottom:8px}
-.summary-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:.93rem;border-bottom:1px dashed #ffdfc2}
-.summary-row:last-child{border:0}
-.summary-row span{color:var(--muted)}
-.summary-row b{color:var(--primary);text-align:right}
+.modal-overlay.open{display:flex}.modal{background:#fff;width:min(720px,100%);border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.35);margin:auto;animation:fade .3s ease;overflow:hidden}
+.modal-head{background:linear-gradient(130deg,#14532d,#149a4b);color:#fff;padding:22px 24px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.modal-head h2{font-size:1.3rem}.modal-head p{color:#bbf7d0;font-size:.9rem}
+.modal-close{background:rgba(255,255,255,.15);border:0;color:#fff;width:40px;height:40px;border-radius:12px;font-size:1.15rem;cursor:pointer;flex:0 0 40px}
+.modal-body{padding:22px 24px 26px}.order-section{margin-bottom:26px}.order-section>h4{color:var(--primary);font-size:1.05rem;margin-bottom:6px}.hint{color:var(--muted);font-size:.88rem;margin-bottom:12px}
+.pvc-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pvc-row{display:flex;align-items:center;gap:10px;background:#f8fafc;border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+.pvc-row:has(input:checked){border-color:var(--green);background:#f0fdf4}
+.pvc-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--green);flex:0 0 22px;cursor:pointer}
+.pvc-row .nm{font-weight:800;color:var(--primary);font-size:.95rem;flex:1}
+.pvc-row .qty{width:64px;padding:8px 6px;text-align:center;border:2px solid var(--line);border-radius:10px;font:inherit;font-weight:800}
+.tick-row{display:flex;gap:12px;align-items:flex-start;background:#f8fafc;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer}
+.tick-row:has(input:checked){border-color:var(--green);background:#f0fdf4}
+.tick-row input{width:24px;height:24px;accent-color:var(--green);flex:0 0 24px;margin-top:2px;cursor:pointer}
+.tick-row strong{color:var(--primary);display:block}.tick-row small{color:var(--muted)}
+.summary-box{background:#fff7ed;border:1.5px solid #fed7aa;border-radius:16px;padding:16px 18px;margin-top:18px}.summary-box h4{color:#9a4a08;margin-bottom:8px}
+.summary-row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:.93rem;border-bottom:1px dashed #ffdfc2}.summary-row:last-child{border:0}.summary-row b{color:var(--primary);text-align:right}
 .book-error{display:none;background:#fef2f2;color:#991b1b;border:1px solid #fecaca;border-radius:12px;padding:12px 15px;font-weight:700;font-size:.92rem;margin-bottom:16px}
-.success-head{text-align:center;padding:4px 0 2px}
-.success-head .big-check{font-size:3.2rem;line-height:1.1}
-.booking-id{display:inline-block;background:var(--primary);color:#fff;font-weight:900;letter-spacing:.05em;padding:10px 22px;border-radius:999px;font-size:1.05rem;margin:12px 0 4px}
-.success-msg{background:#f0fdf4;border:1.5px solid #bfe9cf;border-radius:16px;padding:16px 18px;font-size:.98rem;color:#14532d;margin:16px 0;line-height:1.65}
-.success-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.wa-pending{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:12px 15px;font-size:.9rem;font-weight:700;margin-top:14px;line-height:1.55}
-.wa-done{background:#f0fdf4;border:1px solid #bfe9cf;color:#14532d;border-radius:12px;padding:12px 15px;font-size:.9rem;font-weight:700;margin-top:14px}
-
-/* MY BOOKINGS */
-.mybookings{margin-top:26px}
-.mb-item{background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
-.mb-top{display:flex;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;align-items:center}
-.mb-id{background:#eef4fb;color:var(--primary);font-weight:900;font-size:.82rem;padding:4px 11px;border-radius:999px}
-.mb-meta{color:var(--muted);font-size:.9rem;margin-top:7px;line-height:1.6}
-.mb-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
-.mb-actions a,.mb-actions button{font-size:.83rem;font-weight:800;padding:8px 13px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
-.mb-wa{background:#22c55e;color:#fff!important}
-.mb-cancel{background:#fef2f2;color:#991b1b;border:1px solid #fecaca!important}
-.status-ok{color:#15803d;font-weight:800;font-size:.83rem}
-.status-pending{color:#b45309;font-weight:800;font-size:.83rem}
-.demo-tag{background:#fef3c7;color:#92400e;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px}
-
-/* RESPONSIVE */
-@media(max-width:980px){
-  .hero-grid,.split,.contact-grid{grid-template-columns:1fr}
-  .hamburger{display:grid;place-items:center}
-  nav{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:18px;box-shadow:0 20px 45px rgba(0,0,0,.2);padding:12px;display:none;flex-direction:column;align-items:stretch}
-  nav.open{display:flex}
-  nav a{text-align:left;padding:13px 16px}
-  nav a.nav-cta{margin-left:0;text-align:center}
-}
-@media(max-width:640px){
-  .topbar .container{justify-content:center;text-align:center}
-  .hero{padding:42px 0}
-  .hero-btns .btn{width:100%}
-  .form-row{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr 1fr}
-  .logo-text strong{font-size:.95rem}
-  .logo-icon{width:48px;height:48px;flex-basis:48px;font-size:.85rem}
-  .cta,.pvc-banner{padding:28px 20px}
-  .slots{grid-template-columns:repeat(3,1fr)}
-  .call-options{grid-template-columns:1fr}
-  .success-actions{grid-template-columns:1fr}
-  .modal-body{padding:18px 16px 22px}
-  .modal-head{padding:18px}
-}
-@media(max-width:420px){.footer-grid{grid-template-columns:1fr}}
+.success-head{text-align:center;padding:4px 0 2px}.big-check{font-size:3.2rem}.success-msg{background:#f0fdf4;border:1.5px solid #bfe9cf;border-radius:16px;padding:16px 18px;color:#14532d;margin:16px 0;line-height:1.65}
+@media(max-width:980px){.hero-grid,.split,.contact-grid{grid-template-columns:1fr}.hamburger{display:grid;place-items:center}nav{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:18px;box-shadow:0 20px 45px rgba(0,0,0,.2);padding:12px;display:none;flex-direction:column;align-items:stretch}nav.open{display:flex}nav a{text-align:left;padding:13px 16px}nav a.nav-cta{margin-left:0;text-align:center}}
+@media(max-width:640px){.topbar .container{justify-content:center;text-align:center}.hero-btns .btn{width:100%}.form-row,.pvc-list{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.cta,.pvc-banner{padding:28px 20px}.modal-body{padding:18px 16px 22px}}
 </style>
 </head>
 <body>
+<div class="topbar"><div class="container"><div>🙏 શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ — PVC કાર્ડ ઓર્ડર કરો, પેમેન્ટ પછી ઘરબેઠાં કુરિયર મેળવો</div><div>📞 <a href="tel:+918511566026">8511566026</a> | ✉️ <a href="mailto:khushidigitalseva11@gmail.com">khushidigitalseva11@gmail.com</a></div></div></div>
+<header><div class="container nav-wrap">
+<a href="#" class="logo" data-nav="home"><div class="logo-icon">શ્રી<br>રાધે</div><div class="logo-text"><strong>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ</strong><span>Shree Radhe Krishna Digital Service</span></div></a>
+<button class="hamburger" id="menuBtn" aria-label="Menu">☰</button>
+<nav id="mainNav">
+<a href="#" data-nav="home" class="active">Home</a><a href="#" data-nav="services">Services</a><a href="#" data-nav="schemes">CSC Schemes</a><a href="#" data-nav="digital-gujarat">Digital Gujarat</a><a href="#" data-nav="online-forms">Online Forms</a><a href="#" data-nav="contact">Contact</a>
+<a href="tel:+918511566026">📞 8511566026</a><a href="#" data-order-open class="nav-cta">🪪 PVC કાર્ડ ઓર્ડર કરો</a>
+</nav></div></header>
+<main>
+<section class="page active" id="page-home">
+<div class="hero"><div class="container hero-grid"><div>
+<div class="badge"><span class="dot"></span> PVC કાર્ડ પ્રિન્ટિંગ • પેમેન્ટ પછી All India Courier</div>
+<h1>તમારું PVC કાર્ડ <span>ઘરબેઠાં મેળવો</span></h1>
+<p class="sub">પાનકાર્ડ, આધારકાર્ડ, આયુષ્માન કાર્ડ, ઈ-નિર્માણ, PF, ચૂંટણી કાર્ડ — કયું કાર્ડ, કેટલા નંગ તે Tick કરો, PDF WhatsApp પર મોકલો, પેમેન્ટ કરો એટલે તમારું કાર્ડ કુરિયર થઈ જશે.</p>
+<div class="hero-btns"><button class="btn btn-primary" data-order-open>🪪 PVC કાર્ડ ઓર્ડર કરો →</button><a href="https://wa.me/918511566026" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp કરો</a><a href="#" class="btn btn-outline" data-nav="services">બધી સર્વિસો જુઓ →</a></div>
+<div class="hero-stats"><div><strong>₹150/-</strong><span>PVC કાર્ડ સર્વિસ ચાર્જ</span></div><div><strong>All India</strong><span>કુરિયર ડિલિવરી</span></div><div><strong>₹50 થી</strong><span>KYC સેવાઓ શરૂ</span></div></div>
+</div>
+<div class="profile-card">
+<div class="photo-placeholder"><div><div class="initials">શ્રી રાધે<br>કૃષ્ણ</div><small>Your Photo Here</small></div></div>
+<h3>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ</h3><p class="role">CSC / Digital Seva Centre, Kosamadi, Ankleshwar</p>
+<div class="rating">★★★★★ ભરોસાપાત્ર અને ઝડપી સેવા</div>
+<div class="profile-links"><a class="call-btn" href="tel:+918511566026">📞 Call કરો</a><a class="whatsapp-btn" href="https://wa.me/918511566026" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+<button class="btn btn-primary" data-order-open style="width:100%;margin-top:10px;background:var(--accent);color:#fff">🪪 PVC કાર્ડ ઓર્ડર કરો</button>
+<div class="mail-line">✉️ <a href="mailto:khushidigitalseva11@gmail.com">khushidigitalseva11@gmail.com</a></div>
+</div></div></div>
 
-<!-- ============================================================
-  EDIT GUIDE / સંપાદન માર્ગદર્શિકા
-  - Phone / WhatsApp / Email આખા પેજમાં શોધીને બદલી શકો છો (8511566026)
-  - Photo: "photo-placeholder" div ને <img> ટેગથી બદલો
-  - Address / Timing: Contact પેજમાં placeholder text બદલો
-  - Service Charge: નીચે <script> માં SERVICES લિસ્ટમાંથી બદલો
-  - Booking Timing બદલવા: <script> માં SLOT_START_MIN (1PM=780) અને SLOT_END_MIN (9PM=1260) બદલો
-============================================================ -->
+<div class="container" style="padding-top:52px">
+<div class="section-head"><span class="tag">PVC કાર્ડ પ્રિન્ટિંગ</span><h2>કયું કાર્ડ પ્રિન્ટ કરવું છે? Tick કરો</h2><p>નીચેના બધા PVC કાર્ડ ₹150/- માં પ્રિન્ટ થાય છે. ઓર્ડર ફોર્મમાં કાર્ડ પસંદ કરીને સંખ્યા (કેટલા નંગ) લખો — પેમેન્ટ પછી કુરિયર મળશે.</p></div>
+<div class="grid" id="pvcHomeGrid"></div>
 
-<div class="topbar">
-  <div class="container">
-    <div>🙏 શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ — તમારી બધી ઓનલાઈન સેવાઓ એક જ જગ્યાએ</div>
-    <div>📞 <a href="tel:+918511566026">8511566026</a> &nbsp;|&nbsp; ✉️ <a href="mailto:khushidigitalseva11@gmail.com">khushidigitalseva11@gmail.com</a></div>
-  </div>
+<div class="section-head" style="margin-top:52px"><span class="tag">કેવી રીતે ઓર્ડર કરવો?</span><h2>4 સ્ટેપમાં તમારું PVC કાર્ડ ઘરે</h2></div>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>🪪 કાર્ડ પસંદ કરો</h3><p>કયું PVC કાર્ડ પ્રિન્ટ કરવું છે તે <strong>Tick</strong> કરો અને <strong>કેટલા નંગ</strong> જોઈએ છે તે લખો.</p></div>
+<div class="step"><div class="num">2</div><h3>📲 PDF / ફોટો મોકલો</h3><p>તમારી પાસે <strong>ચોખ્ખી PDF કે ફોટો</strong> હોય તો WhatsApp પર મોકલો. ન હોય તો “ડાઉનલોડમાં મદદ જોઈએ છે” એવું <strong>Tick</strong> કરો.</p></div>
+<div class="step"><div class="num">3</div><h3>📍 સરનામું + પેમેન્ટ</h3><p>કુરિયર માટે <strong>પૂરું સરનામું</strong> લખો અને સર્વિસ ચાર્જનું <strong>પેમેન્ટ</strong> કરો.</p></div>
+<div class="step"><div class="num">4</div><h3>🚚 કુરિયર ડિલિવરી</h3><p>પેમેન્ટ કન્ફર્મ થતાં જ તમારું PVC કાર્ડ <strong>કુરિયર</strong> કરવામાં આવશે — ઓલ ઇન્ડિયા ડિલિવરી.</p></div>
 </div>
 
-<header>
-  <div class="container nav-wrap">
-    <a href="#" class="logo" data-nav="home">
-      <div class="logo-icon">શ્રી<br>રાધે</div>
-      <div class="logo-text">
-        <strong>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ</strong>
-        <span>Shree Radhe Krishna Digital Service</span>
-      </div>
-    </a>
-    <button class="hamburger" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
-    <nav id="mainNav" aria-label="Main navigation">
-      <a href="#" data-nav="home" class="active">Home</a>
-      <a href="#" data-nav="services">Services</a>
-      <a href="#" data-nav="schemes">CSC Schemes</a>
-      <a href="#" data-nav="digital-gujarat">Digital Gujarat</a>
-      <a href="#" data-nav="online-forms">Online Forms</a>
-      <a href="#" data-nav="contact">Contact</a>
-      <a href="tel:+918511566026">📞 8511566026</a>
-      <a href="#" data-book-open class="nav-cta">📅 Booking કરો</a>
-    </nav>
-  </div>
-</header>
+<div class="pvc-banner"><h2>🪪 PVC કાર્ડ પ્રિન્ટિંગ — ₹150/- પ્રતિ કાર્ડ</h2><p>પેમેન્ટ પછી તમારું કાર્ડ કુરિયર કરવામાં આવશે. કુરિયર માટે તમારું પૂરું સરનામું ઓર્ડર વખતે લેવામાં આવશે.</p>
+<div class="tag-chips"><span>પાનકાર્ડ</span><span>આધારકાર્ડ</span><span>ઈ-નિર્માણ કાર્ડ</span><span>આયુષ્માન કાર્ડ</span><span>PF કાર્ડ</span><span>ચૂંટણી કાર્ડ</span><span>ઈ-શ્રમ કાર્ડ</span><span>ABHA કાર્ડ</span><span>ડ્રાઇવિંગ લાઇસન્સ</span><span>કસ્ટમ કાર્ડ</span></div>
+<div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" data-order-open style="background:#fff;color:#14532d">🪪 PVC કાર્ડ ઓર્ડર કરો</button><a class="btn btn-wa" href="https://wa.me/918511566026" target="_blank" rel="noopener">💬 WhatsApp પર પૂછો</a></div></div>
 
-<main>
+<div class="section-head" style="margin-top:52px"><span class="tag">લોકપ્રિય સેવાઓ</span><h2>રોજિંદી ઓનલાઈન સેવાઓ</h2></div>
+<div class="grid">
+<article class="card"><div class="icon">💳</div><h3>પાનકાર્ડ</h3><div class="en">New PAN / Correction / Minor PAN</div><p>નવું પાનકાર્ડ, સુધારો અને Minor PAN.</p><div class="card-foot"><span class="amount">સર્વિસ ચાર્જ ₹150/-</span><br><a class="wa-btn" target="_blank" rel="noopener" style="margin-top:10px" href="https://wa.me/918511566026">💬 WhatsApp પર પૂછો</a> <a class="card-link" href="#" data-nav="services">ડોક્યુમેન્ટ્સ જુઓ →</a></div></article>
+<article class="card"><div class="icon">❤️</div><h3>આયુષ્માન કાર્ડ</h3><div class="en">Ayushman Card / PM-JAY</div><p>નવું આયુષ્માન કાર્ડ અને અપડેટ / KYC.</p><div class="card-foot"><span class="amount">નવું ₹150/- • KYC ₹50/-</span><br><a class="wa-btn" target="_blank" rel="noopener" style="margin-top:10px" href="https://wa.me/918511566026">💬 WhatsApp પર પૂછો</a></div></article>
+<article class="card"><div class="icon">🚜</div><h3>PM કિસાન</h3><div class="en">PM Kisan Samman Nidhi</div><p>PM કિસાન KYC અને નોંધણી માર્ગદર્શન.</p><div class="card-foot"><span class="amount">KYC ₹50/-</span><br><a class="wa-btn" target="_blank" rel="noopener" style="margin-top:10px" href="https://wa.me/918511566026">💬 WhatsApp પર પૂછો</a></div></article>
+<article class="card"><div class="icon">📄</div><h3>8-અ / 7-12 ઉતારો PDF</h3><div class="en">Land Record PDF</div><p>જમીનના ઉતારા PDF WhatsApp પર મેળવો.</p><div class="card-foot"><span class="amount">₹10/- પ્રતિ ખાતા / સર્વે નંબર</span><br><a class="wa-btn" target="_blank" rel="noopener" style="margin-top:10px" href="https://wa.me/918511566026">💬 WhatsApp પર પૂછો</a></div></article>
+</div>
 
-<!-- ================= HOME ================= -->
-<section class="page active" id="page-home">
-  <div class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="badge"><span class="dot"></span> શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ &nbsp;•&nbsp; WhatsApp પર પણ સેવા ઉપલબ્ધ</div>
-        <h1>બધી સરકારી ઓનલાઈન સેવાઓ <span>એક જ જગ્યાએ</span></h1>
-        <p class="sub">પાનકાર્ડ, આયુષ્માન કાર્ડ, PM કિસાન KYC, ઈ-નિર્માણ કાર્ડ, PF, આવકનો દાખલો, જમીનના ઉતારા PDF અને PVC કાર્ડ પ્રિન્ટિંગ — ઝડપી અને ભરોસાપાત્ર સેવા.</p>
-        <div class="hero-btns">
-          <a href="#" class="btn btn-primary" data-book-open>📅 હવે Booking કરો →</a>
-          <a href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%95%E0%AA%BE%E0%AA%B0%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20%E0%AA%8F%E0%AA%95%20%E0%AA%B8%E0%AB%87%E0%AA%B5%E0%AA%BE%20%E0%AA%9C%E0%AA%B0%E0%82%82%E0%AA%B0%20%E0%AA%9B%E0%AB%87." target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp કરો</a>
-          <a href="#" class="btn btn-outline" data-nav="services">બધી સર્વિસો જુઓ →</a>
-        </div>
-        <div class="hero-stats">
-          <div><strong>20+</strong><span>ઓનલાઈન સેવાઓ</span></div>
-          <div><strong>₹50 થી શરૂ</strong><span>સર્વિસ ચાર્જ</span></div>
-          <div><strong>બપોરે 1 – રાત્રે 9</strong><span>Booking સમય (સોમ–શનિ)</span></div>
-        </div>
-      </div>
+<div class="cta"><h2>કોઈ સેવાની જરૂર છે?</h2><p>PVC કાર્ડ ઓર્ડર કરવા માટે ઉપરનું ફોર્મ ભરો, અથવા બીજી સેવા માટે WhatsApp પર પૂછો.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><button class="btn" data-order-open>🪪 PVC કાર્ડ ઓર્ડર કરો →</button><a href="tel:+918511566026" class="btn" style="background:transparent;border:2px solid rgba(255,255,255,.8);color:#fff">📞 8511566026</a></div></div>
+</div></section>
 
-      <div class="profile-card">
-        <div class="photo-placeholder">
-          <div><div class="initials">શ્રી રાધે</div><small>Your Photo Here<br>અહીં ફોટો મૂકો</small></div>
-        </div>
-        <h3>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ</h3>
-        <p class="role">CSC / Digital Seva Centre, Gujarat<br><!-- EDIT: તમારું નામ / ગામ અહીં ઉમેરો --> તમારું નામ • તમારું ગામ, તાલુકો, જિલ્લો</p>
-        <div class="rating">★★★★★ ભરોસાપાત્ર અને ઝડપી સેવા</div>
-        <div class="profile-links">
-          <a class="call-btn" href="tel:+918511566026">📞 Call કરો</a>
-          <a class="whatsapp-btn" href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%95%E0%AA%BE%E0%AA%B0%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20%E0%AA%8F%E0%AA%95%20%E0%AA%B8%E0%AB%87%E0%AA%B5%E0%AA%BE%20%E0%AA%9C%E0%AA%B0%E0%82%82%E0%AA%B0%20%E0%AA%9B%E0%AB%87." target="_blank" rel="noopener">💬 WhatsApp</a>
-        </div>
-        <button type="button" class="btn btn-primary" data-book-open style="width:100%;margin-top:10px;background:var(--accent);color:#fff">📅 આજે જ તમારો સમય Book કરો</button>
-        <div class="mail-line">✉️ <a href="mailto:khushidigitalseva11@gmail.com">khushidigitalseva11@gmail.com</a></div>
-      </div>
-    </div>
-  </div>
+<section class="page" id="page-services"><div class="container">
+<div class="section-head"><span class="tag">અમારી સેવાઓ</span><h2>બધી Services અને જરૂરી ડોક્યુમેન્ટ્સ</h2><p>કોઈપણ સર્વિસ પર ક્લિક કરીને ડોક્યુમેન્ટ્સ જુઓ અને WhatsApp પર પૂછો. PVC કાર્ડ માટે અલગ ઓર્ડર ફોર્મ વાપરો.</p></div>
+<div class="search-box"><input type="search" id="serviceSearch" placeholder="સર્વિસ શોધો... દા.ત. પાનકાર્ડ, આયુષ્માન, PF"><button type="button" id="searchBtn">શોધો</button></div>
+<div class="chips" id="catChips"><button class="chip active" data-cat="all">બધી સેવાઓ</button><button class="chip" data-cat="id">ID કાર્ડ</button><button class="chip" data-cat="yojana">યોજનાઓ</button><button class="chip" data-cat="dakhlo">દાખલા અને જમીન</button><button class="chip" data-cat="online">Online Services</button></div>
+<div class="grid" id="servicesGrid"></div>
+<div class="no-result" id="noResult">😔 આ સર્વિસ મળી નથી. WhatsApp પર પૂછો — <a href="https://wa.me/918511566026" target="_blank" rel="noopener" style="color:var(--green-d);font-weight:800">8511566026</a></div>
+<div class="notice"><strong>નોંધ:</strong> ઉપરના ચાર્જ અમારા સર્વિસ ચાર્જ છે. જ્યાં સરકારી ફી લાગુ પડે છે ત્યાં સરકારી ફી અલગ હોઈ શકે છે.</div>
+</div></section>
 
-  <div class="container" style="padding-top:52px">
-    <div class="section-head">
-      <span class="tag">લોકપ્રિય સેવાઓ</span>
-      <h2>રોજિંદી સેવાઓ — ઓછા ચાર્જે, ઝડપથી</h2>
-      <p>દરેક સર્વિસ પર "જરૂરી ડોક્યુમેન્ટ્સ" જોઈ શકો છો, સમય Book કરી શકો છો અને સીધું WhatsApp પર પૂછી પણ શકો છો.</p>
-    </div>
+<section class="page" id="page-schemes"><div class="container">
+<div class="section-head"><span class="tag">સરકારી યોજનાઓ</span><h2>CSC Schemes — યોજનાઓ અને સહાય</h2><p>સરકારી યોજનાઓ માટે WhatsApp પર સંપર્ક કરો.</p></div>
+<div class="grid" id="schemesGrid"></div>
+<div class="split"><div class="panel"><h3>સામાન્ય રીતે જરૂરી ડોક્યુમેન્ટ્સ</h3><ul class="check-list"><li>આધારકાર્ડ</li><li>મોબાઈલ નંબર — આધાર સાથે લિંક</li><li>રેશનકાર્ડ</li><li>બેંક પાસબુક</li><li>પાનકાર્ડ</li><li>Email ID</li><li>ફોટો અને સહી</li></ul></div>
+<div class="panel"><h3>નોંધણી કેવી રીતે થાય છે?</h3><ul class="check-list"><li>WhatsApp પર સેવા વિશે પૂછો</li><li>ડોક્યુમેન્ટ્સ WhatsApp પર મોકલો</li><li>પાત્રતા ચેક કરવામાં આવશે</li><li>ઓનલાઈન ફોર્મ ભરીને સબમિટ થશે</li><li>રસીદ / PDF WhatsApp પર મેળવો</li></ul></div></div>
+</div></section>
 
-    <div class="grid">
-      <article class="card"><div class="icon">💳</div><h3>પાનકાર્ડ</h3><div class="en">New PAN / Correction / Minor PAN</div><p>નવું પાનકાર્ડ, સુધારો અને 18 વર્ષથી નીચેના બાળકો માટે પણ.</p><div class="card-foot"><span class="amount">સર્વિસ ચાર્જ ₹150/-</span><br><button type="button" class="book-btn" data-book-name="નવું પાનકાર્ડ" style="margin-top:10px">📅 Book કરો</button> <a class="card-link" href="#" data-nav="services">ડોક્યુમેન્ટ્સ જુઓ →</a></div></article>
-      <article class="card"><div class="icon">❤️</div><h3>આયુષ્માન કાર્ડ</h3><div class="en">Ayushman Card / PM-JAY</div><p>નવું આયુષ્માન કાર્ડ અને અપડેટ / KYC સુવિધા.</p><div class="card-foot"><span class="amount">નવું ₹150/- • KYC ₹50/-</span><br><button type="button" class="book-btn" data-book-name="આયુષ્માન કાર્ડ — નવું" style="margin-top:10px">📅 Book કરો</button> <a class="card-link" href="#" data-nav="schemes">વિગતો જુઓ →</a></div></article>
-      <article class="card"><div class="icon">🚜</div><h3>PM કિસાન</h3><div class="en">PM Kisan Samman Nidhi</div><p>PM કિસાન સન્માન નિધિ — સહાય ₹2000/- , KYC અને નોંધણી માર્ગદર્શન.</p><div class="card-foot"><span class="amount">KYC સર્વિસ ચાર્જ ₹50/-</span><br><button type="button" class="book-btn" data-book-name="PM કિસાન સન્માન નિધિ" style="margin-top:10px">📅 Book કરો</button> <a class="card-link" href="#" data-nav="schemes">વિગતો જુઓ →</a></div></article>
-      <article class="card"><div class="icon">📄</div><h3>8-અ / 7-12 ઉતારો PDF</h3><div class="en">Land Record PDF Download</div><p>જમીનના ઉતારા PDF WhatsApp પર મેળવો — ખાતા નંબર / સર્વે નંબર આપો.</p><div class="card-foot"><span class="amount">₹10/- પ્રતિ ખાતા / સર્વે નંબર</span><br><button type="button" class="book-btn" data-book-name="8-અ / 7-12 ઉતારો PDF ડાઉનલોડ" style="margin-top:10px">📅 Book કરો</button> <a class="card-link" href="#" data-nav="services">વિગતો જુઓ →</a></div></article>
-    </div>
+<section class="page" id="page-digital-gujarat"><div class="container">
+<div class="section-head"><span class="tag">Student Portal Help</span><h2>Digital Gujarat</h2><p>Digital Gujarat Portal ની અરજીઓ માટે મદદ.</p></div>
+<div class="grid">
+<article class="card"><div class="icon">🎓</div><h3>સ્કોલરશિપ અરજી</h3><div class="en">Scholarship Application</div><p>સ્કોલરશિપ ફોર્મ અને ડોક્યુમેન્ટ અપલોડમાં મદદ.</p><div class="card-foot"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918511566026">💬 WhatsApp કરો</a></div></article>
+<article class="card"><div class="icon">📝</div><h3>પરીક્ષા ફોર્મ</h3><div class="en">Exam Forms</div><p>બોર્ડ / યુનિવર્સિટી પરીક્ષા ફોર્મ.</p><div class="card-foot"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918511566026">💬 WhatsApp કરો</a></div></article>
+<article class="card"><div class="icon">📄</div><h3>ડોક્યુમેન્ટ અપલોડ</h3><div class="en">Document Upload Help</div><p>માર્કશીટ, દાખલા — સ્કેન અને અપલોડ.</p><div class="card-foot"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918511566026">💬 WhatsApp કરો</a></div></article>
+<article class="card"><div class="icon">🔎</div><h3>સ્ટેટસ ચેક</h3><div class="en">Application Status</div><p>અરજીનું સ્ટેટસ માર્ગદર્શન.</p><div class="card-foot"><a class="wa-btn" target="_blank" rel="noopener" href="https://wa.me/918511566026">💬 WhatsApp કરો</a></div></article>
+</div>
+<div class="table-wrap"><table><thead><tr><th>સેવા</th><th>કોના માટે</th><th>જરૂરી ડોક્યુમેન્ટ્સ</th></tr></thead><tbody>
+<tr><td><strong>સ્કોલરશિપ અરજી</strong></td><td>SSC પછીના વિદ્યાર્થીઓ</td><td>આધારકાર્ડ, માર્કશીટ, જાતિ / આવકનો દાખલો, બેંક પાસબુક</td></tr>
+<tr><td><strong>આવકનો દાખલો</strong></td><td>સ્કોલરશિપ / નોકરી</td><td>આધારકાર્ડ, રેશનકાર્ડ, લાઈટ બિલ — ₹150/-</td></tr>
+</tbody></table></div>
+</div></section>
 
-    <div class="section-head" style="margin-top:52px">
-      <span class="tag">કેવી રીતે કામ કરે છે?</span>
-      <h2>4 સ્ટેપમાં તમારું કામ થશે</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><div class="num">1</div><h3>📅 Booking કરો</h3><p>સેવા પસંદ કરીને <strong>તારીખ અને સમય Book કરો</strong> — બપોરે 1:00 થી રાત્રે 9:00 વાગ્યા સુધી.</p></div>
-      <div class="step"><div class="num">2</div><h3>📲 ડોક્યુમેન્ટ્સ મોકલો</h3><p>Booking થતાં જ મળેલી <strong>ડોક્યુમેન્ટ્સની List</strong> મુજબ ફોટા / PDF <strong>WhatsApp પર મોકલો</strong> અથવા કૉલ વખતે સાથે રાખો.</p></div>
-      <div class="step"><div class="num">3</div><h3>📞 કૉલ પર Form ભરાશે</h3><p>નક્કી કરેલ સમયે અમે તમને <strong>Video Call અથવા Phone Call</strong> કરીશું અને તમારું Form સાથે મળીને ભરશું.</p></div>
-      <div class="step"><div class="num">4</div><h3>✅ PDF / રસીદ WhatsApp પર</h3><p>ફાઇનલ PDF, રસીદ કે કાર્ડની માહિતી તમારા <strong>WhatsApp પર</strong> મેળવો.</p></div>
-    </div>
+<section class="page" id="page-online-forms"><div class="container">
+<div class="section-head"><span class="tag">Online Apply</span><h2>Online Forms</h2><p>બધા ઓનલાઈન ફોર્મ ચોકસાઈથી ભરાવો.</p></div>
+<div class="grid" id="formsGrid"></div>
+<div class="split"><div class="panel"><h3>સાથે રાખો</h3><ul class="check-list"><li>આધારકાર્ડ + લિંક મોબાઈલ</li><li>ફોટો, સહી, Email ID</li><li>માર્કશીટ / દાખલા</li><li>બેંક પાસબુક</li></ul></div>
+<div class="panel"><h3>Official Portals</h3><ul class="check-list"><li><a href="https://www.digitalgujarat.gov.in" target="_blank" rel="noopener"><strong>digitalgujarat.gov.in</strong></a></li><li><a href="https://www.pmkisan.gov.in" target="_blank" rel="noopener"><strong>pmkisan.gov.in</strong></a></li><li><a href="https://www.incometax.gov.in" target="_blank" rel="noopener"><strong>incometax.gov.in</strong></a></li></ul></div></div>
+</div></section>
 
-    <div class="notice"><strong>🕐 Booking સમય:</strong> સોમવાર – શનિવાર • <strong>બપોરે 1:00 PM થી રાત્રે 9:00 PM</strong> • દર 30 મિનિટે ફક્ત <strong>1 Customer</strong> — એટલે તમારો કૉલ બરાબર સમય પર જ આવશે, રાહ જોવી નહીં પડે. રવિવારે Booking બંધ છે (WhatsApp પર Inquiry ચાલુ છે).</div>
-
-    <div class="pvc-banner">
-      <h2>🪪 PVC કાર્ડ પ્રિન્ટિંગ સર્વિસ — ₹150/-</h2>
-      <p>કસ્ટમ કાર્ડ પ્રિન્ટિંગ સુવિધા ઉપલબ્ધ છે. <strong>ઓલ ઇન્ડિયા ડિલિવરી</strong> — દેશમાં ગમે ત્યાં ઘરબેઠાં મેળવો.</p>
-      <div class="tag-chips">
-        <span>પાનકાર્ડ</span><span>આધારકાર્ડ</span><span>ઈ-નિર્માણ કાર્ડ</span><span>આયુષ્માન કાર્ડ</span><span>PF કાર્ડ</span><span>ચૂંટણી કાર્ડ</span><span>ઈ-શ્રમ</span><span>ABHA કાર્ડ</span><span>ડ્રાઇવિંગ લાઇસન્સ કાર્ડ</span><span>કસ્ટમ કાર્ડ</span>
-      </div>
-      <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-wa" href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%95%E0%AA%BE%E0%AA%B0%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20PVC%20%E0%AA%95%E0%AA%BE%E0%AA%B0%E0%AB%8D%E0%AA%A1%20%E0%AA%AA%E0%AB%8D%E0%AA%B0%E0%AA%BF%E0%AA%A8%E0%AB%8D%E0%AA%9F%20%E0%AA%95%E0%AA%B0%E0%AA%BE%E0%AA%B5%E0%AA%A8%E0%AB%81%E0%AA%82%20%E0%AA%9B%E0%AB%87." target="_blank" rel="noopener">💬 PVC કાર્ડ માટે WhatsApp કરો</a>
-        <button type="button" class="btn" data-book-name="PVC કાર્ડ પ્રિન્ટિંગ" style="background:#fff;color:#14532d">📅 PVC કાર્ડ Book કરો</button>
-      </div>
-    </div>
-
-    <div class="cta">
-      <h2>કોઈ સેવાની જરૂર છે?</h2>
-      <p>તમારો સમય પહેલા જ Book કરી લો — અમે તમને નક્કી કરેલ સમયે Video / Phone Call કરીશું અને પગલું-દર-પગલું Form ભરાવીશું.</p>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-        <a href="#" class="btn" data-book-open>📅 Booking કરો →</a>
-        <a href="tel:+918511566026" class="btn" style="background:transparent;border:2px solid rgba(255,255,255,.8);color:#fff">📞 8511566026</a>
-      </div>
-    </div>
-  </div>
-</section>
-<!-- ================= SERVICES ================= -->
-<section class="page" id="page-services">
-  <div class="container">
-    <div class="section-head">
-      <span class="tag">અમારી સેવાઓ</span>
-      <h2>બધી Services અને જરૂરી ડોક્યુમેન્ટ્સ</h2>
-      <p>કોઈપણ સર્વિસ પર ક્લિક કરીને જરૂરી ડોક્યુમેન્ટ્સ જુઓ અને તરત <strong>સમય Book કરો</strong>. મોબાઈલ નંબર આધારકાર્ડ સાથે લિંક હોવો જરૂરી છે (જ્યાં લાગુ પડે ત્યાં).</p>
-    </div>
-
-    <div class="search-box">
-      <input type="search" id="serviceSearch" placeholder="સર્વિસ શોધો... દા.ત. પાનકાર્ડ, આયુષ્માન, ઉતારો, PF">
-      <button type="button" id="searchBtn">શોધો</button>
-    </div>
-
-    <div class="chips" id="catChips">
-      <button class="chip active" data-cat="all">બધી સેવાઓ</button>
-      <button class="chip" data-cat="id">ID કાર્ડ</button>
-      <button class="chip" data-cat="yojana">યોજનાઓ</button>
-      <button class="chip" data-cat="dakhlo">દાખલા અને જમીન</button>
-      <button class="chip" data-cat="online">Online Services</button>
-    </div>
-
-    <div class="grid" id="servicesGrid"></div>
-    <div class="no-result" id="noResult">😔 આ સર્વિસ મળી નથી. WhatsApp પર પૂછો — <a href="https://wa.me/918511566026" target="_blank" rel="noopener" style="color:var(--green-d);font-weight:800">8511566026</a></div>
-
-    <div class="notice"><strong>નોંધ:</strong> ઉપરના ચાર્જ અમારા સર્વિસ ચાર્જ છે. જ્યાં સરકારી ફી લાગુ પડે છે ત્યાં સરકારી ફી અલગ હોઈ શકે છે. ડોક્યુમેન્ટ્સ અધૂરા હોય તો Booking કરતી વખતે WhatsApp પર મોકલીને પૂછો — અમે માર્ગદર્શન આપીશું.</div>
-  </div>
-</section>
-
-<!-- ================= CSC SCHEMES ================= -->
-<section class="page" id="page-schemes">
-  <div class="container">
-    <div class="section-head">
-      <span class="tag">સરકારી યોજનાઓ</span>
-      <h2>CSC Schemes — યોજનાઓ અને સહાય</h2>
-      <p>સરકારી યોજનાઓનો લાભ લેવા માટે જરૂરી ડોક્યુમેન્ટ્સ સાથે નોંધણી કરાવો — <strong>Book</strong> કરીને સમય નક્કી કરો.</p>
-    </div>
-
-    <div class="grid">
-      <article class="card"><div class="icon">👰</div><h3>કુંવરબાઈનું મામેરું યોજના</h3><div class="en">Kunvarbai Nu Mameru Yojana</div><p>દીકરીના લગ્ન માટે સહાય.</p><span class="amount">સહાય રકમ ₹12,000/-</span><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ ₹200/-</span><br><button type="button" class="book-btn" data-book-name="કુંવરબાઈનું મામેરું યોજના" style="margin-top:10px">📅 Book કરો</button></div></article>
-
-      <article class="card"><div class="icon">🚜</div><h3>PM કિસાન સન્માન નિધિ</h3><div class="en">PM Kisan Samman Nidhi</div><p>ખેડૂતો માટે કેન્દ્ર સરકારની સહાય યોજના.</p><span class="amount">સહાય રકમ ₹2,000/- (હપ્તો)</span><div class="card-foot"><span class="charge">KYC સર્વિસ ચાર્જ ₹50/-</span><br><button type="button" class="book-btn" data-book-name="PM કિસાન સન્માન નિધિ" style="margin-top:10px">📅 Book કરો</button></div></article>
-
-      <article class="card"><div class="icon">❤️</div><h3>આયુષ્માન કાર્ડ</h3><div class="en">Ayushman Card / PM-JAY</div><p>નવું આયુષ્માન કાર્ડ બનાવો અથવા અપડેટ / KYC કરાવો.</p><span class="amount">નવું ₹150/- • અપડેટ/KYC ₹50/-</span><div class="card-foot"><button type="button" class="book-btn" data-book-name="આયુષ્માન કાર્ડ — નવું" style="margin-top:10px">📅 Book કરો</button></div></article>
-
-      <article class="card"><div class="icon">🏗️</div><h3>ઈ-નિર્માણ કાર્ડ</h3><div class="en">E-Nirman Card</div><p>બાંધકામ કામદારો માટે ઈ-નિર્માણ કાર્ડ.</p><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ ₹150/-</span><br><button type="button" class="book-btn" data-book-name="ઈ-નિર્માણ કાર્ડ" style="margin-top:10px">📅 Book કરો</button></div></article>
-
-      <article class="card"><div class="icon">👷</div><h3>ઈ-શ્રમ કાર્ડ</h3><div class="en">E-Shram Card</div><p>અસંગઠિત કામદારો માટે ઈ-શ્રમ નોંધણી.</p><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ ₹150/-</span><br><button type="button" class="book-btn" data-book-name="ઈ-શ્રમ" style="margin-top:10px">📅 Book કરો</button></div></article>
-
-      <article class="card"><div class="icon">🏥</div><h3>ABHA કાર્ડ</h3><div class="en">ABHA Health Card</div><p>આયુષ્માન ભારત હેલ્થ એકાઉન્ટ કાર્ડ બનાવો.</p><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ ₹150/-</span><br><button type="button" class="book-btn" data-book-name="ABHA કાર્ડ" style="margin-top:10px">📅 Book કરો</button></div></article>
-
-      <article class="card"><div class="icon">💼</div><h3>PF Online Services</h3><div class="en">PF Advance • Nomination • Withdraw • KYC</div><p>PF Advance, Nomination, Bank KYC Update, PAN Card KYC Update, PF Withdrawn, નવો PF નંબર, પાસવર્ડ રિસેટ.</p><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ ₹150/-</span><br><button type="button" class="book-btn" data-book-name="PF Online Services" style="margin-top:10px">📅 Book કરો</button></div></article>
-
-      <article class="card"><div class="icon">🌾</div><h3>ખેડૂત નોંધણી</h3><div class="en">Farmer Registration</div><p>ખેડૂત તરીકે ઔપચારિક નોંધણી કરાવો.</p><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ ₹150/-</span><br><button type="button" class="book-btn" data-book-name="ખેડૂત નોંધણી" style="margin-top:10px">📅 Book કરો</button></div></article>
-
-      <article class="card"><div class="icon">🏪</div><h3>Udyam Registration</h3><div class="en">MSME / Udyam Certificate</div><p>તમારા Business માટે Udyam Registration અને સર્ટિફિકેટ.</p><div class="card-foot"><span class="charge">₹150/- + સર્ટિફિકેટ ડિલિવરી ₹30/-</span><br><button type="button" class="book-btn" data-book-name="Udyam Registration" style="margin-top:10px">📅 Book કરો</button></div></article>
-    </div>
-
-    <div class="split">
-      <div class="panel">
-        <h3>સામાન્ય રીતે જરૂરી ડોક્યુમેન્ટ્સ</h3>
-        <ul class="check-list">
-          <li>આધારકાર્ડ</li>
-          <li>મોબાઈલ નંબર — આધારકાર્ડ સાથે લિંક હોવો જોઈએ</li>
-          <li>રેશનકાર્ડ</li>
-          <li>બેંક પાસબુક</li>
-          <li>પાનકાર્ડ</li>
-          <li>Email ID</li>
-          <li>પાસપોર્ટ સાઇઝ ફોટો અને સહી</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3>નોંધણી કેવી રીતે થાય છે?</h3>
-        <ul class="check-list">
-          <li>સૌથી પહેલા <strong>સમય Book કરો</strong> (Book કરો બટન પર ક્લિક કરો)</li>
-          <li>ડોક્યુમેન્ટ્સ WhatsApp પર મોકલો અથવા કૉલ વખતે સાથે રાખો</li>
-          <li>ડોક્યુમેન્ટ્સ અને પાત્રતા ચેક કરવામાં આવશે</li>
-          <li>Video / Phone Call પર ઓનલાઈન ફોર્મ ભરીને સબમિટ થશે</li>
-          <li>રસીદ / PDF WhatsApp પર મેળવો</li>
-          <li>સ્ટેટસ માટે ફરી સંપર્ક કરો</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= DIGITAL GUJARAT ================= -->
-<section class="page" id="page-digital-gujarat">
-  <div class="container">
-    <div class="section-head">
-      <span class="tag">Student Portal Help</span>
-      <h2>Digital Gujarat</h2>
-      <p>Digital Gujarat Portal ની અરજીઓ માટે મદદ — સ્કોલરશિપ, પરીક્ષા અને એડમિશન ફોર્મ.</p>
-    </div>
-
-    <div class="grid">
-      <article class="card"><div class="icon">🎓</div><h3>સ્કોલરશિપ અરજી</h3><div class="en">Scholarship Application</div><p>Digital Gujarat પર સ્કોલરશિપ ફોર્મ ભરવા અને ડોક્યુમેન્ટ અપલોડ કરવામાં મદદ.</p><div class="card-foot"><a class="card-link" href="https://www.digitalgujarat.gov.in" target="_blank" rel="noopener">digitalgujarat.gov.in ↗</a><br><button type="button" class="book-btn" data-book-open style="margin-top:8px">📅 Book કરો</button></div></article>
-      <article class="card"><div class="icon">📝</div><h3>પરીક્ષા ફોર્મ</h3><div class="en">Exam Forms</div><p>બોર્ડ / યુનિવર્સિટી પરીક્ષા ફોર્મ, ફોટો અને સહી રિસાઈઝ સાથે.</p><div class="card-foot"><button type="button" class="book-btn" data-book-open style="margin-top:10px">📅 Book કરો</button></div></article>
-      <article class="card"><div class="icon">📄</div><h3>ડોક્યુમેન્ટ અપલોડ</h3><div class="en">Document Upload Help</div><p>માર્કશીટ, જાતિ / આવકનો દાખલો, બોનાફાઇડ — સ્કેન અને અપલોડ.</p><div class="card-foot"><button type="button" class="book-btn" data-book-open style="margin-top:10px">📅 Book કરો</button></div></article>
-      <article class="card"><div class="icon">🔎</div><h3>સ્ટેટસ ચેક</h3><div class="en">Application Status</div><p>અરજીનું સ્ટેટસ અને સુધારા માટે માર્ગદર્શન.</p><div class="card-foot"><button type="button" class="book-btn" data-book-open style="margin-top:10px">📅 Book કરો</button></div></article>
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>સેવા</th><th>કોના માટે</th><th>જરૂરી ડોક્યુમેન્ટ્સ</th></tr></thead>
-        <tbody>
-          <tr><td><strong>સ્કોલરશિપ અરજી</strong></td><td>SSC પછી અભ્યાસ કરતા વિદ્યાર્થીઓ</td><td>આધારકાર્ડ, માર્કશીટ, જાતિ / આવકનો દાખલો, બેંક પાસબુક</td></tr>
-          <tr><td><strong>આવકનો દાખલો</strong></td><td>સ્કોલરશિપ / નોકરી માટે</td><td>આધારકાર્ડ, રેશનકાર્ડ, લાઈટ બિલ, મોબાઈલ (આધાર સાથે લિંક) — સર્વિસ ચાર્જ ₹150/-</td></tr>
-          <tr><td><strong>પરીક્ષા / એડમિશન ફોર્મ</strong></td><td>બોર્ડ / કોલેજ વિદ્યાર્થીઓ</td><td>રોલ નંબર, માર્કશીટ, ફોટો, સહી, આધારકાર્ડ</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="notice"><strong>વિદ્યાર્થીઓ માટે ટિપ:</strong> છેલ્લી તારીખ પહેલા ડોક્યુમેન્ટ્સ તૈયાર રાખો અને મોબાઈલ નંબર આધારકાર્ડ સાથે લિંક રાખો. છેલ્લા દિવસે પોર્ટલ પર ભીડ હોય છે — વહેલા સમય Book કરો અને WhatsApp પર ડોક્યુમેન્ટ્સ મોકલી આપો.</div>
-  </div>
-</section>
-
-<!-- ================= ONLINE FORMS ================= -->
-<section class="page" id="page-online-forms">
-  <div class="container">
-    <div class="section-head">
-      <span class="tag">Online Apply</span>
-      <h2>Online Forms</h2>
-      <p>સરકારી નોકરી, પરીક્ષા અને બીજા બધા ઓનલાઈન ફોર્મ ચોકસાઈથી ભરાવો — પ્રિન્ટઆઉટ અને રસીદ સાથે.</p>
-    </div>
-
-    <div class="grid">
-      <article class="card"><div class="icon">💳</div><h3>પાનકાર્ડ ફોર્મ</h3><div class="en">PAN Card Forms</div><p>નવું પાનકાર્ડ, સુધારો, Minor PAN — બધા પ્રકારના.</p><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ ₹150/-</span><br><button type="button" class="book-btn" data-book-name="નવું પાનકાર્ડ" style="margin-top:10px">📅 Book કરો</button></div></article>
-      <article class="card"><div class="icon">🗳️</div><h3>ચૂંટણી કાર્ડ ફોર્મ</h3><div class="en">Voter ID Forms</div><p>નવું ચૂંટણી કાર્ડ અને ચૂંટણીમાં સુધારો.</p><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ ₹150/-</span><br><button type="button" class="book-btn" data-book-name="નવું ચૂંટણી કાર્ડ" style="margin-top:10px">📅 Book કરો</button></div></article>
-      <article class="card"><div class="icon">🧾</div><h3>Income Tax Return</h3><div class="en">ITR Filing</div><p>આધારકાર્ડ, પાનકાર્ડ, મોબાઈલ (આધાર સાથે લિંક), બેંક પાસબુક.</p><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ ₹1500/-</span><br><button type="button" class="book-btn" data-book-name="Income Tax Return" style="margin-top:10px">📅 Book કરો</button></div></article>
-      <article class="card"><div class="icon">📜</div><h3>આવકનો દાખલો</h3><div class="en">Income Certificate</div><p>આધારકાર્ડ, રેશનકાર્ડ, લાઈટ બિલ, મોબાઈલ; પગાર સ્લીપ / ITR / 8-અ, 7-12 લાગુ પડે તો.</p><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ ₹150/-</span><br><button type="button" class="book-btn" data-book-name="આવકનો દાખલો" style="margin-top:10px">📅 Book કરો</button></div></article>
-      <article class="card"><div class="icon">🛡️</div><h3>Police Verification (NOC)</h3><div class="en">Police NOC</div><p>આધારકાર્ડ, ફોટો, મોબાઈલ નંબર, નજીકના પોલીસ સ્ટેશનનું નામ.</p><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ ₹150/-</span><br><button type="button" class="book-btn" data-book-name="પોલીસ વેરિફિકેશન (NOC)" style="margin-top:10px">📅 Book કરો</button></div></article>
-      <article class="card"><div class="icon">🏪</div><h3>Udyam Registration</h3><div class="en">Business Registration</div><p>આધારકાર્ડ, પાનકાર્ડ, બેંક પાસબુક, Business નું નામ.</p><div class="card-foot"><span class="charge">₹150/- + ડિલિવરી ₹30/-</span><br><button type="button" class="book-btn" data-book-name="Udyam Registration" style="margin-top:10px">📅 Book કરો</button></div></article>
-      <article class="card"><div class="icon">💼</div><h3>PF Online Forms</h3><div class="en">PF Advance / Withdraw / Nomination</div><p>આધારકાર્ડ, પાનકાર્ડ, બેંક પાસબુક, મોબાઈલ, UAN નંબર.</p><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ ₹150/-</span><br><button type="button" class="book-btn" data-book-name="PF Online Services" style="margin-top:10px">📅 Book કરો</button></div></article>
-      <article class="card"><div class="icon">📸</div><h3>ફોટો / સહી / પ્રિન્ટ</h3><div class="en">Photo, Signature & Print</div><p>પાસપોર્ટ સાઇઝ ફોટો, સહી રિસાઈઝ, ફોર્મ પ્રિન્ટઆઉટ અને રસીદ.</p><div class="card-foot"><button type="button" class="book-btn" data-book-open style="margin-top:10px">📅 Book કરો</button></div></article>
-    </div>
-
-    <div class="split">
-      <div class="panel">
-        <h3>ફોર્મ ભરતા પહેલા સાથે રાખો</h3>
-        <ul class="check-list">
-          <li>આધારકાર્ડ અને મોબાઈલ નંબર (આધાર સાથે લિંક)</li>
-          <li>પાસપોર્ટ સાઇઝ ફોટો</li>
-          <li>સહી (સફેદ કાગળ પર)</li>
-          <li>Email ID</li>
-          <li>માર્કશીટ / જાતિ / આવકનો દાખલો (લાગુ પડે તો)</li>
-          <li>બેંક પાસબુક (લાગુ પડે તો)</li>
-          <li>માતા અને પિતાનું પૂરું નામ (પાનકાર્ડ માટે)</li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3>મહત્વપૂર્ણ Official Portals</h3>
-        <ul class="check-list">
-          <li><a href="https://www.digitalgujarat.gov.in" target="_blank" rel="noopener"><strong>digitalgujarat.gov.in</strong></a> — Digital Gujarat</li>
-          <li><a href="https://www.pmkisan.gov.in" target="_blank" rel="noopener"><strong>pmkisan.gov.in</strong></a> — PM Kisan</li>
-          <li><a href="https://www.india.gov.in" target="_blank" rel="noopener"><strong>india.gov.in</strong></a> — National Portal</li>
-          <li><a href="https://www.incometax.gov.in" target="_blank" rel="noopener"><strong>incometax.gov.in</strong></a> — Income Tax</li>
-        </ul>
-        <p style="color:var(--muted);font-size:.9rem;margin-top:12px">નોંધ: હંમેશા Official Website પરથી જ અરજી કરો. અમારું સેન્ટર તમને Official Portal પર ફોર્મ ભરવામાં મદદ કરશે.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CONTACT ================= -->
-<section class="page" id="page-contact">
-  <div class="container">
-    <div class="section-head">
-      <span class="tag">સંપર્ક કરો</span>
-      <h2>Contact — શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ</h2>
-      <p>સેન્ટર પર આવો, કોલ કરો અથવા WhatsApp પર ડોક્યુમેન્ટ્સ મોકલો.</p>
-    </div>
-
-    <div class="contact-grid">
-      <div>
-        <div class="contact-item"><div class="icon">📍</div><div><h4>સરનામું (Address)</h4><p><!-- EDIT: તમારું પૂરું સરનામું અહીં લખો --> તમારું ગામ / શહેર, તાલુકો ___ ,<br>જિલ્લો ___ , ગુજરાત - ______</p></div></div>
-        <div class="contact-item"><div class="icon">📞</div><div><h4>Mobile / WhatsApp નંબર</h4><p><a href="tel:+918511566026">8511566026</a><br><a href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%95%E0%AA%BE%E0%AA%B0%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20%E0%AA%8F%E0%AA%95%20%E0%AA%B8%E0%AB%87%E0%AA%B5%E0%AA%BE%20%E0%AA%9C%E0%AA%B0%E0%82%82%E0%AA%B0%20%E0%AA%9B%E0%AB%87." target="_blank" rel="noopener">WhatsApp પર ચેટ કરો ↗</a></p></div></div>
-        <div class="contact-item"><div class="icon">✉️</div><div><h4>Email ID</h4><p><a href="mailto:khushidigitalseva11@gmail.com">khushidigitalseva11@gmail.com</a></p></div></div>
-        <div class="contact-item"><div class="icon">🕘</div><div><h4>સમય (Timing / Booking)</h4><p><!-- EDIT: સમય બદલવો હોય તો અહીં બદલો --> સોમવાર – શનિવાર: <strong>બપોરે 1:00 PM – રાત્રે 9:00 PM</strong> (Booking માટે)<br>રવિવાર: Booking બંધ / ફક્ત WhatsApp Inquiry</p><button type="button" class="book-btn" data-book-open style="margin-top:8px">📅 તમારો સમય Book કરો</button></div></div>
-
-        <div class="map-placeholder">
-          <div><div style="font-size:2rem">🗺️</div><strong>તમારું Location Map અહીં મૂકો</strong><br><small>Google Maps માંથી Embed Code કોપી કરીને આ બોક્સ બદલો</small></div>
-        </div>
-
-        <div class="mybookings">
-          <h3 style="color:var(--primary);margin-bottom:6px">📋 મારી Bookings (આ ફોન પર)</h3>
-          <p style="color:var(--muted);font-size:.9rem;margin-bottom:12px">તમે કરેલી Booking અહીં દેખાશે. WhatsApp પર મોકલ્યા પછી તમારી Booking <strong style="color:var(--green-d)">Confirm</strong> થશે.</p>
-          <div id="myBookingsList"></div>
-        </div>
-      </div>
-
-      <div class="panel">
-        <h3>Enquiry મોકલો — WhatsApp પર જશે</h3>
-        <p style="color:var(--muted);font-size:.93rem">ફક્ત માહિતી જોઈએ છે? ફોર્મ ભરો → "WhatsApp પર મોકલો" દબાવો → તમારો WhatsApp ખુલશે અને મેસેજ તૈયાર હશે. <strong>સેવા Book કરવા માટે ઉપર "Book કરો" બટન વાપરો</strong> — ત્યાં તમને તારીખ-સમય મળશે. અગત્યના કામ માટે સીધો કોલ કરો: <strong>8511566026</strong></p>
-        <form id="enquiryForm">
-          <div class="form-row">
-            <div><label for="fName">તમારું નામ *</label><input id="fName" type="text" placeholder="તમારું નામ લખો" required></div>
-            <div><label for="fPhone">મોબાઈલ નંબર *</label><input id="fPhone" type="tel" inputmode="numeric" placeholder="10 અંકનો નંબર" pattern="[0-9]{10}" required></div>
-          </div>
-          <label for="fService">કઈ સેવા જોઈએ છે? *</label>
-          <select id="fService" required></select>
-          <label for="fMessage">વિગત (Optional)</label>
-          <textarea id="fMessage" rows="4" placeholder="દા.ત. નવું પાનકાર્ડ બનાવવું છે, ડોક્યુમેન્ટ્સ WhatsApp પર મોકલું છું..."></textarea>
-          <button class="btn btn-green" type="submit" style="margin-top:18px">💬 WhatsApp પર Enquiry મોકલો →</button>
-          <div class="form-msg" id="formMsg">✅ તૈયાર છે! WhatsApp ખુલી રહ્યું છે — Send દબાવો તો અમને મેસેજ મળશે.</div>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
+<section class="page" id="page-contact"><div class="container">
+<div class="section-head"><span class="tag">સંપર્ક કરો</span><h2>Contact — શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ</h2><p>સેન્ટર પર આવો, કોલ કરો અથવા WhatsApp પર ઓર્ડર આપો.</p></div>
+<div class="contact-grid"><div>
+<div class="contact-item"><div class="icon">📍</div><div><h4>સરનામું (Address)</h4><p>૬૧-એ, આત્મીય વિલા શોપિંગ,<br>કોસમાડી ગામ, કોસમાડી,<br>તાલુકો: અંકલેશ્વર, જિલ્લો: ભરૂચ,<br>પિનકોડ: 393001, ગુજરાત</p></div></div>
+<div class="contact-item"><div class="icon">📞</div><div><h4>Mobile / WhatsApp</h4><p><a href="tel:+918511566026">8511566026</a><br><a href="https://wa.me/918511566026" target="_blank" rel="noopener">WhatsApp પર ચેટ કરો ↗</a></p></div></div>
+<div class="contact-item"><div class="icon">✉️</div><div><h4>Email ID</h4><p><a href="mailto:khushidigitalseva11@gmail.com">khushidigitalseva11@gmail.com</a></p></div></div>
+<div class="contact-item"><div class="icon">🪪</div><div><h4>PVC કાર્ડ ઓર્ડર</h4><p>ઓનલાઈન ઓર્ડર કરો — પેમેન્ટ પછી All India Courier.</p><button class="order-btn" data-order-open style="margin-top:8px">🪪 PVC ઓર્ડર કરો</button></div></div>
+<div style="background:#eef4fb;border:2px dashed #93c5fd;border-radius:18px;padding:22px;text-align:center;color:var(--primary)"><div style="font-size:2rem">🗺️</div><strong>૬૧-એ આત્મીય વિલા શોપિંગ, કોસમાડી, અંકલેશ્વર</strong><br><small>તાલુકો અંકલેશ્વર, જિલ્લો ભરૂચ - 393001</small><br><a href="https://www.google.com/maps/search/?api=1&query=Atmiya+Villa+Shopping+Kosamadi+Ankleshwar+Bharuch+393001" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;background:var(--primary);color:#fff;font-weight:800;padding:9px 16px;border-radius:999px">Google Maps પર જુઓ ↗</a></div>
+</div>
+<div class="panel"><h3>Enquiry મોકલો — WhatsApp પર જશે</h3><p style="color:var(--muted);font-size:.93rem">ફક્ત માહિતી જોઈએ છે? ફોર્મ ભરો. PVC કાર્ડ માટે “PVC ઓર્ડર કરો” વાપરો.</p>
+<form id="enquiryForm"><div class="form-row"><div><label>તમારું નામ *</label><input id="fName" type="text" placeholder="તમારું નામ લખો" required></div><div><label>મોબાઈલ નંબર *</label><input id="fPhone" type="tel" inputmode="numeric" placeholder="10 અંકનો નંબર" pattern="[0-9]{10}" required></div></div>
+<label>કઈ સેવા જોઈએ છે? *</label><select id="fService" required></select>
+<label>વિગત (Optional)</label><textarea id="fMessage" rows="4" placeholder="દા.ત. નવું પાનકાર્ડ બનાવવું છે..."></textarea>
+<button class="btn btn-green" type="submit" style="margin-top:18px">💬 WhatsApp પર Enquiry મોકલો →</button></form></div>
+</div></div></section>
 </main>
 
-<footer>
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <h4>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ</h4>
-        <p style="font-size:.93rem">તમારી બધી ઓનલાઈન સરકારી સેવાઓ માટે ભરોસાપાત્ર સ્થળ — પાનકાર્ડ, આયુષ્માન, PM કિસાન, PF, દાખલાઓ અને PVC કાર્ડ પ્રિન્ટિંગ.</p>
-        <p style="margin-top:12px;font-size:.93rem">📞 <a href="tel:+918511566026" style="display:inline;padding:0">8511566026</a><br>✉️ <a href="mailto:khushidigitalseva11@gmail.com" style="display:inline;padding:0">khushidigitalseva11@gmail.com</a></p>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <a href="#" data-nav="home">Home</a>
-        <a href="#" data-nav="services">Services</a>
-        <a href="#" data-nav="schemes">CSC Schemes</a>
-        <a href="#" data-nav="contact">Contact</a>
-        <a href="#" data-book-open>📅 Booking કરો</a>
-      </div>
-      <div>
-        <h4>Portals & Forms</h4>
-        <a href="#" data-nav="digital-gujarat">Digital Gujarat</a>
-        <a href="#" data-nav="online-forms">Online Forms</a>
-        <a href="https://www.digitalgujarat.gov.in" target="_blank" rel="noopener">Digital Gujarat Portal ↗</a>
-        <a href="https://www.pmkisan.gov.in" target="_blank" rel="noopener">PM Kisan ↗</a>
-      </div>
-      <div>
-        <h4>સંપર્ક</h4>
-        <a href="tel:+918511566026">📞 8511566026</a>
-        <a href="https://wa.me/918511566026" target="_blank" rel="noopener">💬 WhatsApp કરો</a>
-        <a href="mailto:khushidigitalseva11@gmail.com">✉️ Email કરો</a>
-        <a href="#" data-book-open>📅 Booking કરો</a>
-      </div>
-    </div>
-    <div class="footer-bottom">© <span id="year"></span> શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ. All Rights Reserved. | 🙏 જય શ્રી રાધે કૃષ્ણ</div>
-  </div>
-</footer>
+<footer><div class="container"><div class="footer-grid">
+<div><h4>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ</h4><p style="font-size:.93rem">PVC કાર્ડ પ્રિન્ટિંગ અને બધી ઓનલાઈન સરકારી સેવાઓ.</p><p style="margin-top:12px;font-size:.93rem">📞 <a href="tel:+918511566026" style="display:inline;padding:0">8511566026</a><br>✉️ <a href="mailto:khushidigitalseva11@gmail.com" style="display:inline;padding:0">khushidigitalseva11@gmail.com</a></p></div>
+<div><h4>સરનામું</h4><p style="font-size:.93rem">૬૧-એ, આત્મીય વિલા શોપિંગ,<br>કોસમાડી ગામ, કોસમાડી,<br>તા. અંકલેશ્વર, જી. ભરૂચ - 393001</p></div>
+<div><h4>Quick Links</h4><a href="#" data-nav="home">Home</a><a href="#" data-nav="services">Services</a><a href="#" data-nav="contact">Contact</a><a href="#" data-order-open>🪪 PVC કાર્ડ ઓર્ડર કરો</a></div>
+<div><h4>Portals</h4><a href="#" data-nav="digital-gujarat">Digital Gujarat</a><a href="#" data-nav="online-forms">Online Forms</a><a href="https://www.digitalgujarat.gov.in" target="_blank" rel="noopener">Digital Gujarat ↗</a><a href="https://www.pmkisan.gov.in" target="_blank" rel="noopener">PM Kisan ↗</a></div>
+</div><div class="footer-bottom">© <span id="year"></span> શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ | ૬૧-એ આત્મીય વિલા શોપિંગ, કોસમાડી, અંકલેશ્વર, ભરૂચ - 393001 | 🙏 જય શ્રી રાધે કૃષ્ણ</div></div></footer>
+<a class="floating-wa" href="https://wa.me/918511566026" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
-<a class="floating-wa" href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%95%E0%AA%BE%E0%AA%B0%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20%E0%AA%8F%E0%AA%95%20%E0%AA%B8%E0%AB%87%E0%AA%B5%E0%AA%BE%20%E0%AA%9C%E0%AA%B0%E0%82%82%E0%AA%B0%20%E0%AA%9B%E0%AB%87." target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
-
-<!-- ================= BOOKING MODAL ================= -->
-<div class="modal-overlay" id="bookingModal">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
-    <div class="modal-head">
-      <div>
-        <h2 id="bookingTitle">📅 તમારી Booking કરો</h2>
-        <p>સોમ–શનિ • બપોરે 1:00 PM – રાત્રે 9:00 PM • દર 30 મિનિટે 1 Customer</p>
-      </div>
-      <button class="modal-close" id="bookingClose" aria-label="Close">✕</button>
-    </div>
-
-    <div class="modal-body" id="bookingFormView">
-      <div class="book-error" id="bookError"></div>
-
-      <div class="book-section">
-        <h4>1️⃣ તમારી સેવા</h4>
-        <p class="hint">કઈ સેવા માટે Booking કરવી છે?</p>
-        <label for="bService" class="hint" style="font-weight:800;color:var(--primary);margin-bottom:6px">સેવા પસંદ કરો *</label>
-        <select id="bService" style="width:100%;padding:13px 15px;border:2px solid var(--line);border-radius:12px;font:inherit;background:#fff" required></select>
-        <div class="docs-box" id="bDocsBox" style="margin-top:14px"></div>
-      </div>
-
-      <div class="book-section">
-        <h4>2️⃣ તમારી વિગત</h4>
-        <div class="form-row">
-          <div><label for="bName">તમારું નામ *</label><input id="bName" type="text" placeholder="તમારું નામ લખો"></div>
-          <div><label for="bPhone">મોબાઈલ નંબર *</label><input id="bPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 અંકનો નંબર (WhatsApp વાળો)"></div>
-        </div>
-        <label for="bGram">ગામ / શહેર (Optional)</label>
-        <input id="bGram" type="text" placeholder="દા.ત. — ગામનું નામ, તાલુકો">
-      </div>
-
-      <div class="book-section">
-        <h4>3️⃣ કૉલ કેવો જોઈએ છે?</h4>
-        <p class="hint">Form ભરવા માટે Video Call, સામાન્ય Phone Call — કે ફક્ત માહિતી માટે Inquiry?</p>
-        <div class="call-options" id="callOptions">
-          <button type="button" class="call-opt" data-calltype="video-call"><span class="rec-badge">સૌથી સારો</span><span class="co-icon">📹</span><strong>Video Call પર Form</strong><small>સાથે મળીને ફોર્મ ભરશું<br>દસ્તાવેજો Screen પર જોઈ શકશો</small></button>
-          <button type="button" class="call-opt" data-calltype="phone-call"><span class="co-icon">📞</span><strong>Phone Call પર Form</strong><small>સામાન્ય કૉલ પર<br>ફોર્મ ભરવામાં મદદ</small></button>
-          <button type="button" class="call-opt" data-calltype="inquiry"><span class="co-icon">💬</span><strong>ફક્ત Inquiry</strong><small>માહિતી જોઈએ છે<br>પછી Booking નક્કી કરીશું</small></button>
-        </div>
-        <div class="call-note" id="callNote">👆 ઉપરથી એક Option પસંદ કરો — પસંદ કર્યા પછી અહીં તેની વિગત દેખાશે.</div>
-      </div>
-
-      <div class="book-section">
-        <h4>4️⃣ તારીખ અને સમય પસંદ કરો</h4>
-        <p class="hint">Booking ફક્ત <strong>બપોરે 12:00 પછી</strong> — <strong>1:00 PM થી 9:00 PM</strong> સુધી. દર 30 મિનિટે ફક્ત 1 Customer. લાલ / ભૂરા Slot ભરાઈ ગયેલા કે પૂરા થયેલા છે.</p>
-        <div class="date-row" id="dateChips"></div>
-        <div style="margin-top:10px"><label for="bDate" style="display:inline;font-weight:800">📅 અથવા બીજી તારીખ પસંદ કરો:</label> <input type="date" id="bDate" class="date-input"></div>
-        <div class="slots" id="slotsGrid" style="margin-top:14px"></div>
-        <div class="slots-legend">
-          <span><span class="legend-dot" style="background:#dcfce7;border:1.5px solid #86efac"></span>ખાલી છે — Book કરી શકો છો</span>
-          <span><span class="legend-dot" style="background:#fee2e2;border:1.5px solid #fca5a5"></span>ભરાયેલો Slot</span>
-          <span><span class="legend-dot" style="background:#e2e8f0;border:1.5px solid #cbd5e1"></span>સમય પૂરો થયો</span>
-        </div>
-        <p class="hint" id="slotsInfo" style="margin-top:8px"></p>
-      </div>
-
-      <div class="summary-box" id="summaryBox"></div>
-
-      <div class="book-section" style="margin-top:22px">
-        <button type="button" class="btn btn-green" id="confirmBookingBtn" style="font-size:1.05rem;padding:16px">✅ Booking Confirm કરો</button>
-        <p class="hint" style="text-align:center;margin-top:10px">Booking થયા પછી તમારે આ વિગત <strong>WhatsApp પર મોકલવાની</strong> રહેશે — એટલે અમને ખબર પડશે અને તમારો નંબર સેવ થઈ જશે.</p>
-      </div>
-    </div>
-
-    <div class="modal-body" id="bookingSuccessView" style="display:none"></div>
-  </div>
+<div class="modal-overlay" id="orderModal"><div class="modal" role="dialog" aria-modal="true">
+<div class="modal-head"><div><h2>🪪 PVC કાર્ડ ઓર્ડર કરો</h2><p>Tick કરો • સંખ્યા લખો • સરનામું આપો • પેમેન્ટ પછી Courier</p></div><button class="modal-close" id="orderClose">✕</button></div>
+<div class="modal-body" id="orderFormView">
+<div class="book-error" id="orderError"></div>
+<form id="pvcForm" novalidate>
+<div class="order-section"><h4>1️⃣ કયું PVC કાર્ડ પ્રિન્ટ કરવું છે? — Tick કરો ✓</h4><p class="hint">જેટલા કાર્ડ પ્રિન્ટ કરાવવા હોય તેટલા પર <strong>Tick ✓</strong> કરો, પછી <strong>કેટલા નંગ</strong> લખો. દરેક કાર્ડ ₹150/-</p><div class="pvc-list" id="pvcTickList"></div></div>
+<div class="order-section"><h4>2️⃣ કાર્ડની PDF / ફોટો કેવી રીતે આપશો? — Tick કરો ✓</h4>
+<label class="tick-row"><input type="checkbox" id="tickHavePdf"><span><strong>મારી પાસે ચોખ્ખી PDF / ફોટો છે — WhatsApp પર મોકલીશ 📲</strong><small>કાર્ડની ચોખ્ખી PDF કે સ્પષ્ટ ફોટો WhatsApp પર મોકલો, અમે એ જ PDF પરથી PVC પ્રિન્ટ કરીશું.</small></span></label>
+<label class="tick-row"><input type="checkbox" id="tickNeedDownload"><span><strong>મારી પાસે ચોખ્ખી PDF / ફોટો નથી — ડાઉનલોડ કરવામાં મદદ જોઈએ છે ⬇️</strong><small>અમે પહેલા તમારા કાર્ડની ચોખ્ખી PDF / ફોટો ડાઉનલોડ કરી આપીશું, પછી PVC પ્રિન્ટ થશે.</small></span></label>
+<p class="hint">👆 બેમાંથી એક Tick કરો. PDF હોય તો પહેલું, ન હોય તો બીજું.</p></div>
+<div class="order-section"><h4>3️⃣ તમારી વિગત અને Courier માટે સરનામું 📍</h4>
+<div class="form-row"><div><label>તમારું નામ *</label><input id="oName" type="text" placeholder="પૂરું નામ લખો"></div><div><label>મોબાઈલ નંબર (WhatsApp વાળો) *</label><input id="oPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 અંકનો નંબર"></div></div>
+<label>ગામ / શહેર (Optional)</label><input id="oGram" type="text" placeholder="દા.ત. કોસમાડી, અંકલેશ્વર">
+<label>કુરિયર માટે પૂરું સરનામું *</label><textarea id="oAddr" rows="3" placeholder="મકાન નંબર, શેરી / સોસાયટીનું નામ, લેન્ડમાર્ક..."></textarea>
+<div class="form-row"><div><label>તાલુકો *</label><input id="oTaluka" type="text" placeholder="તાલુકાનું નામ"></div><div><label>જિલ્લો *</label><input id="oDistrict" type="text" placeholder="જિલ્લાનું નામ"></div></div>
+<div class="form-row"><div><label>પિનકોડ *</label><input id="oPin" type="tel" inputmode="numeric" maxlength="6" placeholder="6 અંકનો પિનકોડ"></div><div><label>રાજ્ય</label><input id="oState" type="text" placeholder="ગુજરાત"></div></div>
 </div>
+<div class="order-section"><h4>4️⃣ પેમેન્ટ</h4>
+<label class="tick-row"><input type="checkbox" id="tickPayment"><span><strong>પેમેન્ટ કરી દીધું છે / કરી આપીશ — સ્ક્રીનશોટ WhatsApp પર મોકલીશ 💳</strong><small>પેમેન્ટ કન્ફર્મ થયા પછી જ તમારું PVC કાર્ડ Courier કરવામાં આવશે.</small></span></label>
+<div class="summary-box" id="orderSummary"></div>
+</div>
+<button type="submit" class="btn btn-green" style="font-size:1.05rem;padding:16px">✅ ઓર્ડર WhatsApp પર મોકલો</button>
+<p class="hint" style="text-align:center;margin-top:10px">બટન દબાવતા WhatsApp ખુલશે — ત્યાં Send દબાવો એટલે અમને તમારો ઓર્ડર મળશે. પછી PDF / ફોટો અને પેમેન્ટ સ્ક્રીનશોટ મોકલો.</p>
+</form></div>
+<div class="modal-body" id="orderSuccessView" style="display:none"></div>
+</div></div>
+
 <script>
-/* ============================================================
-   SERVICES DATA — સર્વિસ ચાર્જ / ડોક્યુમેન્ટ્સ બદલવા માટે
-   અહીંનો charge અને docs બદલો, આખું પેજ આપોઆપ અપડેટ થશે.
-   cat: id = ID કાર્ડ | yojana = યોજના | dakhlo = દાખલા/જમીન | online = Online
-============================================================ */
-const WA_NUMBER = "918511566026"; // Country code સાથે WhatsApp નંબર
-const LINKED = "મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)";
-
-const SERVICES = [
-  {icon:"💳", name:"નવું પાનકાર્ડ", en:"New PAN Card", cat:"id", charge:"₹150/-", docs:["આધારકાર્ડ","પાસપોર્ટ સાઇઝ ફોટો",LINKED,"સહી","Email ID","માતાનું પૂરું નામ","પિતાનું પૂરું નામ","ચૂંટણી કાર્ડ / ડ્રાઇવિંગ લાઇસન્સ / જન્મનો દાખલો (આમાંથી કોઈપણ એક) — ન હોય તો અમારો સંપર્ક કરો"]},
-  {icon:"✏️", name:"પાનકાર્ડમાં સુધારો", en:"PAN Card Correction", cat:"id", charge:"₹150/-", docs:["આધારકાર્ડ","જૂનું પાનકાર્ડ","પાસપોર્ટ સાઇઝ ફોટો",LINKED,"સહી","Email ID","માતાનું પૂરું નામ","પિતાનું પૂરું નામ","ચૂંટણી કાર્ડ / ડ્રાઇવિંગ લાઇસન્સ / જન્મનો દાખલો (આમાંથી કોઈપણ એક) — ન હોય તો અમારો સંપર્ક કરો"]},
-  {icon:"👶", name:"Minor પાનકાર્ડ", en:"Minor PAN — 18 વર્ષથી નીચેના બાળકો માટે", cat:"id", charge:"₹150/-", docs:["બાળકનો આધારકાર્ડ","બાળકનો જન્મનો દાખલો",LINKED,"પાસપોર્ટ સાઇઝ ફોટો","સહી","Email ID","માતાનું પૂરું નામ","પિતાનું પૂરું નામ"]},
-  {icon:"🏗️", name:"ઈ-નિર્માણ કાર્ડ", en:"E-Nirman Card", cat:"yojana", charge:"₹150/-", docs:["આધારકાર્ડ","પાસપોર્ટ સાઇઝ ફોટો",LINKED,"સહી","રેશનકાર્ડ","બેંક પાસબુક","Email ID","ચૂંટણી કાર્ડ / ડ્રાઇવિંગ લાઇસન્સ / જન્મનો દાખલો (આમાંથી કોઈપણ એક) — ન હોય તો અમારો સંપર્ક કરો"]},
-  {icon:"❤️", name:"આયુષ્માન કાર્ડ — નવું", en:"New Ayushman Card", cat:"yojana", charge:"₹150/-", docs:["આધારકાર્ડ","રેશનકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","આવકનો દાખલો","જાતિનો દાખલો","પાસપોર્ટ સાઇઝ ફોટો"]},
-  {icon:"🔄", name:"આયુષ્માન કાર્ડ અપડેટ / KYC", en:"Ayushman Update / KYC", cat:"yojana", charge:"₹50/-", docs:["રેશનકાર્ડ","આધારકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)"]},
-  {icon:"🚜", name:"PM કિસાન સન્માન નિધિ", en:"PM Kisan — સહાય ₹2,000/-", cat:"yojana", charge:"KYC ₹50/-", docs:["આધારકાર્ડ","જમીનના દસ્તાવેજ (8-અ નો ઉતારો / 7/12 ઉતારો)","રેશનકાર્ડ","મરણનો દાખલો (લાગુ પડતું હોય તો)","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)"]},
-  {icon:"👰", name:"કુંવરબાઈનું મામેરું યોજના", en:"Kunvarbai Nu Mameru — સહાય ₹12,000/-", cat:"yojana", charge:"₹200/-", docs:["દીકરીનો આધારકાર્ડ","પિતાનું આધારકાર્ડ","વરનું આધારકાર્ડ","રેશનકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","આવકનો દાખલો — પિતાનો (પિતા ન હોય તો માતાનો / વાલીનો દાખલો)","લગ્ન પ્રમાણપત્ર (Marriage Certificate)","વર અને કન્યા લગ્નનો ફોટો","કન્યાનો પાસપોર્ટ સાઇઝ ફોટો"]},
-  {icon:"🌾", name:"ખેડૂત નોંધણી", en:"Farmer Registration (Formal)", cat:"yojana", charge:"₹150/-", docs:["આધારકાર્ડ","જમીનના દસ્તાવેજ (8-અ નો ઉતારો / 7/12 ઉતારો)","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)"]},
-  {icon:"👷", name:"ઈ-શ્રમ", en:"E-Shram Card", cat:"yojana", charge:"₹150/-", docs:["આધારકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","બેંક પાસબુક"]},
-  {icon:"🏥", name:"ABHA કાર્ડ", en:"ABHA Card", cat:"yojana", charge:"₹150/-", docs:["આધારકાર્ડ","Email ID","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)"]},
-  {icon:"🗳️", name:"નવું ચૂંટણી કાર્ડ", en:"New Voter ID Card", cat:"id", charge:"₹150/-", docs:["આધારકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","પાસપોર્ટ સાઇઝ ફોટો","માતાનું ચૂંટણી કાર્ડ","પિતાનું ચૂંટણી કાર્ડ","પતિનું ચૂંટણી કાર્ડ (લાગુ પડે તો)"]},
-  {icon:"✏️", name:"ચૂંટણીમાં સુધારો", en:"Voter ID Correction", cat:"id", charge:"WhatsApp પર પૂછો", docs:["જૂનું ચૂંટણી કાર્ડ","આધારકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","પાસપોર્ટ સાઇઝ ફોટો"]},
-  {icon:"📜", name:"આવકનો દાખલો", en:"Income Certificate", cat:"dakhlo", charge:"₹150/-", docs:["આધારકાર્ડ","રેશનકાર્ડ","લાઈટ બિલ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","પગાર સ્લીપ (નોકરી કરતા હોય તો)","Income Tax Return (બિઝનેસ કરતા હોય તો)","8-અ નો ઉતારો / 7/12 ઉતારો (ખેતી કરતા હોય તો)","પાનકાર્ડ"]},
-  {icon:"📄", name:"8-અ / 7-12 ઉતારો PDF ડાઉનલોડ", en:"Land Utara PDF — WhatsApp પર મેળવો", cat:"dakhlo", charge:"₹10/- <small>પ્રતિ ખાતા / સર્વે નંબર</small>", docs:["તાલુકાનું નામ","જિલ્લાનું નામ","ગામનું નામ","ખાતા નંબર","સર્વે નંબર","મોબાઈલ નંબર (જેના પર WhatsApp ચાલતું હોય) — માહિતી મળ્યા પછી PDF WhatsApp પર મોકલવામાં આવશે"]},
-  {icon:"💼", name:"PF Online Services", en:"PF Advance • Nomination • Bank/PAN KYC • Withdraw • New PF • Password Reset", cat:"online", charge:"₹150/-", docs:["આધારકાર્ડ","પાનકાર્ડ","બેંક પાસબુક","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","UAN નંબર"]},
-  {icon:"🧾", name:"Income Tax Return", en:"ITR Filing", cat:"online", charge:"₹1500/-", docs:["આધારકાર્ડ","પાનકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","બેંક પાસબુક"]},
-  {icon:"🏪", name:"Udyam Registration", en:"Udyam / MSME Certificate", cat:"online", charge:"₹150/- <small>+ સર્ટિફિકેટ ડિલિવરી ₹30/-</small>", docs:["આધારકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","બેંક પાસબુક","પાનકાર્ડ","તમારા Business નું નામ"]},
-  {icon:"🛡️", name:"પોલીસ વેરિફિકેશન (NOC)", en:"Police Verification / NOC", cat:"online", charge:"₹150/-", docs:["આધારકાર્ડ","પાસપોર્ટ સાઇઝ ફોટો","મોબાઈલ નંબર","તમારા નજીકના પોલીસ સ્ટેશનનું નામ"]},
-  {icon:"🪪", name:"PVC કાર્ડ પ્રિન્ટિંગ", en:"PVC Card Printing — All India Delivery", cat:"id", charge:"₹150/-", docs:["પાનકાર્ડ / આધારકાર્ડ / ઈ-નિર્માણ કાર્ડ / આયુષ્માન કાર્ડ / PF કાર્ડ / ચૂંટણી કાર્ડ / ઈ-શ્રમ / ABHA કાર્ડ / ડ્રાઇવિંગ લાઇસન્સ કાર્ડ — આમાંથી જે કાર્ડ પ્રિન્ટ કરાવવું હોય તેની વિગત WhatsApp પર મોકલો","કસ્ટમ કાર્ડ પ્રિન્ટિંગ પણ ઉપલબ્ધ — ડિઝાઇન / ફોટો WhatsApp પર મોકલો"]}
+const WA_NUMBER="918511566026";
+const PVC_PRICE=150;
+const PVC_CARDS=[
+ {icon:"💳",name:"પાનકાર્ડ"},{icon:"🆔",name:"આધારકાર્ડ"},{icon:"🏗️",name:"ઈ-નિર્માણ કાર્ડ"},
+ {icon:"❤️",name:"આયુષ્માન કાર્ડ"},{icon:"💼",name:"PF કાર્ડ"},{icon:"🗳️",name:"ચૂંટણી કાર્ડ"},
+ {icon:"👷",name:"ઈ-શ્રમ કાર્ડ"},{icon:"🏥",name:"ABHA કાર્ડ"},{icon:"🚗",name:"ડ્રાઇવિંગ લાઇસન્સ કાર્ડ"},
+ {icon:"🪪",name:"કસ્ટમ કાર્ડ (અન્ય કોઈ પણ)"}
 ];
-
-/* ---------- સામાન્ય Helpers ---------- */
-function waLink(text){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text); }
-function plainCharge(s){
-  if(!s) return "WhatsApp પર પૂછો";
-  return s.charge.replace(/<[^>]*>/g,"").trim();
-}
-function esc(s){
-  return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-}
-function findService(name){
-  if(!name) return null;
-  let s = SERVICES.find(x => x.name === name);
-  if(s) return s;
-  s = SERVICES.find(x => name.indexOf(x.name) >= 0 || x.name.indexOf(name) >= 0);
-  return s || null;
-}
-
-const SERVICES_GRID = document.getElementById('servicesGrid');
+const LINKED="મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)";
+const SERVICES=[
+ {icon:"💳",name:"નવું પાનકાર્ડ",en:"New PAN Card",cat:"id",charge:"₹150/-",docs:["આધારકાર્ડ","પાસપોર્ટ સાઇઝ ફોટો",LINKED,"સહી","Email ID","માતાનું પૂરું નામ","પિતાનું પૂરું નામ"]},
+ {icon:"✏️",name:"પાનકાર્ડમાં સુધારો",en:"PAN Card Correction",cat:"id",charge:"₹150/-",docs:["આધારકાર્ડ","જૂનું પાનકાર્ડ","પાસપોર્ટ સાઇઝ ફોટો",LINKED,"સહી","Email ID"]},
+ {icon:"👶",name:"Minor પાનકાર્ડ",en:"Minor PAN",cat:"id",charge:"₹150/-",docs:["બાળકનો આધારકાર્ડ","બાળકનો જન્મનો દાખલો",LINKED,"ફોટો","સહી","Email ID"]},
+ {icon:"🏗️",name:"ઈ-નિર્માણ કાર્ડ",en:"E-Nirman Card",cat:"yojana",charge:"₹150/-",docs:["આધારકાર્ડ","ફોટો",LINKED,"સહી","રેશનકાર્ડ","બેંક પાસબુક","Email ID"]},
+ {icon:"❤️",name:"આયુષ્માન કાર્ડ — નવું",en:"New Ayushman Card",cat:"yojana",charge:"₹150/-",docs:["આધારકાર્ડ","રેશનકાર્ડ",LINKED,"આવકનો દાખલો","જાતિનો દાખલો","ફોટો"]},
+ {icon:"🔄",name:"આયુષ્માન કાર્ડ અપડેટ / KYC",en:"Ayushman Update / KYC",cat:"yojana",charge:"₹50/-",docs:["રેશનકાર્ડ","આધારકાર્ડ",LINKED]},
+ {icon:"🚜",name:"PM કિસાન સન્માન નિધિ",en:"PM Kisan — સહાય ₹2,000/-",cat:"yojana",charge:"KYC ₹50/-",docs:["આધારકાર્ડ","8-અ / 7-12 ઉતારો","રેશનકાર્ડ",LINKED]},
+ {icon:"👰",name:"કુંવરબાઈનું મામેરું યોજના",en:"Kunvarbai Nu Mameru — સહાય ₹12,000/-",cat:"yojana",charge:"₹200/-",docs:["દીકરીનો આધારકાર્ડ","પિતાનું આધારકાર્ડ","વરનું આધારકાર્ડ","રેશનકાર્ડ","આવકનો દાખલો","લગ્ન પ્રમાણપત્ર","લગ્નનો ફોટો","કન્યાનો ફોટો"]},
+ {icon:"🌾",name:"ખેડૂત નોંધણી",en:"Farmer Registration",cat:"yojana",charge:"₹150/-",docs:["આધારકાર્ડ","8-અ / 7-12 ઉતારો",LINKED]},
+ {icon:"👷",name:"ઈ-શ્રમ",en:"E-Shram Card",cat:"yojana",charge:"₹150/-",docs:["આધારકાર્ડ",LINKED,"બેંક પાસબુક"]},
+ {icon:"🏥",name:"ABHA કાર્ડ",en:"ABHA Card",cat:"yojana",charge:"₹150/-",docs:["આધારકાર્ડ","Email ID",LINKED]},
+ {icon:"🗳️",name:"નવું ચૂંટણી કાર્ડ",en:"New Voter ID Card",cat:"id",charge:"₹150/-",docs:["આધારકાર્ડ",LINKED,"ફોટો","માતા-પિતાનું ચૂંટણી કાર્ડ"]},
+ {icon:"📜",name:"આવકનો દાખલો",en:"Income Certificate",cat:"dakhlo",charge:"₹150/-",docs:["આધારકાર્ડ","રેશનકાર્ડ","લાઈટ બિલ",LINKED,"પગાર સ્લીપ / ITR / 8-અ (લાગુ પડે તો)","પાનકાર્ડ"]},
+ {icon:"📄",name:"8-અ / 7-12 ઉતારો PDF ડાઉનલોડ",en:"Land Utara PDF",cat:"dakhlo",charge:"₹10/- <small>પ્રતિ ખાતા / સર્વે નંબર</small>",docs:["તાલુકો, જિલ્લો, ગામનું નામ","ખાતા નંબર","સર્વે નંબર","WhatsApp મોબાઈલ નંબર"]},
+ {icon:"💼",name:"PF Online Services",en:"PF Advance • Nomination • KYC • Withdraw",cat:"online",charge:"₹150/-",docs:["આધારકાર્ડ","પાનકાર્ડ","બેંક પાસબુક",LINKED,"UAN નંબર"]},
+ {icon:"🧾",name:"Income Tax Return",en:"ITR Filing",cat:"online",charge:"₹1500/-",docs:["આધારકાર્ડ","પાનકાર્ડ",LINKED,"બેંક પાસબુક"]},
+ {icon:"🏪",name:"Udyam Registration",en:"Udyam / MSME Certificate",cat:"online",charge:"₹150/- <small>+ ડિલિવરી ₹30/-</small>",docs:["આધારકાર્ડ",LINKED,"બેંક પાસબુક","પાનકાર્ડ","Business નું નામ"]},
+ {icon:"🛡️",name:"પોલીસ વેરિફિકેશન (NOC)",en:"Police Verification / NOC",cat:"online",charge:"₹150/-",docs:["આધારકાર્ડ","ફોટો","મોબાઈલ નંબર","નજીકના પોલીસ સ્ટેશનનું નામ"]}
+];
+function waLink(t){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(t)}
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+document.getElementById('pvcHomeGrid').innerHTML=PVC_CARDS.map(c=>'<article class="card"><div class="icon">'+c.icon+'</div><h3>'+esc(c.name)+'</h3><p>PVC કાર્ડ પ્રિન્ટિંગ — પેમેન્ટ પછી કુરિયર</p><div class="card-foot"><span class="amount">₹150/- પ્રતિ કાર્ડ</span><br><button type="button" class="order-btn" data-order-card="'+esc(c.name)+'" style="margin-top:10px">🪪 આ કાર્ડ ઓર્ડર કરો</button></div></article>').join("");
+let activeCat="all";
 function renderServices(){
-  SERVICES_GRID.innerHTML = SERVICES.map((s,i) => `
-    <article class="card searchable" data-cat="${s.cat}" data-index="${i}">
-      <div class="icon">${s.icon}</div>
-      <h3>${s.name}</h3>
-      <div class="en">${s.en}</div>
-      <details><summary>જરૂરી ડોક્યુમેન્ટ્સ</summary>
-        <ul>${s.docs.map(d => `<li>${d}</li>`).join("")}</ul>
-      </details>
-      <div class="card-foot">
-        <div class="charge-row">
-          <span class="charge">સર્વિસ ચાર્જ ${s.charge}</span>
-          <button type="button" class="book-btn" data-book-index="${i}">📅 Book કરો</button>
-        </div>
-        <a class="wa-btn" target="_blank" rel="noopener" style="margin-top:10px" href="${waLink('નમસ્કાર, મારે "' + s.name + '" સર્વિસ વિશે માહિતી જોઈએ છે.')}">💬 WhatsApp પર પૂછો</a>
-      </div>
-    </article>`).join("");
+ document.getElementById('servicesGrid').innerHTML=SERVICES.map((s,i)=>'<article class="card searchable" data-cat="'+s.cat+'" data-index="'+i+'"><div class="icon">'+s.icon+'</div><h3>'+esc(s.name)+'</h3><div class="en">'+esc(s.en)+'</div><details><summary>જરૂરી ડોક્યુમેન્ટ્સ</summary><ul>'+s.docs.map(d=>'<li>'+d+'</li>').join("")+'</ul></details><div class="card-foot"><div class="charge-row"><span class="charge">સર્વિસ ચાર્જ '+s.charge+'</span><a class="wa-btn" target="_blank" rel="noopener" href="'+waLink('નમસ્કાર, મારે "'+s.name+'" સર્વિસ વિશે માહિતી જોઈએ છે.')+'">💬 WhatsApp પર પૂછો</a></div></div></article>').join("");
 }
 renderServices();
-
-/* ---------- Search + Category Filter ---------- */
-let activeCat = "all";
-const searchInput = document.getElementById('serviceSearch');
-function applyFilter(){
-  const q = (searchInput.value || "").toLowerCase().trim();
-  let visible = 0;
-  document.querySelectorAll('.searchable').forEach(card => {
-    const s = SERVICES[+card.dataset.index];
-    const hay = (s.name + " " + s.en + " " + s.docs.join(" ")).toLowerCase();
-    const okCat = activeCat === "all" || s.cat === activeCat;
-    const okQ = !q || hay.includes(q);
-    const show = okCat && okQ;
-    card.style.display = show ? "" : "none";
-    if(show) visible++;
-  });
-  document.getElementById('noResult').style.display = visible ? "none" : "block";
-}
-searchInput.addEventListener('input', applyFilter);
-document.getElementById('searchBtn').addEventListener('click', applyFilter);
-document.querySelectorAll('#catChips .chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('#catChips .chip').forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-    activeCat = chip.dataset.cat;
-    applyFilter();
-  });
-});
-
-/* ---------- Page Navigation ---------- */
-const pages = document.querySelectorAll('.page');
-const nav = document.getElementById('mainNav');
-const menuBtn = document.getElementById('menuBtn');
-function showPage(name){
-  const target = document.getElementById('page-' + name);
-  if(!target) return;
-  pages.forEach(p => p.classList.remove('active'));
-  target.classList.add('active');
-  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === name));
-  nav.classList.remove('open');
-  menuBtn.setAttribute('aria-expanded','false');
-  menuBtn.textContent = "☰";
-  window.scrollTo({top:0, behavior:'smooth'});
-  history.replaceState(null,'','#'+name);
-}
-document.addEventListener('click', e => {
-  const link = e.target.closest('[data-nav]');
-  if(link){ e.preventDefault(); showPage(link.dataset.nav); }
-});
-const hashPage = location.hash.replace('#','');
-if(hashPage && document.getElementById('page-'+hashPage)) showPage(hashPage);
-
-/* ---------- Mobile Menu ---------- */
-menuBtn.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
-  menuBtn.setAttribute('aria-expanded', open);
-  menuBtn.textContent = open ? "✕" : "☰";
-});
-
-/* ---------- Enquiry Form → WhatsApp ---------- */
-const fService = document.getElementById('fService');
-fService.innerHTML = '<option value="">-- સેવા પસંદ કરો --</option>' +
-  SERVICES.map(s => `<option>${esc(s.name)}</option>`).join("") +
-  '<option>બીજી કોઈ સેવા / માહિતી જોઈએ છે</option>';
-
-document.getElementById('enquiryForm').addEventListener('submit', e => {
-  e.preventDefault();
-  const name = document.getElementById('fName').value.trim();
-  const phone = document.getElementById('fPhone').value.trim();
-  const service = fService.value;
-  const msg = document.getElementById('fMessage').value.trim();
-  const text = "નમસ્કાર, મારું નામ " + name + " છે.\nમોબાઈલ નંબર: " + phone + "\nસેવા: " + service + (msg ? "\nવિગત: " + msg : "");
-  document.getElementById('formMsg').style.display = "block";
-  window.open(waLink(text), "_blank");
-});
-
-/* ============================================================
-   BOOKING SYSTEM
-   - સમય: સોમ–શનિ, બપોરે 1:00 PM – રાત્રે 9:00 PM, દર 30 મિનિટે 1 slot
-   - SLOT_START_MIN = 13:00 = 780 મિનિટ | SLOT_END_MIN = 21:00 = 1260 મિનિટ
-   - Bookings આ ફોનના localStorage માં સેવ થાય છે અને એ Slot બીજા માટે બંધ થાય છે
-   - સાચી Multi-device Booking માટે પછીથી Backend / Google Sheet જોડી શકાય છે
-============================================================ */
-const SLOT_START_MIN = 780;   // 1:00 PM
-const SLOT_END_MIN = 1260;    // 9:00 PM
-const SLOT_GAP_MIN = 30;
-const BOOKINGS_KEY = "srk_bookings_v1";
-const BOOKINGS_DAYS = 14;     // આજથી કેટલા દિવસ આગળ Booking કરી શકાય
-
-const CALL_TYPES = {
-  "video-call": {
-    label:"📹 Video Call પર Form ભરવું છે",
-    short:"Video Call પર Form",
-    note:"📹 <strong>Video Call પર Form ભરશું:</strong> નક્કી કરેલા સમયે અમે તમને <strong>WhatsApp Video Call</strong> કરીશું. તમે ડોક્યુમેન્ટ્સ સામે રાખો — અમે સાથે મળીને Step-by-Step Form ભરશું અને Screen પર વિગત બતાવીશું. સમય પૂરતો રાખો અને ઈન્ટરનેટ ચાલતું રાખો."
-  },
-  "phone-call": {
-    label:"📞 Phone Call પર Form ભરવું છે",
-    short:"Phone Call પર Form",
-    note:"📞 <strong>Phone Call પર Form ભરશું:</strong> નક્કી કરેલા સમયે અમે તમને <strong>સામાન્ય Phone Call</strong> કરીશું અને તમારું Form ભરવામાં મદદ કરીશું. ડોક્યુમેન્ટ્સ હાથમાં રાખો એટલે ઝડપથી કામ થશે."
-  },
-  "inquiry": {
-    label:"💬 ફક્ત Inquiry (માહિતી જોઈએ છે)",
-    short:"ફક્ત Inquiry",
-    note:"💬 <strong>ફક્ત Inquiry:</strong> આ Booking ફક્ત માહિતી / સલાહ માટે છે. નક્કી કરેલા સમયે અમે તમને કૉલ કરીને બધી વિગત સમજાવીશું — ડોક્યુમેન્ટ્સ, ચાર્જ અને આગળનું પગલું. તમને ગમે તો એ જ કૉલ પર Form Booking નક્કી કરી શકશો."
-  }
-};
-
-function loadBookings(){
-  try{ return JSON.parse(localStorage.getItem(BOOKINGS_KEY) || "[]"); }
-  catch(e){ return []; }
-}
-function saveBookings(list){
-  try{ localStorage.setItem(BOOKINGS_KEY, JSON.stringify(list)); }catch(e){}
-}
-function slotKey(dateStr, timeStr){ return dateStr + "_" + timeStr; }
-function isSlotBooked(dateStr, timeStr){
-  return loadBookings().some(b => b.date === dateStr && b.time === timeStr && b.status !== "cancelled");
-}
-function pruneOldBookings(){
-  const list = loadBookings();
-  const todayStr = toDateStr(new Date());
-  const kept = list.filter(b => b.date >= todayStr);
-  if(kept.length !== list.length) saveBookings(kept);
-}
-
-function toDateStr(d){
-  const y = d.getFullYear();
-  const m = String(d.getMonth()+1).padStart(2,"0");
-  const day = String(d.getDate()).padStart(2,"0");
-  return y + "-" + m + "-" + day;
-}
-function fmtDateHuman(dateStr){
-  const parts = dateStr.split("-").map(Number);
-  const d = new Date(parts[0], parts[1]-1, parts[2]);
-  const days = ["રવિવાર","સોમવાર","મંગળવાર","બુધવાર","ગુરુવાર","શુક્રવાર","શનિવાર"];
-  const months = ["જાન્યુઆરી","ફેબ્રુઆરી","માર્ચ","એપ્રિલ","મે","જૂન","જુલાઈ","ઓગસ્ટ","સપ્ટેમ્બર","ઓક્ટોબર","નવેમ્બર","ડિસેમ્બર"];
-  return days[d.getDay()] + ", " + d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
-}
-function fmtTime(mins){
-  let h = Math.floor(mins/60), m = mins % 60;
-  const ampm = h >= 12 ? "PM" : "AM";
-  let h12 = h % 12; if(h12 === 0) h12 = 12;
-  return h12 + ":" + String(m).padStart(2,"0") + " " + ampm;
-}
-function minutesFromHHMM(t){
-  const p = String(t).split(":");
-  return (+p[0])*60 + (+p[1]||0);
-}
-function genBookingId(){
-  const d = new Date();
-  const rand = String(Math.floor(1000 + Math.random()*9000));
-  return "SRK-" + toDateStr(d).replace(/-/g,"").slice(2) + "-" + rand;
-}
-function makeWaBookingText(b){
-  const lines = [
-    "🙏 નમસ્કાર, શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ",
-    "📅 નવી BOOKING — કૃપા કરી Confirm કરો",
-    "——————————————",
-    "Booking ID: " + b.id,
-    "નામ: " + b.name,
-    "મોબાઈલ: " + b.phone,
-    "સેવા: " + b.service,
-    "સર્વિસ ચાર્જ: " + b.charge,
-    "કૉલ પ્રકાર: " + b.callLabel,
-    "તારીખ: " + fmtDateHuman(b.date) + " (" + b.date + ")",
-    "સમય: " + b.time + " થી " + b.timeEnd,
-    "——————————————",
-    "હું આ સમયે ડોક્યુમેન્ટ્સ સાથે તૈયાર રહીશ."
-  ];
-  if(b.gram) lines.splice(4, 0, "ગામ / શહેર: " + b.gram);
-  return lines.join("\n");
-}
-
-/* ----- Booking Modal State ----- */
-const bookingModal = document.getElementById('bookingModal');
-const bookingFormView = document.getElementById('bookingFormView');
-const bookingSuccessView = document.getElementById('bookingSuccessView');
-const bService = document.getElementById('bService');
-const bDocsBox = document.getElementById('bDocsBox');
-const bName = document.getElementById('bName');
-const bPhone = document.getElementById('bPhone');
-const bGram = document.getElementById('bGram');
-const bDate = document.getElementById('bDate');
-const dateChipsEl = document.getElementById('dateChips');
-const slotsGrid = document.getElementById('slotsGrid');
-const slotsInfo = document.getElementById('slotsInfo');
-const summaryBox = document.getElementById('summaryBox');
-const callNote = document.getElementById('callNote');
-const bookError = document.getElementById('bookError');
-
-let selectedDateStr = "";
-let selectedSlotMin = null;   // minutes
-let selectedCallType = "";
-
-bService.innerHTML = '<option value="">-- સેવા પસંદ કરો --</option>' +
-  SERVICES.map((s,i) => `<option value="${i}">${esc(s.icon+" "+s.name+" — "+plainCharge(s))}</option>`).join("") +
-  '<option value="other">બીજી કોઈ સેવા / માહિતી જોઈએ છે</option>';
-
-function currentService(){
-  const v = bService.value;
-  if(v === "" || v === "other") return null;
-  return SERVICES[+v] || null;
-}
-function renderDocsBox(){
-  const s = currentService();
-  if(!s){
-    bDocsBox.innerHTML = '<h4>📄 જરૂરી ડોક્યુમેન્ટ્સ</h4><p style="color:var(--muted);font-size:.92rem">સેવા પસંદ કરો એટલે અહીં તેના જરૂરી ડોક્યુમેન્ટ્સની List દેખાશે. તમે Booking કરીને આ List WhatsApp પર પણ મેળવી શકશો.</p>';
-    return;
-  }
-  bDocsBox.innerHTML =
-    '<h4>📄 <span style="color:var(--primary)">' + esc(s.name) + '</span> માટે જરૂરી ડોક્યુમેન્ટ્સ</h4>' +
-    '<p style="color:var(--muted);font-size:.9rem;margin-bottom:6px">સર્વિસ ચાર્જ: <b style="color:#116b35">' + s.charge + '</b> &nbsp;•&nbsp; કૉલના દિવસે આ બધું સાથે રાખો અને WhatsApp પર પણ મોકલો.</p>' +
-    '<ul class="check-list">' + s.docs.map(d => '<li>'+d+'</li>').join("") + '</ul>';
-}
+function cardWa(s){return '<a class="wa-btn" target="_blank" rel="noopener" href="'+waLink('નમસ્કાર, મારે "'+s.name+'" વિશે માહિતી જોઈએ છે.')+'">💬 WhatsApp પર પૂછો</a>'}
+const schemeNames=["કુંવરબાઈનું મામેરું યોજના","PM કિસાન સન્માન નિધિ","આયુષ્માન કાર્ડ — નવું","ઈ-નિર્માણ કાર્ડ","ઈ-શ્રમ","ABHA કાર્ડ","PF Online Services","ખેડૂત નોંધણી","Udyam Registration"];
+document.getElementById('schemesGrid').innerHTML=SERVICES.filter(s=>schemeNames.includes(s.name)).map(s=>'<article class="card"><div class="icon">'+s.icon+'</div><h3>'+esc(s.name)+'</h3><div class="en">'+esc(s.en)+'</div><p>'+esc(s.docs.slice(0,3).join(" • "))+'...</p><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ '+s.charge+'</span><br>'+cardWa(s)+'</div></article>').join("");
+const formNames=["નવું પાનકાર્ડ","નવું ચૂંટણી કાર્ડ","Income Tax Return","આવકનો દાખલો","પોલીસ વેરિફિકેશન (NOC)","Udyam Registration","PF Online Services"];
+document.getElementById('formsGrid').innerHTML=SERVICES.filter(s=>formNames.includes(s.name)).map(s=>'<article class="card"><div class="icon">'+s.icon+'</div><h3>'+esc(s.name)+'</h3><div class="en">'+esc(s.en)+'</div><p>'+esc(s.docs.slice(0,3).join(" • "))+'...</p><div class="card-foot"><span class="charge">સર્વિસ ચાર્જ '+s.charge+'</span><br>'+cardWa(s)+'</div></article>').join("")+'<article class="card"><div class="icon">📸</div><h3>ફોટો / સહી / પ્રિન્ટ</h3><div class="en">Photo, Signature & Print</div><p>પાસપોર્ટ સાઇઝ ફોટો, સહી રિસાઈઝ, પ્રિન્ટઆઉટ.</p><div class="card-foot">'+cardWa({name:"ફોટો / પ્રિન્ટ"})+'</div></article>';
+const searchInput=document.getElementById('serviceSearch');
+function applyFilter(){const q=(searchInput.value||"").toLowerCase().trim();let v=0;document.querySelectorAll('.searchable').forEach(c=>{const s=SERVICES[+c.dataset.index];const hay=(s.name+" "+s.en+" "+s.docs.join(" ")).toLowerCase();const show=(activeCat==="all"||s.cat===activeCat)&&(!q||hay.includes(q));c.style.display=show?"":"none";if(show)v++});document.getElementById('noResult').style.display=v?"none":"block"}
+searchInput.addEventListener('input',applyFilter);
+document.getElementById('searchBtn').addEventListener('click',applyFilter);
+document.querySelectorAll('#catChips .chip').forEach(ch=>ch.addEventListener('click',()=>{document.querySelectorAll('#catChips .chip').forEach(c=>c.classList.remove('active'));ch.classList.add('active');activeCat=ch.dataset.cat;applyFilter()}));
+function showPage(n){const t=document.getElementById('page-'+n);if(!t)return;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));t.classList.add('active');document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===n));document.getElementById('mainNav').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'','#'+n)}
+document.addEventListener('click',e=>{const l=e.target.closest('[data-nav]');if(l){e.preventDefault();showPage(l.dataset.nav)}});
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('mainNav').classList.toggle('open'));
+const fService=document.getElementById('fService');
+fService.innerHTML='<option value="">-- સેવા પસંદ કરો --</option>'+SERVICES.map(s=>'<option>'+esc(s.name)+'</option>').join("")+'<option>PVC કાર્ડ પ્રિન્ટિંગ</option><option>બીજી કોઈ સેવા / માહિતી જોઈએ છે</option>';
+document.getElementById('enquiryForm').addEventListener('submit',e=>{e.preventDefault();const n=document.getElementById('fName').value.trim(),p=document.getElementById('fPhone').value.trim(),s=fService.value,m=document.getElementById('fMessage').value.trim();window.open(waLink("નમસ્કાર, મારું નામ "+n+" છે.\nમોબાઈલ નંબર: "+p+"\nસેવા: "+s+(m?"\nવિગત: "+m:"")),"_blank")});
+const orderModal=document.getElementById('orderModal'),tickList=document.getElementById('pvcTickList'),summaryBox=document.getElementById('orderSummary'),orderError=document.getElementById('orderError');
+tickList.innerHTML=PVC_CARDS.map((c,i)=>'<label class="pvc-row"><input type="checkbox" class="pvc-check" data-i="'+i+'"><span class="nm">'+c.icon+' '+esc(c.name)+'</span><input type="number" class="qty" data-i="'+i+'" min="1" max="99" value="1" disabled title="કેટલા નંગ?"></label>').join("")+'<p class="hint" style="grid-column:1/-1;margin:0">👆 કાર્ડ Tick કરો એટલે જમણી બાજુ <strong>સંખ્યા (કેટલા નંગ)</strong> લખી શકશો. ₹150/- પ્રતિ કાર્ડ.</p>';
+function selectedItems(){const out=[];tickList.querySelectorAll('.pvc-check:checked').forEach(ch=>{const i=+ch.dataset.i;const qEl=tickList.querySelector('.qty[data-i="'+i+'"]');let q=parseInt(qEl.value||"1",10);if(isNaN(q)||q<1)q=1;out.push({name:PVC_CARDS[i].name,qty:q})});return out}
+function totalQty(){return selectedItems().reduce((a,x)=>a+x.qty,0)}
 function renderSummary(){
-  const s = currentService();
-  const callLabel = selectedCallType ? CALL_TYPES[selectedCallType].label : "પસંદ કરવાનું બાકી છે";
-  const dateLabel = selectedDateStr ? fmtDateHuman(selectedDateStr) : "પસંદ કરવાનું બાકી છે";
-  const timeLabel = selectedSlotMin !== null ? fmtTime(selectedSlotMin) + " – " + fmtTime(selectedSlotMin + SLOT_GAP_MIN) : "સમય પસંદ કરો";
-  summaryBox.innerHTML =
-    '<h4>🧾 તમારી Booking Summary</h4>' +
-    '<div class="summary-row"><span>સેવા</span><b>' + (s ? esc(s.name) : "પસંદ કરવાનું બાકી છે") + '</b></div>' +
-    '<div class="summary-row"><span>સર્વિસ ચાર્જ</span><b>' + (s ? s.charge : "—") + '</b></div>' +
-    '<div class="summary-row"><span>કૉલ પ્રકાર</span><b>' + callLabel + '</b></div>' +
-    '<div class="summary-row"><span>તારીખ</span><b>' + dateLabel + '</b></div>' +
-    '<div class="summary-row"><span>સમય</span><b>' + timeLabel + '</b></div>';
+ const items=selectedItems(),tq=totalQty();
+ const pdfTick=document.getElementById('tickHavePdf').checked,dlTick=document.getElementById('tickNeedDownload').checked,payTick=document.getElementById('tickPayment').checked;
+ const itemsTxt=items.length?items.map(x=>esc(x.name)+' × '+x.qty).join('<br>'):'પસંદ કરવાનું બાકી છે';
+ summaryBox.innerHTML='<h4>🧾 તમારો ઓર્ડર Summary</h4>'
+ +'<div class="summary-row"><span>કાર્ડ (Tick કરેલા)</span><b>'+itemsTxt+'</b></div>'
+ +'<div class="summary-row"><span>કુલ કાર્ડ સંખ્યા</span><b>'+tq+' નંગ</b></div>'
+ +'<div class="summary-row"><span>PDF WhatsApp પર મોકલશો?</span><b>'+(pdfTick?'હા ✓':'ના')+'</b></div>'
+ +'<div class="summary-row"><span>ડાઉનલોડમાં મદદ જોઈએ છે?</span><b>'+(dlTick?'હા ✓':'ના')+'</b></div>'
+ +'<div class="summary-row"><span>પેમેન્ટ</span><b>'+(payTick?'કરી દીધું / કરીશ ✓':'બાકી — WhatsApp પર પૂછો')+'</b></div>'
+ +'<div class="summary-row"><span>કુલ સર્વિસ ચાર્જ</span><b>₹'+(tq*PVC_PRICE)+'/-</b></div>'
+ +'<p style="font-size:.85rem;color:#9a4a08;margin-top:8px">🚚 પેમેન્ટ પછી તમારું PVC કાર્ડ Courier કરવામાં આવશે.</p>';
 }
-function showBookError(msg){
-  bookError.textContent = msg;
-  bookError.style.display = "block";
-  bookError.scrollIntoView({behavior:"smooth", block:"center"});
-}
-function hideBookError(){ bookError.style.display = "none"; }
-
-function nextWorkingDate(from){
-  const d = new Date(from.getFullYear(), from.getMonth(), from.getDate());
-  while(d.getDay() === 0) d.setDate(d.getDate()+1); // રવિવાર skip
-  return d;
-}
-function renderDateChips(){
-  const today = new Date();
-  const start = nextWorkingDate(today);
-  const maxDate = new Date(start);
-  maxDate.setDate(maxDate.getDate() + BOOKINGS_DAYS);
-  bDate.min = toDateStr(start);
-  bDate.max = toDateStr(maxDate);
-  let chips = "";
-  for(let i=0;i<5;i++){
-    const d = new Date(start);
-    d.setDate(d.getDate()+i);
-    while(d.getDay() === 0) d.setDate(d.getDate()+1);
-    const ds = toDateStr(d);
-    const dayNames = ["રવિ","સોમ","મંગળ","બુધ","ગુરુ","શુક્ર","શનિ"];
-    let label = dayNames[d.getDay()] + " " + d.getDate() + "/" + (d.getMonth()+1);
-    if(i===0) label = "આજે • " + label;
-    if(ds === toDateStr(new Date(start)) && i===0){}
-    chips += '<button type="button" class="date-chip' + (ds===selectedDateStr ? " active":"") + '" data-date="'+ds+'">'+label+'</button>';
-  }
-  dateChipsEl.innerHTML = chips;
-  dateChipsEl.querySelectorAll('.date-chip').forEach(ch => {
-    ch.addEventListener('click', () => {
-      selectedDateStr = ch.dataset.date;
-      selectedSlotMin = null;
-      bDate.value = selectedDateStr;
-      renderDateChips();
-      renderSlots();
-      renderSummary();
-    });
-  });
-}
-function renderSlots(){
-  if(!selectedDateStr){
-    slotsGrid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:14px">👆 પહેલા તારીખ પસંદ કરો એટલે સમયના Slot દેખાશે.</p>';
-    slotsInfo.textContent = "";
-    return;
-  }
-  const dObj = new Date(selectedDateStr + "T00:00:00");
-  if(dObj.getDay() === 0){
-    slotsGrid.innerHTML = '<p style="color:#991b1b;background:#fef2f2;border:1px solid #fecaca;border-radius:12px;padding:14px 16px;grid-column:1/-1;text-align:center;font-weight:700">🛌 રવિવારે Booking બંધ છે. કૃપા કરી બીજી તારીખ (સોમ–શનિ) પસંદ કરો.</p>';
-    slotsInfo.textContent = "";
-    selectedSlotMin = null;
-    return;
-  }
-  const now = new Date();
-  const isToday = selectedDateStr === toDateStr(now);
-  const nowMin = now.getHours()*60 + now.getMinutes();
-  let html = "", freeCount = 0;
-  for(let m = SLOT_START_MIN; m < SLOT_END_MIN; m += SLOT_GAP_MIN){
-    const t = fmtTime(m);
-    const booked = isSlotBooked(selectedDateStr, t);
-    const past = isToday && (m + SLOT_GAP_MIN <= nowMin + 10); // ઓછામાં ઓછા 10 મિનિટ પછીનો Slot
-    let cls = "slot", status = "ખાલી છે", dis = "";
-    if(booked){ cls += " booked"; status = "ભરાયેલો"; dis = " disabled"; }
-    else if(past){ cls += " past"; status = "સમય પૂરો"; dis = " disabled"; }
-    else { freeCount++; if(selectedSlotMin === m) cls += " selected"; }
-    if(booked || past){ if(selectedSlotMin === m) selectedSlotMin = null; }
-    html += '<button type="button" class="'+cls+'" data-min="'+m+'"'+dis+'>'+t+'<small>'+status+'</small></button>';
-  }
-  slotsGrid.innerHTML = html;
-  slotsGrid.querySelectorAll('.slot:not(:disabled)').forEach(btn => {
-    btn.addEventListener('click', () => {
-      selectedSlotMin = +btn.dataset.min;
-      renderSlots();
-      renderSummary();
-    });
-  });
-  slotsInfo.innerHTML = "📅 <b>" + fmtDateHuman(selectedDateStr) + "</b> — " + (freeCount > 0 ? ("કુલ <b>" + freeCount + " Slot ખાલી</b> છે. એક Slot = 30 મિનિટ, એક સમયે ફક્ત 1 Customer.") : "આ દિવસે બધા Slot ભરાઈ ગયા છે — બીજી તારીખ પસંદ કરો.");
-}
-function setCallType(type){
-  selectedCallType = type;
-  document.querySelectorAll('.call-opt').forEach(el => {
-    el.classList.toggle('selected', el.dataset.calltype === type);
-  });
-  callNote.innerHTML = CALL_TYPES[type].note;
-  renderSummary();
-}
-document.querySelectorAll('.call-opt').forEach(el => {
-  el.addEventListener('click', () => setCallType(el.dataset.calltype));
+function hideErr(){orderError.style.display="none"}
+tickList.addEventListener('change',e=>{
+ const ch=e.target.closest('.pvc-check');if(ch){const q=tickList.querySelector('.qty[data-i="'+ch.dataset.i+'"]');q.disabled=!ch.checked;if(ch.checked&&(!q.value||+q.value<1))q.value=1;hideErr();renderSummary();return}
+ if(e.target.classList.contains('qty'))renderSummary();
 });
-bService.addEventListener('change', () => { renderDocsBox(); renderSummary(); hideBookError(); });
-bDate.addEventListener('change', () => {
-  const v = bDate.value;
-  if(!v) return;
-  selectedDateStr = v;
-  selectedSlotMin = null;
-  renderDateChips();
-  renderSlots();
-  renderSummary();
-});
-bName.addEventListener('input', hideBookError);
-bPhone.addEventListener('input', () => {
-  bPhone.value = bPhone.value.replace(/[^0-9]/g,"").slice(0,10);
-  hideBookError();
-});
-
-function openBooking(prefServiceName, prefIndex){
-  pruneOldBookings();
-  bookingFormView.style.display = "block";
-  bookingSuccessView.style.display = "none";
-  bookingSuccessView.innerHTML = "";
-  hideBookError();
-  selectedCallType = "";
-  selectedSlotMin = null;
-  document.querySelectorAll('.call-opt').forEach(el => el.classList.remove('selected'));
-  callNote.innerHTML = "👆 ઉપરથી એક Option પસંદ કરો — પસંદ કર્યા પછી અહીં તેની વિગત દેખાશે.";
-
-  let idx = null;
-  if(typeof prefIndex === "number" && SERVICES[prefIndex]) idx = prefIndex;
-  else if(prefServiceName){
-    const s = findService(prefServiceName);
-    if(s) idx = SERVICES.indexOf(s);
-  }
-  bService.value = (idx !== null ? String(idx) : "");
-  if(!selectedDateStr){
-    selectedDateStr = toDateStr(nextWorkingDate(new Date()));
-  }
-  bDate.value = selectedDateStr;
-  renderDateChips();
-  renderDocsBox();
-  renderSlots();
-  renderSummary();
-
-  bookingModal.classList.add('open');
-  document.body.style.overflow = "hidden";
-  setTimeout(() => { try{ (idx!==null ? bName : bService).focus(); }catch(e){} }, 80);
+tickList.addEventListener('input',e=>{if(e.target.classList.contains('qty'))renderSummary()});
+['tickHavePdf','tickNeedDownload','tickPayment'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{
+ if(id==='tickHavePdf'&&document.getElementById(id).checked)document.getElementById('tickNeedDownload').checked=false;
+ if(id==='tickNeedDownload'&&document.getElementById(id).checked)document.getElementById('tickHavePdf').checked=false;
+ hideErr();renderSummary()}));
+document.getElementById('oPhone').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,"").slice(0,10)});
+document.getElementById('oPin').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,"").slice(0,6)});
+function showErr(m){orderError.textContent=m;orderError.style.display="block";orderError.scrollIntoView({behavior:"smooth",block:"center"})}
+function openOrder(preselect){
+ document.getElementById('orderFormView').style.display="block";document.getElementById('orderSuccessView').style.display="none";hideErr();
+ if(preselect){const idx=PVC_CARDS.findIndex(c=>c.name===preselect);if(idx>=0){const ch=tickList.querySelector('.pvc-check[data-i="'+idx+'"]');const q=tickList.querySelector('.qty[data-i="'+idx+'"]');ch.checked=true;q.disabled=false;if(!q.value||+q.value<1)q.value=1}}
+ renderSummary();orderModal.classList.add('open');document.body.style.overflow="hidden";orderModal.scrollTop=0;
 }
-function closeBooking(){
-  bookingModal.classList.remove('open');
-  document.body.style.overflow = "";
-  renderMyBookings();
-}
-document.getElementById('bookingClose').addEventListener('click', closeBooking);
-bookingModal.addEventListener('click', e => { if(e.target === bookingModal) closeBooking(); });
-document.addEventListener('keydown', e => { if(e.key === "Escape" && bookingModal.classList.contains('open')) closeBooking(); });
-
-document.addEventListener('click', e => {
-  const bi = e.target.closest('[data-book-index]');
-  if(bi){ e.preventDefault(); openBooking(null, +bi.dataset.bookIndex); return; }
-  const bn = e.target.closest('[data-book-name]');
-  if(bn){ e.preventDefault(); openBooking(bn.dataset.bookName, null); return; }
-  const bo = e.target.closest('[data-book-open]');
-  if(bo){ e.preventDefault(); openBooking(null, null); return; }
+function closeOrder(){orderModal.classList.remove('open');document.body.style.overflow=""}
+document.getElementById('orderClose').addEventListener('click',closeOrder);
+orderModal.addEventListener('click',e=>{if(e.target===orderModal)closeOrder()});
+document.addEventListener('keydown',e=>{if(e.key==="Escape"&&orderModal.classList.contains('open'))closeOrder()});
+document.addEventListener('click',e=>{
+ const oc=e.target.closest('[data-order-card]');if(oc){e.preventDefault();openOrder(oc.dataset.orderCard);return}
+ const oo=e.target.closest('[data-order-open]');if(oo){e.preventDefault();openOrder(null)}
 });
-
-document.getElementById('confirmBookingBtn').addEventListener('click', () => {
-  hideBookError();
-  const s = currentService();
-  if(!s){ showBookError("⚠️ કૃપા કરી પહેલા સેવા પસંદ કરો."); bService.focus(); return; }
-  const name = bName.value.trim();
-  if(name.length < 2){ showBookError("⚠️ કૃપા કરી તમારું સાચું નામ લખો."); bName.focus(); return; }
-  const phone = bPhone.value.replace(/[^0-9]/g,"");
-  if(phone.length !== 10){ showBookError("⚠️ કૃપા કરી 10 અંકનો સાચો મોબાઈલ નંબર લખો (WhatsApp વાળો નંબર)."); bPhone.focus(); return; }
-  if(!selectedCallType){ showBookError("⚠️ કૃપા કરી કૉલનો પ્રકાર પસંદ કરો — Video Call / Phone Call / ફક્ત Inquiry."); return; }
-  if(!selectedDateStr){ showBookError("⚠️ કૃપા કરી તારીખ પસંદ કરો."); return; }
-  if(selectedSlotMin === null){ showBookError("⚠️ કૃપા કરી સમય (Slot) પસંદ કરો. લીલા Slot જ Book થઈ શકે છે."); return; }
-  const timeStr = fmtTime(selectedSlotMin);
-  const timeEndStr = fmtTime(selectedSlotMin + SLOT_GAP_MIN);
-  if(isSlotBooked(selectedDateStr, timeStr)){
-    showBookError("⚠️ આ Slot હમણાં જ બીજા Customer એ Book કરી લીધો છે. કૃપા કરી બીજો સમય પસંદ કરો.");
-    selectedSlotMin = null; renderSlots(); renderSummary(); return;
-  }
-  const now = new Date();
-  if(selectedDateStr === toDateStr(now) && (selectedSlotMin + SLOT_GAP_MIN <= now.getHours()*60 + now.getMinutes() + 10)){
-    showBookError("⚠️ આ સમય પૂરો થઈ ગયો છે. કૃપા કરી આગળનો Slot પસંદ કરો.");
-    selectedSlotMin = null; renderSlots(); renderSummary(); return;
-  }
-  const booking = {
-    id: genBookingId(),
-    name: name,
-    phone: phone,
-    gram: bGram.value.trim(),
-    service: s.name,
-    charge: plainCharge(s),
-    callType: selectedCallType,
-    callLabel: CALL_TYPES[selectedCallType].short,
-    date: selectedDateStr,
-    time: timeStr,
-    timeEnd: timeEndStr,
-    waSent: false,
-    createdAt: new Date().toISOString()
-  };
-  const list = loadBookings();
-  list.push(booking);
-  saveBookings(list);
-  showBookingSuccess(booking);
+function makeOrderText(o){
+ const lines=["🙏 નમસ્કાર, શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ","🪪 નવો PVC કાર્ડ ઓર્ડર","——————————————","નામ: "+o.name,"મોબાઈલ (WhatsApp): "+o.phone];
+ if(o.gram)lines.push("ગામ / શહેર: "+o.gram);
+ lines.push("","કયું કાર્ડ પ્રિન્ટ કરવું છે (Tick કરેલા):");
+ o.items.forEach(x=>lines.push("✓ "+x.name+" — "+x.qty+" નંગ"));
+ lines.push("કુલ કાર્ડ: "+o.totalQty+" નંગ","સર્વિસ ચાર્જ: ₹"+o.total+"/- (₹150 × "+o.totalQty+")","");
+ if(o.havePdf)lines.push("✓ મારી પાસે ચોખ્ખી PDF / ફોટો છે — WhatsApp પર મોકલીશ");
+ if(o.needDownload)lines.push("✓ ચોખ્ખી PDF / ફોટો નથી — ડાઉનલોડ કરવામાં મદદ જોઈએ છે");
+ lines.push("","💳 પેમેન્ટ: "+(o.payment?"કરી દીધું છે / કરી આપીશ — સ્ક્રીનશોટ મોકલીશ":"WhatsApp પર પેમેન્ટ વિગત પૂછીશ"));
+ lines.push("","📍 Courier માટે સરનામું: "+o.addr);
+ lines.push("તાલુકો: "+o.taluka+" | જિલ્લો: "+o.district+" | પિનકોડ: "+o.pin+(o.state?" | રાજ્ય: "+o.state:""));
+ lines.push("——————————————","પેમેન્ટ પછી Courier કરજો. આભાર 🙏");
+ return lines.join("\n");
+}
+document.getElementById('pvcForm').addEventListener('submit',e=>{
+ e.preventDefault();hideErr();
+ const items=selectedItems();
+ if(!items.length){showErr("⚠️ કૃપા કરી ઓછામાં ઓછું એક કાર્ડ Tick કરો — કયું PVC કાર્ડ પ્રિન્ટ કરવું છે?");return}
+ const havePdf=document.getElementById('tickHavePdf').checked,needDl=document.getElementById('tickNeedDownload').checked;
+ if(!havePdf&&!needDl){showErr("⚠️ કૃપા કરી Tick કરો — PDF WhatsApp પર મોકલશો કે ડાઉનલોડમાં મદદ જોઈએ છે?");return}
+ const name=document.getElementById('oName').value.trim();
+ if(name.length<2){showErr("⚠️ કૃપા કરી તમારું પૂરું નામ લખો.");document.getElementById('oName').focus();return}
+ const phone=document.getElementById('oPhone').value.replace(/[^0-9]/g,"");
+ if(phone.length!==10){showErr("⚠️ કૃપા કરી 10 અંકનો સાચો WhatsApp મોબાઈલ નંબર લખો.");document.getElementById('oPhone').focus();return}
+ const addr=document.getElementById('oAddr').value.trim();
+ if(addr.length<10){showErr("⚠️ કૃપા કરી Courier માટે પૂરું સરનામું લખો (મકાન/શેરી, લેન્ડમાર્ક).");document.getElementById('oAddr').focus();return}
+ const taluka=document.getElementById('oTaluka').value.trim(),district=document.getElementById('oDistrict').value.trim(),pin=document.getElementById('oPin').value.trim();
+ if(!taluka){showErr("⚠️ કૃપા કરી તાલુકો લખો.");document.getElementById('oTaluka').focus();return}
+ if(!district){showErr("⚠️ કૃપા કરી જિલ્લો લખો.");document.getElementById('oDistrict').focus();return}
+ if(!/^[0-9]{6}$/.test(pin)){showErr("⚠️ કૃપા કરી 6 અંકનો સાચો પિનકોડ લખો.");document.getElementById('oPin').focus();return}
+ const o={name:name,phone:phone,gram:document.getElementById('oGram').value.trim(),items:items,totalQty:totalQty(),total:totalQty()*PVC_PRICE,havePdf:havePdf,needDownload:needDl,payment:document.getElementById('tickPayment').checked,addr:addr,taluka:taluka,district:district,pin:pin,state:document.getElementById('oState').value.trim()||"ગુજરાત"};
+ const text=makeOrderText(o);
+ const sv=document.getElementById('orderSuccessView'),fv=document.getElementById('orderFormView');
+ fv.style.display="none";sv.style.display="block";
+ sv.innerHTML='<div class="success-head"><div class="big-check">🎉</div><h2 style="color:var(--primary)">ઓર્ડર તૈયાર છે, '+esc(name.split(" ")[0])+'!</h2><p style="color:var(--muted)">હવે છેલ્લું પગલું — WhatsApp પર Send કરો</p></div>'
+ +'<div class="success-msg">🪪 <b>'+o.totalQty+' PVC કાર્ડ</b> — ₹'+o.total+'/-<br>'+(o.havePdf?'📲 તમારી ચોખ્ખી PDF / ફોટો WhatsApp પર મોકલો.':'⬇️ અમે પહેલા ચોખ્ખી PDF ડાઉનલોડ કરી આપીશું, પછી પ્રિન્ટ થશે.')+'<br>💳 પેમેન્ટ કન્ફર્મ થતાં જ Courier કરવામાં આવશે.<br>📍 Courier સરનામું: '+esc(o.addr)+', '+esc(o.taluka)+', '+esc(o.district)+' - '+esc(o.pin)+'</div>'
+ +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(text)+'">💬 WhatsApp પર ઓર્ડર મોકલો</a><button type="button" class="btn btn-outline" id="succClose" style="border-color:var(--primary);color:var(--primary)">✓ થઈ ગયું, બંધ કરો</button></div>'
+ +'<p style="color:var(--muted);font-size:.88rem;margin-top:14px;text-align:center">📞 સીધો કોલ: <a href="tel:+918511566026" style="color:var(--primary);font-weight:800">8511566026</a></p>';
+ orderModal.scrollTop=0;
+ document.getElementById('succClose').addEventListener('click',closeOrder);
 });
-
-function showBookingSuccess(b){
-  const s = findService(b.service);
-  const docsHtml = s ? ('<ul class="check-list">' + s.docs.map(d => '<li>'+d+'</li>').join("") + '</ul>') : "";
-  const waText = makeWaBookingText(b);
-  bookingFormView.style.display = "none";
-  bookingSuccessView.style.display = "block";
-  bookingSuccessView.innerHTML =
-    '<div class="success-head">' +
-      '<div class="big-check">🎉</div>' +
-      '<h2 style="color:var(--primary)">Booking થઈ ગઈ, ' + esc(b.name.split(" ")[0]) + '!</h2>' +
-      '<div class="booking-id">Booking ID: ' + esc(b.id) + '</div>' +
-      '<p style="color:var(--muted);font-size:.9rem">આ Booking ID સેવ કરી રાખો</p>' +
-    '</div>' +
-    '<div class="success-msg">' +
-      '📞 <b>' + esc(b.callLabel) + '</b> માટે અમે તમને <b>' + fmtDateHuman(b.date) + '</b> એ <b>' + esc(b.time) + ' – ' + esc(b.timeEnd) + '</b> વાગ્યે કૉલ કરીશું.<br>' +
-      'તમે ફોન પર હાજર રહો અને ડોક્યુમેન્ટ્સ સાથે રાખો.' +
-    '</div>' +
-    '<div class="summary-box"><h4>🧾 તમારી વિગત</h4>' +
-      '<div class="summary-row"><span>સેવા</span><b>' + esc(b.service) + '</b></div>' +
-      '<div class="summary-row"><span>સર્વિસ ચાર્જ</span><b>' + esc(b.charge) + '</b></div>' +
-      '<div class="summary-row"><span>કૉલ પ્રકાર</span><b>' + esc(CALL_TYPES[b.callType].label) + '</b></div>' +
-      '<div class="summary-row"><span>તારીખ અને સમય</span><b>' + fmtDateHuman(b.date) + '<br>' + esc(b.time) + ' – ' + esc(b.timeEnd) + '</b></div>' +
-      '<div class="summary-row"><span>મોબાઈલ</span><b>' + esc(b.phone) + '</b></div>' +
-    '</div>' +
-    (docsHtml ? '<div class="docs-box" style="margin-top:16px"><h4>📄 કૉલના દિવસે સાથે રાખવાના ડોક્યુમેન્ટ્સ</h4><p style="color:var(--muted);font-size:.9rem;margin-bottom:6px">આ List પ્રમાણે ડોક્યુમેન્ટ્સ તૈયાર રાખો અને WhatsApp પર પણ મોકલો:</p>' + docsHtml + '</div>' : "") +
-    '<div class="wa-pending" id="waStatusBox">⏳ <b>છેલ્લું પગલું બાકી છે:</b> નીચેના લીલા બટનથી આ Booking WhatsApp પર મોકલો, એટલે અમારા ફોન પર Confirm થઈ જશે. મોકલ્યા પછી અહીં "Confirm થઈ ગઈ" દેખાશે.</div>' +
-    '<div class="success-actions">' +
-      '<a class="btn btn-wa" id="successWaBtn" target="_blank" rel="noopener" href="' + waLink(waText) + '" style="color:#fff">💬 WhatsApp પર Booking મોકલો</a>' +
-      '<button type="button" class="btn btn-outline" id="successCloseBtn" style="border-color:var(--primary);color:var(--primary)">✓ થઈ ગયું, બંધ કરો</button>' +
-    '</div>' +
-    '<p style="color:var(--muted);font-size:.88rem;margin-top:14px;text-align:center">📞 અગત્યના કામ માટે સીધો કોલ કરો: <a href="tel:+918511566026" style="color:var(--primary);font-weight:800">8511566026</a> &nbsp;•&nbsp; તમારી બધી Booking "Contact" પેજ પર "મારી Bookings" માં જોઈ શકશો.</p>';
-  bookingModal.scrollTop = 0;
-  document.getElementById('successWaBtn').addEventListener('click', () => {
-    const list = loadBookings().map(x => x.id === b.id ? Object.assign({}, x, {waSent:true}) : x);
-    saveBookings(list);
-    const box = document.getElementById('waStatusBox');
-    if(box){ box.className = "wa-done"; box.innerHTML = "✅ <b>WhatsApp પર મોકલાઈ ગયું!</b> અમે તમને " + esc(b.time) + " વાગ્યે કૉલ કરીશું. ડોક્યુમેન્ટ્સ WhatsApp પર મોકલી આપો."; }
-  });
-  document.getElementById('successCloseBtn').addEventListener('click', closeBooking);
-}
-
-/* ---------- મારી Bookings (Contact પેજ) ---------- */
-function renderMyBookings(){
-  const el = document.getElementById('myBookingsList');
-  if(!el) return;
-  pruneOldBookings();
-  const list = loadBookings().slice().sort((a,b) => (a.date + a.time).localeCompare(b.date + b.time));
-  if(!list.length){
-    el.innerHTML = '<div class="mb-item" style="text-align:center;color:var(--muted);padding:24px">📭 હજી કોઈ Booking નથી.<br><button type="button" class="book-btn" data-book-open style="margin-top:10px">📅 પહેલી Booking કરો</button></div>';
-    return;
-  }
-  el.innerHTML = list.map(b => {
-    const waText = makeWaBookingText(b);
-    const status = b.waSent
-      ? '<span class="status-ok">✅ WhatsApp પર Confirm</span>'
-      : '<span class="status-pending">⏳ WhatsApp પર મોકલવાનું બાકી</span>';
-    return '<div class="mb-item">' +
-      '<div class="mb-top"><span class="mb-id">' + esc(b.id) + '</span>' + status + '</div>' +
-      '<div class="mb-meta"><b style="color:var(--primary)">' + esc(b.service) + '</b> — ' + esc(b.charge) + '<br>' +
-      '📅 ' + fmtDateHuman(b.date) + ' &nbsp;•&nbsp; 🕐 ' + esc(b.time) + ' – ' + esc(b.timeEnd) + '<br>' +
-      esc(CALL_TYPES[b.callType] ? CALL_TYPES[b.callType].label : b.callLabel) + ' &nbsp;•&nbsp; 📞 ' + esc(b.phone) + '</div>' +
-      '<div class="mb-actions">' +
-        '<a class="mb-wa" target="_blank" rel="noopener" href="' + waLink(waText) + '" data-wa-id="' + esc(b.id) + '">💬 WhatsApp પર મોકલો</a>' +
-        '<button type="button" class="mb-cancel" data-cancel-id="' + esc(b.id) + '">🗑️ Cancel કરો</button>' +
-      '</div></div>';
-  }).join("");
-  el.querySelectorAll('[data-wa-id]').forEach(a => {
-    a.addEventListener('click', () => {
-      const id = a.dataset.waId;
-      saveBookings(loadBookings().map(x => x.id === id ? Object.assign({}, x, {waSent:true}) : x));
-      setTimeout(renderMyBookings, 600);
-    });
-  });
-  el.querySelectorAll('[data-cancel-id]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.cancelId;
-      if(confirm("આ Booking Cancel કરવી છે? Slot ફરી ખાલી થઈ જશે.")){
-        saveBookings(loadBookings().filter(x => x.id !== id));
-        renderMyBookings();
-      }
-    });
-  });
-}
-renderMyBookings();
-
-/* ---------- Footer Year ---------- */
-document.getElementById('year').textContent = new Date().getFullYear();
+renderSummary();
+const hp=location.hash.replace('#','');if(hp&&document.getElementById('page-'+hp))showPage(hp);
+document.getElementById('year').textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
