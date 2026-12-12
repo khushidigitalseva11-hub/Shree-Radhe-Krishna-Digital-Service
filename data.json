@@ -97,8 +97,8 @@
     },
     {
       "icon": "🔄",
-      "name": "આયુષ્માન કાર્ડ અપડેટ ／ KYC",
-      "en": "Ayushman Update ／ KYC",
+      "name": "આયુષ્માન કાર્ડ અપડેટ / KYC",
+      "en": "Ayushman Update / KYC",
       "cat": "yojana",
       "charge": "₹50/-",
       "featured": false,
@@ -117,7 +117,7 @@
       "featured": true,
       "docs": [
         "આધારકાર્ડ",
-        "8-અ ／ 7-12 ઉતારો",
+        "8-અ / 7-12 ઉતારો",
         "રેશનકાર્ડ",
         "મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)"
       ]
@@ -149,7 +149,7 @@
       "featured": false,
       "docs": [
         "આધારકાર્ડ",
-        "8-અ ／ 7-12 ઉતારો",
+        "8-અ / 7-12 ઉતારો",
         "મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)"
       ]
     },
@@ -205,16 +205,16 @@
         "રેશનકાર્ડ",
         "લાઈટ બિલ",
         "મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)",
-        "પગાર સ્લીપ ／ ITR ／ 8-અ (લાગુ પડે તો)",
+        "પગાર સ્લીપ / ITR / 8-અ (લાગુ પડે તો)",
         "પાનકાર્ડ"
       ]
     },
     {
       "icon": "📄",
-      "name": "8-અ ／ 7-12 ઉતારો PDF ડાઉનલોડ",
+      "name": "8-અ / 7-12 ઉતારો PDF ડાઉનલોડ",
       "en": "Land Utara PDF",
       "cat": "dakhlo",
-      "charge": "₹10/- <small>પ્રતિ ખાતા ／ સર્વે નંબર</small>",
+      "charge": "₹10/- <small>પ્રતિ ખાતા / સર્વે નંબર</small>",
       "featured": true,
       "docs": [
         "તાલુકો, જિલ્લો, ગામનું નામ",
@@ -255,14 +255,14 @@
     {
       "icon": "🏪",
       "name": "Udyam Registration",
-      "en": "Udyam ／ MSME Certificate",
+      "en": "Udyam / MSME Certificate",
       "cat": "online",
       "charge": "₹150/- <small>+ ડિલિવરી ₹30/-</small>",
       "featured": false,
       "docs": [
         "આધારકાર્ડ",
         "મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)",
-        "બેંક પાsબુક",
+        "બેંક પાસબુક",
         "પાનકાર્ડ",
         "Business નું નામ"
       ]
@@ -270,7 +270,7 @@
     {
       "icon": "🛡️",
       "name": "પોલીસ વેરિફિકેશન (NOC)",
-      "en": "Police Verification ／ NOC",
+      "en": "Police Verification / NOC",
       "cat": "online",
       "charge": "₹150/-",
       "featured": false,
