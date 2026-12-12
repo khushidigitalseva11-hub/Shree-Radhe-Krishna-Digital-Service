@@ -787,7 +787,7 @@ function showSvcErr(m){svcError.textContent=m;svcError.style.display="block";svc
 // Appointment date/time: online enquiry hours 10 AM-9 PM; selectable slots 12 PM-9 PM.
 const svcBookingDate=document.getElementById('svcBookingDate');
 const svcBookingTime=document.getElementById('svcBookingTime');
-const appointmentSlots=["12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00"];
+const appointmentSlots=["12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00"];
 
 function localDateString(d){
   const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");
@@ -884,7 +884,7 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
   const bookingTime=svcBookingTime.value;
   if(!bookingTime){showSvcErr("કૃપા કરીને ઉપલબ્ધ સમય પસંદ કરો.");svcBookingTime.focus();return;}
   const [slotHour,slotMinute]=bookingTime.split(":").map(Number);
-  if(slotHour<12 || slotHour>21 || (slotHour===21 && slotMinute!==0)){showSvcErr("બુકિંગનો સમય બપોરે 12:00 થી રાત્રે 9:00 વચ્ચે પસંદ કરો.");svcBookingTime.focus();return;}
+  if(slotHour<12 || slotHour>21 || (slotHour===21 && slotMinute!==0) || ![0,30].includes(slotMinute)){showSvcErr("બુકિંગનો સમય બપોરે 12:00 થી રાત્રે 9:00 વચ્ચે દર 30 મિનિટે પસંદ કરો.");svcBookingTime.focus();return;}
   if(bookingDate===localDateString(new Date())){
     const [h,m]=bookingTime.split(":").map(Number);
     if(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate(),h,m)<=new Date()){
@@ -910,8 +910,9 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
   try{
     const sb=await window.srkSupabaseReady;
     let serviceId=null;
-    const {data:serviceRow,error:serviceLookupError}=await sb.from('services').select('id').eq('name',items[0].name).eq('is_active',true).maybeSingle();
-    if(!serviceLookupError && serviceRow?.id) serviceId=serviceRow.id;
+    const {data:serviceRow,error:serviceLookupError}=await sb.from('services').select('id').eq('service_name',items[0].name).eq('is_active',true).maybeSingle();
+    if(serviceLookupError) throw new Error('સર્વિસ માહિતી લોડ થઈ નથી: '+serviceLookupError.message);
+    if(serviceRow?.id) serviceId=serviceRow.id;
     const notes=[
       'Website booking',
       'Service: '+items[0].name,
