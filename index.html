@@ -912,7 +912,8 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
     let serviceId=null;
     const {data:serviceRow,error:serviceLookupError}=await sb.from('services').select('id').eq('service_name',items[0].name).eq('is_active',true).maybeSingle();
     if(serviceLookupError) throw new Error('સર્વિસ માહિતી લોડ થઈ નથી: '+serviceLookupError.message);
-    if(serviceRow?.id) serviceId=serviceRow.id;
+    if(!serviceRow?.id) throw new Error('આ સર્વિસ હાલ બુકિંગ માટે ઉપલબ્ધ નથી. કૃપા કરીને WhatsApp પર સંપર્ક કરો.');
+    serviceId=serviceRow.id;
     const notes=[
       'Website booking',
       'Service: '+items[0].name,
@@ -929,6 +930,21 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
     if(error) throw error;
     hold=Array.isArray(data)?data[0]:data;
     if(!hold?.booking_id || !hold?.booking_access_token) throw new Error('બુકિંગ હોલ્ડની પુષ્ટિ મળી નથી. ફરી પ્રયાસ કરો.');
+    if(paymentStatus==="paid"){
+      if(!svcPaymentProofFile || svcPaymentProofFile.size>5*1024*1024) throw new Error('પેમેન્ટ સ્ક્રીનશોટ 5 MBથી નાનો હોવો જોઈએ.');
+      if(!/^image\\/(jpeg|png|webp|heic)$/.test(svcPaymentProofFile.type)) throw new Error('માત્ર JPG, PNG, WEBP અથવા HEIC સ્ક્રીનશોટ અપલોડ કરો.');
+      const ext=(svcPaymentProofFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+      const objectPath=hold.booking_id+'/'+Date.now()+'.'+ext;
+      const {error:uploadError}=await sb.storage.from('booking-payment-proofs').upload(objectPath,svcPaymentProofFile,{contentType:svcPaymentProofFile.type,upsert:false});
+      if(uploadError) throw new Error('પેમેન્ટ સ્ક્રીનશોટ અપલોડ ન થયો: '+uploadError.message);
+      const {error:paymentError}=await sb.rpc('submit_booking_payment',{
+        p_booking_id:hold.booking_id,
+        p_access_token:hold.booking_access_token,
+        p_utr_number:txnId,
+        p_screenshot_path:objectPath
+      });
+      if(paymentError) throw new Error('પેમેન્ટ પુરાવો નોંધાયો નથી: '+paymentError.message);
+    }
   }catch(err){
     const msg=String(err?.message||err);
     if(msg.includes('Daily booking limit reached')) showSvcErr('આ તારીખે 15 બુકિંગ પૂર્ણ થઈ ગયા છે. કૃપા કરીને બીજી તારીખ પસંદ કરો.');
