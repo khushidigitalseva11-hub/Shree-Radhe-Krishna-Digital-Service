@@ -116,7 +116,7 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 </style>
 </head>
 <body>
-<div class="topbar"><div class="container"><div> શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ — PVC કાર્ડ ઓર્ડર કરો, પેમેન્ટ પછી ઘરબેઠાં કુરિયર મેળવો</div><div>📞 <a href="tel:+918511566026">8511566026</a> | ✉️ <a href="mailto:khushidigitalseva11@gmail.com">khushidigitalseva11@gmail.com</a></div></div></div>
+<div class="topbar"><div class="container"><div>🙏 શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ — PVC કાર્ડ ઓર્ડર કરો, પેમેન્ટ પછી ઘરબેઠાં કુરિયર મેળવો</div><div>📞 <a href="tel:+918511566026">8511566026</a> | ✉️ <a href="mailto:khushidigitalseva11@gmail.com">khushidigitalseva11@gmail.com</a></div></div></div>
 <header><div class="container nav-wrap">
 <a href="#" class="logo" data-nav="home">
   <img src="logo.png?v=2" alt="શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ Logo" class="logo-img">
@@ -291,12 +291,20 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 <option value="help">ના, ડોક્યુમેન્ટ્સ / માહિતી માટે મદદ જોઈએ છે</option>
 </select>
 <p class="hint" style="margin-top:8px">ડોક્યુમેન્ટ્સની સ્પષ્ટ PDF અથવા ફોટો WhatsApp પર મોકલી શકશો.</p></div>
-<div class="order-section"><h4>4️⃣ તમારી વિગત 📍</h4>
+<div class="order-section"><h4>4️⃣ બુકિંગની તારીખ અને સમય પસંદ કરો 📅</h4>
+<p class="hint">ઓનલાઈન બુકિંગનો સમય સવારે 10:00 થી રાત્રે 9:00 સુધી છે. ઉપલબ્ધ એપોઇન્ટમેન્ટ સમય બપોરે 12:00 થી રાત્રે 9:00 સુધી પસંદ કરી શકશો.</p>
+<div class="form-row">
+  <div><label for="svcBookingDate">બુકિંગની તારીખ *</label><input id="svcBookingDate" type="date" required></div>
+  <div><label for="svcBookingTime">બુકિંગનો સમય *</label><select id="svcBookingTime" class="svc-picker" required disabled><option value="">પહેલા તારીખ પસંદ કરો</option></select></div>
+</div>
+<div class="svc-booking-note">🕙 ઓનલાઈન બુકિંગ કલાકો: સવારે 10:00 થી રાત્રે 9:00<br>🕛 એપોઇન્ટમેન્ટ સ્લોટ: બપોરે 12:00 થી રાત્રે 9:00</div>
+</div>
+<div class="order-section"><h4>5️⃣ તમારી વિગત 📍</h4>
 <div class="form-row"><div><label>તમારું નામ *</label><input id="sName" type="text" placeholder="પૂરું નામ લખો"></div><div><label>મોબાઈલ નંબર (WhatsApp વાળો) *</label><input id="sPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 અંકનો નંબર"></div></div>
 <label>ગામ ／ શહેર (Optional)</label><input id="sGram" type="text" placeholder="દા.ત. કોસમાડી, અંકલેશ્વર">
 <label>વિગત (Optional)</label><textarea id="sMessage" rows="3" placeholder="દા.ત. નવું પાનકાર્ડ બનાવવું છે, ફોટો તૈયાર છે..."></textarea>
 </div>
-<div class="order-section"><h4>5️⃣ પેમેન્ટની સ્થિતિ</h4>
+<div class="order-section"><h4>6️⃣ પેમેન્ટની સ્થિતિ</h4>
 <label class="svc-picker-label" for="svcPaymentStatus">પેમેન્ટ વિશે જણાવો</label>
 <select id="svcPaymentStatus" class="svc-picker">
 <option value="pending">હજુ પેમેન્ટ કર્યું નથી — પેમેન્ટની વિગત WhatsApp પર મોકલો</option>
@@ -633,8 +641,13 @@ function renderSvcSummary(){
   const itemText=items.length?esc(items[0].name)+" ("+items[0].charge+")":"સર્વિસ પસંદ કરવાનું બાકી છે";
   const docsText=docsStatus==="ready"?"તૈયાર છે":docsStatus==="help"?"મદદ જોઈએ છે":"પસંદ કરવાનું બાકી";
   const payText=paymentStatus==="paid"?"પેમેન્ટ કર્યું છે":"પેમેન્ટ બાકી";
+  const dateValue=document.getElementById('svcBookingDate')?.value||"પસંદ કરેલી નથી";
+  const timeSelect=document.getElementById('svcBookingTime');
+  const timeValue=timeSelect?.value ? timeSelect.options[timeSelect.selectedIndex].text : "પસંદ કરેલો નથી";
   svcSummaryBox.innerHTML='<h4>🧾 બુકિંગનો સારાંશ</h4>'
     +'<div class="summary-row"><span>પસંદ કરેલી સર્વિસ</span><b>'+itemText+'</b></div>'
+    +'<div class="summary-row"><span>તારીખ</span><b>'+esc(dateValue)+'</b></div>'
+    +'<div class="summary-row"><span>સમય</span><b>'+esc(timeValue)+'</b></div>'
     +'<div class="summary-row"><span>ડોક્યુમેન્ટ્સ</span><b>'+docsText+'</b></div>'
     +'<div class="summary-row"><span>પેમેન્ટ</span><b>'+payText+'</b></div>';
 }
@@ -665,6 +678,56 @@ document.getElementById('sPhone').addEventListener('input',e=>{e.target.value=e.
 
 function showSvcErr(m){svcError.textContent=m;svcError.style.display="block";svcError.scrollIntoView({behavior:"smooth",block:"center"});}
 
+// Appointment date/time: online enquiry hours 10 AM-9 PM; selectable slots 12 PM-9 PM.
+const svcBookingDate=document.getElementById('svcBookingDate');
+const svcBookingTime=document.getElementById('svcBookingTime');
+const appointmentSlots=["12:00","13:00","14:00","15:00","16:00","17:00","18:00","19:00","20:00","21:00"];
+
+function localDateString(d){
+  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");
+  return y+"-"+m+"-"+day;
+}
+function formatSlot(slot){
+  const [hh,mm]=slot.split(":").map(Number);
+  const suffix=hh>=12?"PM":"AM";
+  const h=hh%12||12;
+  return String(h).padStart(2,"0")+":"+String(mm).padStart(2,"0")+" "+suffix;
+}
+function refreshAppointmentSlots(){
+  const chosenDate=svcBookingDate.value;
+  svcBookingTime.innerHTML="";
+  if(!chosenDate){
+    svcBookingTime.disabled=true;
+    svcBookingTime.innerHTML='<option value="">પહેલા તારીખ પસંદ કરો</option>';
+    renderSvcSummary();
+    return;
+  }
+  const now=new Date();
+  const today=localDateString(now);
+  const slots=appointmentSlots.filter(slot=>{
+    if(chosenDate!==today) return true;
+    const [h,m]=slot.split(":").map(Number);
+    const slotDate=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m);
+    return slotDate.getTime()>now.getTime();
+  });
+  svcBookingTime.disabled=false;
+  if(!slots.length){
+    svcBookingTime.innerHTML='<option value="">આજના બધા સમય પૂરા થયા — બીજી તારીખ પસંદ કરો</option>';
+  }else{
+    svcBookingTime.innerHTML='<option value="">-- સમય પસંદ કરો --</option>'+slots.map(slot=>'<option value="'+slot+'">'+formatSlot(slot)+'</option>').join("");
+  }
+  renderSvcSummary();
+}
+svcBookingDate.min=localDateString(new Date());
+svcBookingDate.addEventListener('change',()=>{
+  hideSvcErr();
+  refreshAppointmentSlots();
+});
+svcBookingTime.addEventListener('change',()=>{
+  hideSvcErr();
+  renderSvcSummary();
+});
+
 function openServiceBooking(preselect){
   document.getElementById('serviceFormView').style.display="block";
   document.getElementById('serviceSuccessView').style.display="none";
@@ -673,6 +736,8 @@ function openServiceBooking(preselect){
   svcServiceSelect.value=idx>=0?String(idx):"";
   document.getElementById('svcDocsStatus').value="";
   document.getElementById('svcPaymentStatus').value="pending";
+  svcBookingDate.value="";
+  refreshAppointmentSlots();
   renderSelectedService();renderSvcSummary();renderSvcDocs();
   serviceModal.classList.add('open');
   document.body.style.overflow="hidden";
@@ -687,6 +752,8 @@ function makeServiceText(o){
   const lines=["🙏 નમસ્કાર, શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ","📋 સર્વિસ બુકિંગ વિનંતી","——————————————","નામ: "+o.name,"મોબાઈલ (WhatsApp): "+o.phone];
   if(o.gram)lines.push("ગામ ／ શહેર: "+o.gram);
   lines.push("","પસંદ કરેલી સર્વિસ: "+o.item.name+" — "+o.item.charge);
+  lines.push("📅 બુકિંગની તારીખ: "+o.bookingDate);
+  lines.push("🕒 બુકિંગનો સમય: "+formatSlot(o.bookingTime));
   lines.push("","📄 ડોક્યુમેન્ટ્સ: "+(o.docsStatus==="ready"?"તૈયાર છે — WhatsApp પર મોકલીશ":"ડોક્યુમેન્ટ્સ / માહિતી માટે મદદ જોઈએ છે"));
   lines.push("","💳 પેમેન્ટ: "+(o.paymentStatus==="paid"?"કરી દીધું છે — સ્ક્રીનશોટ મોકલીશ":"હજુ બાકી છે — પેમેન્ટની વિગત મોકલો"));
   if(o.message)lines.push("","📝 વિગત: "+o.message);
@@ -698,6 +765,19 @@ document.getElementById('serviceForm').addEventListener('submit',e=>{
   e.preventDefault();hideSvcErr();
   const items=selectedServices();
   if(!items.length){showSvcErr("કૃપા કરીને બુકિંગ માટે એક સર્વિસ પસંદ કરો.");svcServiceSelect.focus();return;}
+  const bookingDate=svcBookingDate.value;
+  if(!bookingDate){showSvcErr("કૃપા કરીને બુકિંગની તારીખ પસંદ કરો.");svcBookingDate.focus();return;}
+  if(bookingDate<localDateString(new Date())){showSvcErr("જૂની તારીખ પસંદ કરી શકાતી નથી.");svcBookingDate.focus();return;}
+  const bookingTime=svcBookingTime.value;
+  if(!bookingTime){showSvcErr("કૃપા કરીને ઉપલબ્ધ સમય પસંદ કરો.");svcBookingTime.focus();return;}
+  const [slotHour,slotMinute]=bookingTime.split(":").map(Number);
+  if(slotHour<12 || slotHour>21 || (slotHour===21 && slotMinute!==0)){showSvcErr("બુકિંગનો સમય બપોરે 12:00 થી રાત્રે 9:00 વચ્ચે પસંદ કરો.");svcBookingTime.focus();return;}
+  if(bookingDate===localDateString(new Date())){
+    const [h,m]=bookingTime.split(":").map(Number);
+    if(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate(),h,m)<=new Date()){
+      showSvcErr("પસંદ કરેલો સમય પસાર થઈ ગયો છે. બીજો સમય પસંદ કરો.");refreshAppointmentSlots();svcBookingTime.focus();return;
+    }
+  }
   const docsStatus=document.getElementById('svcDocsStatus').value;
   if(!docsStatus){showSvcErr("કૃપા કરીને ડોક્યુમેન્ટ્સની સ્થિતિ પસંદ કરો.");document.getElementById('svcDocsStatus').focus();return;}
   const name=document.getElementById('sName').value.trim();
@@ -705,12 +785,13 @@ document.getElementById('serviceForm').addEventListener('submit',e=>{
   const phone=document.getElementById('sPhone').value.replace(/[^0-9]/g,"");
   if(phone.length!==10){showSvcErr("કૃપા કરીને 10 અંકનો સાચો WhatsApp મોબાઈલ નંબર લખો.");document.getElementById('sPhone').focus();return;}
   const paymentStatus=document.getElementById('svcPaymentStatus').value;
-  const o={name,phone,gram:document.getElementById('sGram').value.trim(),item:items[0],docsStatus,paymentStatus,message:document.getElementById('sMessage').value.trim()};
+  const o={name,phone,gram:document.getElementById('sGram').value.trim(),item:items[0],bookingDate,bookingTime,docsStatus,paymentStatus,message:document.getElementById('sMessage').value.trim()};
   const text=makeServiceText(o);
   const sv=document.getElementById('serviceSuccessView'),fv=document.getElementById('serviceFormView');
   fv.style.display="none";sv.style.display="block";
   sv.innerHTML='<div class="success-head"><div class="big-check">✓</div><h2 style="color:var(--primary)">બુકિંગ વિનંતી તૈયાર છે, '+esc(name.split(" ")[0])+'!</h2><p style="color:var(--muted)">હવે WhatsApp પર મોકલીને બુકિંગ પૂર્ણ કરો.</p></div>'
     +'<div class="success-msg">📋 <b>'+esc(o.item.name)+'</b> — '+o.item.charge+'<br>'
+    +'📅 તારીખ: '+esc(o.bookingDate)+'<br>🕒 સમય: '+esc(formatSlot(o.bookingTime))+'<br>'
     +(o.docsStatus==="ready"?'📲 તમારા ડોક્યુમેન્ટ્સ WhatsApp પર મોકલો.':'ℹ️ ડોક્યુમેન્ટ્સ માટે અમારી ટીમ તમને માર્ગદર્શન આપશે.')+'<br>'
     +'💳 પેમેન્ટ કન્ફર્મ થયા પછી સર્વિસ શરૂ થશે.<br>📝 સરકારી ફી અલગ હોઈ શકે છે.</div>'
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(text)+'">💬 WhatsApp પર બુકિંગ મોકલો</a><button type="button" class="btn btn-outline" id="svcSuccClose" style="border-color:var(--primary);color:var(--primary)">બંધ કરો</button></div>'
