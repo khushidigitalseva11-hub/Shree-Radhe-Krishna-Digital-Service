@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SRK Admin – Payment Verification</title>
+<style>
+body{font-family:Arial,"Noto Sans Gujarati",sans-serif;background:#f3f6fa;color:#172b43;margin:0}
+.wrap{max-width:1100px;margin:30px auto;padding:0 16px}
+.card{background:white;border:1px solid #dce4ee;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 6px 20px #12263a0c}
+h1,h2{margin-top:0}.muted{color:#64748b}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,button,textarea{font:inherit;padding:11px;border:1px solid #cbd5e1;border-radius:9px}
+input{min-width:220px}button{cursor:pointer;background:#12263a;color:white;border:0;font-weight:bold}
+button.reject{background:#b91c1c}button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none}.pill{padding:4px 9px;border-radius:20px;background:#fff7ed;color:#9a4a08;font-weight:bold}
+.payment{border-top:1px solid #e2e8f0;padding:16px 0}.payment img{max-width:260px;display:block;border-radius:8px;margin:8px 0}
+small{color:#64748b}.danger{color:#b91c1c}.success{color:#15803d}
+</style>
+</head>
+<body><main class="wrap">
+<h1>SRK Admin – Payment Verification</h1>
+<p class="muted">ફક્ત બેંક / અધિકૃત UPI Merchant Dashboardમાં UTR અને જમા થયેલી રકમ ચકાસ્યા પછી જ Approve કરો.</p>
+<section id="config" class="card">
+<h2>Supabase Configuration</h2>
+<p class="muted">Project URL અને anon/public key દાખલ કરો. Service Role Key અહીં ક્યારેય દાખલ કરશો નહીં.</p>
+<div class="row"><input id="url" placeholder="https://YOUR-PROJECT.supabase.co"><input id="key" placeholder="Supabase anon/public key" style="flex:1"></div>
+<button id="saveConfig">Connect</button>
+</section>
+<section id="login" class="card hidden">
+<h2>Admin Login</h2><div class="row"><input id="email" type="email" placeholder="Admin email"><input id="password" type="password" placeholder="Password"><button id="signIn">Login</button></div>
+<p id="loginMsg" class="muted"></p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="card row"><h2 style="margin:0;flex:1">Payment Queue</h2><button id="refresh">Refresh</button><button id="signOut">Logout</button></div>
+<div id="payments" class="card">Payments loading…</div>
+</section>
+</main>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+let sb;
+const $=id=>document.getElementById(id);
+const savedUrl=sessionStorage.getItem("srk_sb_url")||"";
+const savedKey=sessionStorage.getItem("srk_sb_key")||"";
+$("url").value=savedUrl;$("key").value=savedKey;
+function show(id){$(id).classList.remove("hidden")}
+function hide(id){$(id).classList.add("hidden")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function connect(){
+ const url=$("url").value.trim(),key=$("key").value.trim();
+ if(!url||!key)throw Error("Project URL અને anon key જરૂરી છે.");
+ sb=createClient(url,key);
+ sessionStorage.setItem("srk_sb_url",url);sessionStorage.setItem("srk_sb_key",key);
+ show("login");
+}
+$("saveConfig").onclick=()=>{try{connect()}catch(e){alert(e.message)}};
+$("signIn").onclick=async()=>{
+ try{if(!sb)connect();const {error}=await sb.auth.signInWithPassword({email:$("email").value,password:$("password").value});if(error)throw error;
+ $("loginMsg").textContent="Login સફળ. Admin access તપાસી રહ્યા છીએ.";await loadPayments();
+ }catch(e){$("loginMsg").textContent=e.message}
+};
+async function invoke(name,body={}){
+ const {data,error}=await sb.functions.invoke(name,{body});
+ if(error)throw error;if(data?.error)throw Error(data.error);return data;
+}
+async function loadPayments(){
+ try{const result=await invoke("admin-list-payments");hide("login");show("dashboard");
+ const rows=result.payments||[];
+ $("payments").innerHTML=rows.length?rows.map(p=>`
+ <article class="payment">
+ <div class="row"><b>${esc(p.orders?.order_number)}</b><span class="pill">${esc(p.status)}</span><b>₹${Number(p.amount_claimed).toFixed(2)}</b></div>
+ <p><b>Customer:</b> ${esc(p.orders?.customer_name)} · ${esc(p.orders?.customer_phone)}</p>
+ <p><b>Service:</b> ${esc(p.orders?.service_name)}</p>
+ <p><b>UTR:</b> <code>${esc(p.utr)}</code></p>
+ <p><b>Order Amount:</b> ₹${Number(p.orders?.amount_due).toFixed(2)}</p>
+ ${p.screenshot_url?`<p><a target="_blank" rel="noopener" href="${esc(p.screenshot_url)}">View payment proof</a></p>`:"<p class='danger'>Screenshot unavailable</p>"}
+ ${p.status==="submitted"?`<label>Bank statement reference / note<br><input id="note-${p.id}" placeholder="Optional bank reference or note" style="width:min(95%,500px)"></label><div class="row" style="margin-top:10px"><button data-verify="${p.id}">Approve – bank checked</button><button class="reject" data-reject="${p.id}">Reject</button></div>`:""}
+ </article>`).join(""):"No payment submissions yet.";
+ }catch(e){$("payments").innerHTML="<p class='danger'>"+esc(e.message)+"</p>";show("dashboard")}
+}
+$("payments").addEventListener("click",async e=>{
+ const yes=e.target.closest("[data-verify]"),no=e.target.closest("[data-reject]");
+ const btn=yes||no;if(!btn)return;
+ const paymentId=btn.dataset.verify||btn.dataset.reject;
+ const decision=yes?"verify":"reject";
+ if(yes&&!confirm("શું તમે બેંક સ્ટેટમેન્ટમાં આ UTR અને સંપૂર્ણ જમા રકમ ચકાસી છે?"))return;
+ if(no&&!confirm("આ પેમેન્ટ Reject કરવું છે?"))return;
+ try{
+  btn.disabled=true;
+  const note=$("note-"+paymentId)?.value||"";
+  await invoke("admin-verify-payment",{paymentId,decision,note,bankCreditReference:note});
+  alert(decision==="verify"?"Payment verified. Order confirmed.":"Payment rejected.");
+  await loadPayments();
+ }catch(err){alert(err.message);btn.disabled=false}
+});
+$("refresh").onclick=loadPayments;
+$("signOut").onclick=async()=>{await sb.auth.signOut();hide("dashboard");show("login")};
+if(savedUrl&&savedKey){try{connect();const {data}=await sb.auth.getSession();if(data.session)await loadPayments()}catch{}}
+</script></body></html>
