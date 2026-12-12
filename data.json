@@ -1,7 +1,7 @@
 {
   "pvcPrice": 150,
   "pvcCards": [
-    { "id": "pancard", "icon": "💳", "name": "પાનકાર્ડ", "featured": true },
+    { "id": "pancard", "icon": "Image by <a href="https://pixabay.com/users/bikashjit-7579260/?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=7579594">Bikashjit Kotwar</a> from <a href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=image&utm_content=7579594">Pixabay</a>", "name": "પાનકાર્ડ", "featured": true },
     { "id": "aadhaar", "icon": "🆔", "name": "આધારકાર્ડ", "featured": true },
     { "id": "nirman", "icon": "🏗️", "name": "ઈ-નિર્માણ કાર્ડ", "featured": true },
     { "id": "ayushman", "icon": "❤️", "name": "આયુષ્માન કાર્ડ", "featured": true },
