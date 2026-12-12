@@ -109,6 +109,19 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 .svc-booking-note{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:13px;padding:13px 15px;font-size:.9rem;margin-top:12px}
 @media(max-width:640px){.svc-status-grid{grid-template-columns:1fr}.svc-select-card{padding:14px}.svc-select-card .svc-price{font-size:.85rem}}
 
+
+.payment-panel{background:#f8fafc;border:1.5px solid #dbe4ef;border-radius:18px;padding:16px;margin:14px 0}
+.payment-panel h4{color:var(--primary);margin-bottom:7px}
+.payment-panel .payment-qr{display:block;width:min(270px,100%);height:auto;margin:12px auto;border-radius:12px;border:1px solid #e2e8f0;background:#fff}
+.payment-meta{display:grid;gap:6px;text-align:center;font-size:.9rem;color:var(--muted)}
+.payment-upi{display:inline-block;color:var(--primary);font-weight:900;overflow-wrap:anywhere}
+.payment-copy{border:0;background:var(--primary);color:#fff;border-radius:9px;padding:8px 12px;font:inherit;font-weight:800;cursor:pointer;margin:6px auto}
+.payment-instructions{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:12px 14px;font-size:.88rem;margin-top:10px}
+.payment-proof-fields{display:grid;gap:10px;margin-top:12px}
+.payment-proof-fields label{margin:0}
+.payment-proof-fields input[type=file]{padding:10px;background:#fff}
+.payment-proof-fields[hidden]{display:none}
+
 .svc-docs{background:#eef4fb;border:1.5px solid #bfdbfe;border-radius:16px;padding:16px 18px;margin-bottom:14px}.svc-docs h4{color:var(--primary);margin-bottom:8px}.svc-docs ul{list-style:none}.svc-docs li{font-size:.9rem;color:#334155;padding:3px 0 3px 20px;position:relative}.svc-docs li::before{content:"•";position:absolute;left:6px;color:var(--primary);font-weight:900}.svc-docs .dsvc{font-weight:800;color:var(--primary);margin-top:8px}.svc-docs .dsvc:first-child{margin-top:0}
 @media(max-width:1280px){nav a{padding:9px 10px;font-size:.88rem}.logo-text span{display:none}.logo{max-width:260px}}
 @media(max-width:1150px){.hero-grid,.split,.contact-grid{grid-template-columns:1fr}.hamburger{display:grid;place-items:center;order:2;margin-left:auto}nav{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:18px;box-shadow:0 20px 45px rgba(0,0,0,.2);padding:12px;display:none;flex-direction:column;align-items:stretch;z-index:1001}nav.open{display:flex}nav a{text-align:left;padding:13px 16px;font-size:1rem}nav a.nav-cta{margin-left:0;text-align:center}.logo-text span{display:block}.logo{max-width:none}}
@@ -256,8 +269,25 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 <div class="form-row"><div><label>તાલુકો *</label><input id="oTaluka" type="text" placeholder="તાલુકાનું નામ"></div><div><label>જિલ્લો *</label><input id="oDistrict" type="text" placeholder="જિલ્લાનું નામ"></div></div>
 <div class="form-row"><div><label>પિનકોડ *</label><input id="oPin" type="tel" inputmode="numeric" maxlength="6" placeholder="6 અંકનો પિનકોડ"></div><div><label>રાજ્ય</label><input id="oState" type="text" placeholder="ગુજરાત"></div></div>
 </div>
-<div class="order-section"><h4>4️⃣ પેમેન્ટ</h4>
-<label class="tick-row"><input type="checkbox" id="tickPayment"><span><strong>પેમેન્ટ કરી દીધું છે ／ કરી આપીશ — સ્ક્રીનશોટ WhatsApp પર મોકલીશ 💳</strong><small>પેમેન્ટ કન્ફર્મ થયા પછી જ તમારું PVC કાર્ડ Courier કરવામાં આવશે.</small></span></label>
+<div class="order-section"><h4>4️⃣ પેમેન્ટ અને પુરાવો 💳</h4>
+<div class="payment-panel">
+  <h4>📲 QR સ્કેન કરીને પેમેન્ટ કરો</h4>
+  <img class="payment-qr" src="payment-qr.png" alt="Shri Radhe Krishna Digital Service UPI payment QR">
+  <div class="payment-meta">
+    <strong id="pvcPayeeName">Mr. Vasava Kaushik Kumar</strong>
+    <span>UPI ID: <b class="payment-upi" id="pvcUpiId">7202982766-2@okbizaxis</b></span>
+    <button type="button" class="payment-copy" data-copy-upi>UPI ID Copy કરો</button>
+  </div>
+  <div class="payment-instructions">QR સ્કેન કરો, ઓર્ડરની કુલ રકમ દાખલ કરીને પેમેન્ટ કરો. પેમેન્ટ સફળ થયા પછી UPI Transaction ID અને સ્ક્રીનશોટ WhatsApp પર મોકલવો ફરજિયાત છે.</div>
+</div>
+<label class="tick-row"><input type="checkbox" id="tickPayment"><span><strong>મેં પેમેન્ટ સફળતાપૂર્વક કરી દીધું છે ✓</strong><small>પેમેન્ટ કર્યા પછી નીચે UPI Transaction ID અને સ્ક્રીનશોટ આપો.</small></span></label>
+<div class="payment-proof-fields" id="pvcProofFields" hidden>
+  <label for="pvcTxnId">UPI Transaction ID / UTR નંબર *</label>
+  <input id="pvcTxnId" type="text" maxlength="80" placeholder="UPI Transaction ID લખો">
+  <label for="pvcPaymentScreenshot">પેમેન્ટનો સ્ક્રીનશોટ પસંદ કરો *</label>
+  <input id="pvcPaymentScreenshot" type="file" accept="image/*">
+  <small class="hint">ઓર્ડર મેસેજ મોકલ્યા પછી WhatsAppમાં આ સ્ક્રીનશોટ પણ attach કરીને મોકલો.</small>
+</div>
 <div class="summary-box" id="orderSummary"></div>
 </div>
 <button type="submit" class="btn btn-green" style="font-size:1.05rem;padding:16px">✅ ઓર્ડર WhatsApp પર મોકલો</button>
@@ -304,12 +334,29 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 <label>ગામ ／ શહેર (Optional)</label><input id="sGram" type="text" placeholder="દા.ત. કોસમાડી, અંકલેશ્વર">
 <label>વિગત (Optional)</label><textarea id="sMessage" rows="3" placeholder="દા.ત. નવું પાનકાર્ડ બનાવવું છે, ફોટો તૈયાર છે..."></textarea>
 </div>
-<div class="order-section"><h4>6️⃣ પેમેન્ટની સ્થિતિ</h4>
-<label class="svc-picker-label" for="svcPaymentStatus">પેમેન્ટ વિશે જણાવો</label>
+<div class="order-section"><h4>6️⃣ પેમેન્ટ અને પુરાવો 💳</h4>
+<div class="payment-panel">
+  <h4>📲 QR સ્કેન કરીને પેમેન્ટ કરો</h4>
+  <img class="payment-qr" src="payment-qr.png" alt="Shri Radhe Krishna Digital Service UPI payment QR">
+  <div class="payment-meta">
+    <strong id="svcPayeeName">Mr. Vasava Kaushik Kumar</strong>
+    <span>UPI ID: <b class="payment-upi" id="svcUpiId">7202982766-2@okbizaxis</b></span>
+    <button type="button" class="payment-copy" data-copy-upi>UPI ID Copy કરો</button>
+  </div>
+  <div class="payment-instructions">QR સ્કેન કરો, બુકિંગની સર્વિસ ફી દાખલ કરીને પેમેન્ટ કરો. પેમેન્ટ સફળ થયા પછી UPI Transaction ID અને સ્ક્રીનશોટ WhatsApp પર મોકલવો ફરજિયાત છે.</div>
+</div>
+<label class="svc-picker-label" for="svcPaymentStatus">પેમેન્ટની સ્થિતિ</label>
 <select id="svcPaymentStatus" class="svc-picker">
-<option value="pending">હજુ પેમેન્ટ કર્યું નથી — પેમેન્ટની વિગત WhatsApp પર મોકલો</option>
-<option value="paid">પેમેન્ટ કરી દીધું છે — સ્ક્રીનશોટ WhatsApp પર મોકલીશ</option>
+<option value="pending">હજુ પેમેન્ટ કર્યું નથી</option>
+<option value="paid">પેમેન્ટ સફળતાપૂર્વક કરી દીધું છે</option>
 </select>
+<div class="payment-proof-fields" id="svcProofFields" hidden>
+  <label for="svcTxnId">UPI Transaction ID / UTR નંબર *</label>
+  <input id="svcTxnId" type="text" maxlength="80" placeholder="UPI Transaction ID લખો">
+  <label for="svcPaymentScreenshot">પેમેન્ટનો સ્ક્રીનશોટ પસંદ કરો *</label>
+  <input id="svcPaymentScreenshot" type="file" accept="image/*">
+  <small class="hint">ઓર્ડર મેસેજ મોકલ્યા પછી WhatsAppમાં આ સ્ક્રીનશોટ પણ attach કરીને મોકલો.</small>
+</div>
 <p class="hint" style="margin-top:8px">પેમેન્ટ કન્ફર્મ થયા પછી જ સર્વિસ શરૂ કરવામાં આવશે. સરકારી ફી અલગ હોઈ શકે છે.</p>
 <div class="summary-box" id="svcSummary"></div>
 </div>
@@ -327,6 +374,15 @@ let SERVICES=[];
 
 // Default fallback data in case JSON fetch is blocked by local origin policies
 const FALLBACK_DATA = {
+  payment: {
+    upiId: "7202982766-2@okbizaxis",
+    payeeName: "Mr. Vasava Kaushik Kumar",
+    displayName: "Shri Radhe Krishna Digital Service",
+    mobile: "+91 85115 66026",
+    qrImage: "payment-qr.png",
+    screenshotRequiredWhenPaid: true,
+    transactionIdRequiredWhenPaid: true
+  },
   pvcPrice: 150,
   pvcCards: [
     {icon:"💳",name:"પાનકાર્ડ",featured:true},{icon:"🆔",name:"આધારકાર્ડ",featured:true},
@@ -503,6 +559,48 @@ function renderSummary(){
 }
 function hideErr(){orderError.style.display="none"}
 
+const pvcProofFields=document.getElementById('pvcProofFields');
+document.getElementById('tickPayment').addEventListener('change',e=>{
+  pvcProofFields.hidden=!e.target.checked;
+  renderSummary();
+});
+document.getElementById('svcPaymentStatus').addEventListener('change',e=>{
+  document.getElementById('svcProofFields').hidden=e.target.value!=="paid";
+  renderSvcSummary();
+});
+document.querySelectorAll('[data-copy-upi]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const id=(window.PAYMENT_CONFIG&&PAYMENT_CONFIG.upiId)||"7202982766-2@okbizaxis";
+  try{await navigator.clipboard.writeText(id);btn.textContent="UPI ID Copy થઈ ગઈ ✓";}
+  catch(err){window.prompt("UPI ID Copy કરો",id);}
+}));
+let pvcPaymentProofFile=null,svcPaymentProofFile=null;
+document.getElementById('pvcPaymentScreenshot').addEventListener('change',e=>{pvcPaymentProofFile=e.target.files[0]||null;});
+document.getElementById('svcPaymentScreenshot').addEventListener('change',e=>{svcPaymentProofFile=e.target.files[0]||null;});
+
+function paymentProofMessage(txn,orderType){
+  return "🙏 પેમેન્ટ પુરાવો — શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ\nઓર્ડર: "+orderType+"\nUPI Transaction ID / UTR: "+txn+"\nકૃપા કરીને પેમેન્ટ ચકાસી કન્ફર્મ કરો.";
+}
+async function sharePaymentScreenshot(file,txn,orderType){
+  const message=paymentProofMessage(txn,orderType);
+  if(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+    try{await navigator.share({title:"Payment Screenshot",text:message,files:[file]});return;}
+    catch(err){if(err && err.name==="AbortError")return;}
+  }
+  alert("WhatsApp ખુલ્યા પછી Attach (📎) → Gallery પસંદ કરીને પેમેન્ટનો સ્ક્રીનશોટ મોકલશો.");
+  window.open(waLink(message),"_blank");
+}
+function configurePaymentUI(data){
+  const cfg=data.payment||FALLBACK_DATA.payment;
+  window.PAYMENT_CONFIG=cfg;
+  document.querySelectorAll('.payment-qr').forEach(img=>img.src=cfg.qrImage||"payment-qr.png");
+  ['pvc','svc'].forEach(prefix=>{
+    const payee=document.getElementById(prefix+'PayeeName');
+    const upi=document.getElementById(prefix+'UpiId');
+    if(payee)payee.textContent=cfg.payeeName||"";
+    if(upi)upi.textContent=cfg.upiId||"";
+  });
+}
+
 document.getElementById('pvcTickList').addEventListener('change',e=>{
   const tickList=document.getElementById('pvcTickList');
   const ch=e.target.closest('.pvc-check');
@@ -569,7 +667,8 @@ function makeOrderText(o){
   lines.push("કુલ કાર્ડ: "+o.totalQty+" નંગ","સર્વિસ ચાર્જ: ₹"+o.total+"/- (₹150 × "+o.totalQty+")","");
   if(o.havePdf)lines.push("✓ મારી પાસે ચોખ્ખી PDF ／ ફોટો છે — WhatsApp પર મોકલીશ");
   if(o.needDownload)lines.push("✓ ચોખ્ખી PDF ／ ફોટો નથી — ડાઉનલોડ કરવામાં મદદ જોઈએ છે");
-  lines.push("","💳 પેમેન્ટ: "+(o.payment?"કરી દીધું છે ／ કરી આપીશ — સ્ક્રીનશોટ મોકલીશ":"WhatsApp પર પેમેન્ટ વિગત પૂછીશ"));
+  lines.push("","💳 પેમેન્ટ: "+(o.payment?"પેમેન્ટ કરી દીધું છે":"પેમેન્ટ બાકી છે"));
+  if(o.payment)lines.push("UPI Transaction ID / UTR: "+o.txnId,"📎 પેમેન્ટ સ્ક્રીનશોટ WhatsApp પર attach કર્યો છે ／ કરવો પડશે");
   lines.push("","📍 Courier માટે સરનામું: "+o.addr);
   lines.push("તાલુકો: "+o.taluka+" | જિલ્લો: "+o.district+" | પિનકોડ: "+o.pin+(o.state?" | રાજ્ય: "+o.state:""));
   lines.push("——————————————","પેમેન્ટ પછી Courier કરજો. આભાર 🙏");
@@ -592,16 +691,23 @@ document.getElementById('pvcForm').addEventListener('submit',e=>{
   if(!taluka){showErr("⚠️ કૃપા કરી તાલુકો લખો.");document.getElementById('oTaluka').focus();return}
   if(!district){showErr("⚠️ કૃપા કરી જિલ્લો લખો.");document.getElementById('oDistrict').focus();return}
   if(!/^[0-9]{6}$/.test(pin)){showErr("⚠️ કૃપા કરી 6 અંકનો સાચો પિનકોડ લખો.");document.getElementById('oPin').focus();return}
-  const o={name:name,phone:phone,gram:document.getElementById('oGram').value.trim(),items:items,totalQty:totalQty(),total:totalQty()*PVC_PRICE,havePdf:havePdf,needDownload:needDl,payment:document.getElementById('tickPayment').checked,addr:addr,taluka:taluka,district:district,pin:pin,state:document.getElementById('oState').value.trim()||"ગુજરાત"};
+  const payment=document.getElementById('tickPayment').checked;
+  const txnId=document.getElementById('pvcTxnId').value.trim();
+  pvcPaymentProofFile=document.getElementById('pvcPaymentScreenshot').files[0]||null;
+  if(payment&&!txnId){showErr("પેમેન્ટ કર્યું હોય તો UPI Transaction ID / UTR નંબર લખવો જરૂરી છે.");document.getElementById('pvcTxnId').focus();return}
+  if(payment&&!pvcPaymentProofFile){showErr("પેમેન્ટ કર્યું હોય તો સ્ક્રીનશોટ પસંદ કરવો જરૂરી છે.");document.getElementById('pvcPaymentScreenshot').focus();return}
+  const o={name:name,phone:phone,gram:document.getElementById('oGram').value.trim(),items:items,totalQty:totalQty(),total:totalQty()*PVC_PRICE,havePdf:havePdf,needDownload:needDl,payment:payment,txnId:txnId,addr:addr,taluka:taluka,district:district,pin:pin,state:document.getElementById('oState').value.trim()||"ગુજરાત"};
   const text=makeOrderText(o);
   const sv=document.getElementById('orderSuccessView'),fv=document.getElementById('orderFormView');
   fv.style.display="none";sv.style.display="block";
   sv.innerHTML='<div class="success-head"><div class="big-check">🎉</div><h2 style="color:var(--primary)">ઓર્ડર તૈયાર છે, '+esc(name.split(" ")[0])+'!</h2><p style="color:var(--muted)">હવે છેલ્લું પગલું — WhatsApp પર Send કરો</p></div>'
   +'<div class="success-msg">🪪 <b>'+o.totalQty+' PVC કાર્ડ</b> — ₹'+o.total+'/-<br>'+(o.havePdf?'📲 તમારી ચોખ્ખી PDF ／ ફોટો WhatsApp પર મોકલો.':'⬇️ અમે પહેલા ચોખ્ખી PDF ડાઉનલોડ કરી આપીશું, પછી પ્રિન્ટ થશે.')+'<br>💳 પેમેન્ટ કન્ફર્મ થતાં જ Courier કરવામાં આવશે.<br>📍 Courier સરનામું: '+esc(o.addr)+', '+esc(o.taluka)+', '+esc(o.district)+' - '+esc(o.pin)+'</div>'
-  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(text)+'">💬 WhatsApp પર ઓર્ડર મોકલો</a><button type="button" class="btn btn-outline" id="succClose" style="border-color:var(--primary);color:var(--primary)">✓ થઈ ગયું, બંધ કરો</button></div>'
+  +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(text)+'">💬 WhatsApp પર ઓર્ડર મોકલો</a><button type="button" class="btn btn-outline" id="succProof" style="border-color:var(--green);color:var(--green)">📎 સ્ક્રીનશોટ મોકલો</button><button type="button" class="btn btn-outline" id="succClose" style="border-color:var(--primary);color:var(--primary)">✓ થઈ ગયું, બંધ કરો</button></div>'
   +'<p style="color:var(--muted);font-size:.88rem;margin-top:14px;text-align:center">📞 સીધો કોલ: <a href="tel:+918511566026" style="color:var(--primary);font-weight:800">8511566026</a></p>';
   orderModal.scrollTop=0;
   document.getElementById('succClose').addEventListener('click',closeOrder);
+  document.getElementById('succProof').hidden=!o.payment;
+  document.getElementById('succProof').addEventListener('click',()=>sharePaymentScreenshot(pvcPaymentProofFile,o.txnId,"PVC કાર્ડ ઓર્ડર"));
 });
 
 // ===== PROFESSIONAL SINGLE-SERVICE BOOKING LOGIC =====
@@ -736,6 +842,10 @@ function openServiceBooking(preselect){
   svcServiceSelect.value=idx>=0?String(idx):"";
   document.getElementById('svcDocsStatus').value="";
   document.getElementById('svcPaymentStatus').value="pending";
+  document.getElementById('svcProofFields').hidden=true;
+  document.getElementById('svcTxnId').value="";
+  document.getElementById('svcPaymentScreenshot').value="";
+  svcPaymentProofFile=null;
   svcBookingDate.value="";
   refreshAppointmentSlots();
   renderSelectedService();renderSvcSummary();renderSvcDocs();
@@ -755,7 +865,8 @@ function makeServiceText(o){
   lines.push("📅 બુકિંગની તારીખ: "+o.bookingDate);
   lines.push("🕒 બુકિંગનો સમય: "+formatSlot(o.bookingTime));
   lines.push("","📄 ડોક્યુમેન્ટ્સ: "+(o.docsStatus==="ready"?"તૈયાર છે — WhatsApp પર મોકલીશ":"ડોક્યુમેન્ટ્સ / માહિતી માટે મદદ જોઈએ છે"));
-  lines.push("","💳 પેમેન્ટ: "+(o.paymentStatus==="paid"?"કરી દીધું છે — સ્ક્રીનશોટ મોકલીશ":"હજુ બાકી છે — પેમેન્ટની વિગત મોકલો"));
+  lines.push("","💳 પેમેન્ટ: "+(o.paymentStatus==="paid"?"પેમેન્ટ કરી દીધું છે":"પેમેન્ટ બાકી છે"));
+  if(o.paymentStatus==="paid")lines.push("UPI Transaction ID / UTR: "+o.txnId,"📎 પેમેન્ટ સ્ક્રીનશોટ WhatsApp પર attach કર્યો છે ／ કરવો પડશે");
   if(o.message)lines.push("","📝 વિગત: "+o.message);
   lines.push("——————————————","સરકારી ફી લાગુ પડે તો અલગ હોઈ શકે છે. આભાર 🙏");
   return lines.join("\n");
@@ -785,7 +896,11 @@ document.getElementById('serviceForm').addEventListener('submit',e=>{
   const phone=document.getElementById('sPhone').value.replace(/[^0-9]/g,"");
   if(phone.length!==10){showSvcErr("કૃપા કરીને 10 અંકનો સાચો WhatsApp મોબાઈલ નંબર લખો.");document.getElementById('sPhone').focus();return;}
   const paymentStatus=document.getElementById('svcPaymentStatus').value;
-  const o={name,phone,gram:document.getElementById('sGram').value.trim(),item:items[0],bookingDate,bookingTime,docsStatus,paymentStatus,message:document.getElementById('sMessage').value.trim()};
+  const txnId=document.getElementById('svcTxnId').value.trim();
+  svcPaymentProofFile=document.getElementById('svcPaymentScreenshot').files[0]||null;
+  if(paymentStatus==="paid"&&!txnId){showSvcErr("પેમેન્ટ કર્યું હોય તો UPI Transaction ID / UTR નંબર લખવો જરૂરી છે.");document.getElementById('svcTxnId').focus();return}
+  if(paymentStatus==="paid"&&!svcPaymentProofFile){showSvcErr("પેમેન્ટ કર્યું હોય તો સ્ક્રીનશોટ પસંદ કરવો જરૂરી છે.");document.getElementById('svcPaymentScreenshot').focus();return}
+  const o={name,phone,gram:document.getElementById('sGram').value.trim(),item:items[0],bookingDate,bookingTime,docsStatus,paymentStatus,txnId,message:document.getElementById('sMessage').value.trim()};
   const text=makeServiceText(o);
   const sv=document.getElementById('serviceSuccessView'),fv=document.getElementById('serviceFormView');
   fv.style.display="none";sv.style.display="block";
@@ -794,10 +909,12 @@ document.getElementById('serviceForm').addEventListener('submit',e=>{
     +'📅 તારીખ: '+esc(o.bookingDate)+'<br>🕒 સમય: '+esc(formatSlot(o.bookingTime))+'<br>'
     +(o.docsStatus==="ready"?'📲 તમારા ડોક્યુમેન્ટ્સ WhatsApp પર મોકલો.':'ℹ️ ડોક્યુમેન્ટ્સ માટે અમારી ટીમ તમને માર્ગદર્શન આપશે.')+'<br>'
     +'💳 પેમેન્ટ કન્ફર્મ થયા પછી સર્વિસ શરૂ થશે.<br>📝 સરકારી ફી અલગ હોઈ શકે છે.</div>'
-    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(text)+'">💬 WhatsApp પર બુકિંગ મોકલો</a><button type="button" class="btn btn-outline" id="svcSuccClose" style="border-color:var(--primary);color:var(--primary)">બંધ કરો</button></div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(text)+'">💬 WhatsApp પર બુકિંગ મોકલો</a><button type="button" class="btn btn-outline" id="svcSuccProof" style="border-color:var(--green);color:var(--green)">📎 સ્ક્રીનશોટ મોકલો</button><button type="button" class="btn btn-outline" id="svcSuccClose" style="border-color:var(--primary);color:var(--primary)">બંધ કરો</button></div>'
     +'<p style="color:var(--muted);font-size:.88rem;margin-top:14px;text-align:center">📞 સીધો કોલ: <a href="tel:+918511566026" style="color:var(--primary);font-weight:800">8511566026</a></p>';
   serviceModal.scrollTop=0;
   document.getElementById('svcSuccClose').addEventListener('click',closeService);
+  document.getElementById('svcSuccProof').hidden=o.paymentStatus!=="paid";
+  document.getElementById('svcSuccProof').addEventListener('click',()=>sharePaymentScreenshot(svcPaymentProofFile,o.txnId,"સર્વિસ બુકિંગ"));
 });
 
 // Open the selected service's individual booking form.
@@ -813,10 +930,12 @@ fetch('data.json')
     return res.json();
   })
   .then(data => {
+    configurePaymentUI(data);
     renderApp(data);
   })
   .catch(err => {
     console.warn("Could not load data.json via fetch (possibly opening as local file protocol), using embedded data:", err);
+    configurePaymentUI(FALLBACK_DATA);
     renderApp(FALLBACK_DATA);
   });
 

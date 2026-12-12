@@ -1,16 +1,66 @@
 {
   "pvcPrice": 150,
   "pvcCards": [
-    { "id": "pancard", "icon": "💳", "name": "પાનકાર્ડ", "featured": true },
-    { "id": "aadhaar", "icon": "🆔", "name": "આધારકાર્ડ", "featured": true },
-    { "id": "nirman", "icon": "🏗️", "name": "ઈ-નિર્માણ કાર્ડ", "featured": true },
-    { "id": "ayushman", "icon": "❤️", "name": "આયુષ્માન કાર્ડ", "featured": true },
-    { "id": "pf", "icon": "💼", "name": "PF કાર્ડ", "featured": false },
-    { "id": "voter", "icon": "🗳️", "name": "ચૂંટણી કાર્ડ", "featured": true },
-    { "id": "eshram", "icon": "👷", "name": "ઈ-શ્રમ કાર્ડ", "featured": false },
-    { "id": "abha", "icon": "🏥", "name": "ABHA કાર્ડ", "featured": false },
-    { "id": "license", "icon": "🚗", "name": "ડ્રાઇવિંગ લાઇસન્સ કાર્ડ", "featured": false },
-    { "id": "custom", "icon": "🪪", "name": "કસ્ટમ કાર્ડ (અન્ય કોઈ પણ)", "featured": false }
+    {
+      "id": "pancard",
+      "icon": "💳",
+      "name": "પાનકાર્ડ",
+      "featured": true
+    },
+    {
+      "id": "aadhaar",
+      "icon": "🆔",
+      "name": "આધારકાર્ડ",
+      "featured": true
+    },
+    {
+      "id": "nirman",
+      "icon": "🏗️",
+      "name": "ઈ-નિર્માણ કાર્ડ",
+      "featured": true
+    },
+    {
+      "id": "ayushman",
+      "icon": "❤️",
+      "name": "આયુષ્માન કાર્ડ",
+      "featured": true
+    },
+    {
+      "id": "pf",
+      "icon": "💼",
+      "name": "PF કાર્ડ",
+      "featured": false
+    },
+    {
+      "id": "voter",
+      "icon": "🗳️",
+      "name": "ચૂંટણી કાર્ડ",
+      "featured": true
+    },
+    {
+      "id": "eshram",
+      "icon": "👷",
+      "name": "ઈ-શ્રમ કાર્ડ",
+      "featured": false
+    },
+    {
+      "id": "abha",
+      "icon": "🏥",
+      "name": "ABHA કાર્ડ",
+      "featured": false
+    },
+    {
+      "id": "license",
+      "icon": "🚗",
+      "name": "ડ્રાઇવિંગ લાઇસન્સ કાર્ડ",
+      "featured": false
+    },
+    {
+      "id": "custom",
+      "icon": "🪪",
+      "name": "કસ્ટમ કાર્ડ (અન્ય કોઈ પણ)",
+      "featured": false
+    }
   ],
   "services": [
     {
@@ -281,5 +331,20 @@
         "નજીકના પોલીસ સ્ટેશનનું નામ"
       ]
     }
-  ]
+  ],
+  "payment": {
+    "upiId": "7202982766-2@okbizaxis",
+    "payeeName": "Mr. Vasava Kaushik Kumar",
+    "displayName": "Shri Radhe Krishna Digital Service",
+    "mobile": "+91 85115 66026",
+    "qrImage": "payment-qr.png",
+    "currency": "INR",
+    "screenshotRequiredWhenPaid": true,
+    "transactionIdRequiredWhenPaid": true,
+    "instructions": [
+      "Google Pay, PhonePe, Paytm અથવા કોઈપણ UPI એપથી QR સ્કેન કરો.",
+      "બુકિંગની કુલ રકમ જાતે દાખલ કરીને પેમેન્ટ કરો.",
+      "પેમેન્ટ સફળ થયા પછી UPI Transaction ID અને સ્ક્રીનશોટ WhatsApp પર મોકલો."
+    ]
+  }
 }
