@@ -864,6 +864,8 @@ function makeServiceText(o){
   lines.push("","પસંદ કરેલી સર્વિસ: "+o.item.name+" — "+o.item.charge);
   lines.push("📅 બુકિંગની તારીખ: "+o.bookingDate);
   lines.push("🕒 બુકિંગનો સમય: "+formatSlot(o.bookingTime));
+  if(o.bookingId)lines.push("બુકિંગ રેફરન્સ: "+o.bookingId);
+  if(o.holdExpiresAt)lines.push("⏳ આ સમય 10 મિનિટ માટે હોલ્ડ છે. સમય પૂરો થાય તે પહેલાં પેમેન્ટ/વિગતો પૂર્ણ કરો.");
   lines.push("","📄 ડોક્યુમેન્ટ્સ: "+(o.docsStatus==="ready"?"તૈયાર છે — WhatsApp પર મોકલીશ":"ડોક્યુમેન્ટ્સ / માહિતી માટે મદદ જોઈએ છે"));
   lines.push("","💳 પેમેન્ટ: "+(o.paymentStatus==="paid"?"પેમેન્ટ કરી દીધું છે":"પેમેન્ટ બાકી છે"));
   if(o.paymentStatus==="paid")lines.push("UPI Transaction ID / UTR: "+o.txnId,"📎 પેમેન્ટ સ્ક્રીનશોટ WhatsApp પર attach કર્યો છે ／ કરવો પડશે");
@@ -872,7 +874,7 @@ function makeServiceText(o){
   return lines.join("\n");
 }
 
-document.getElementById('serviceForm').addEventListener('submit',e=>{
+document.getElementById('serviceForm').addEventListener('submit',async e=>{
   e.preventDefault();hideSvcErr();
   const items=selectedServices();
   if(!items.length){showSvcErr("કૃપા કરીને બુકિંગ માટે એક સર્વિસ પસંદ કરો.");svcServiceSelect.focus();return;}
@@ -900,12 +902,48 @@ document.getElementById('serviceForm').addEventListener('submit',e=>{
   svcPaymentProofFile=document.getElementById('svcPaymentScreenshot').files[0]||null;
   if(paymentStatus==="paid"&&!txnId){showSvcErr("પેમેન્ટ કર્યું હોય તો UPI Transaction ID / UTR નંબર લખવો જરૂરી છે.");document.getElementById('svcTxnId').focus();return}
   if(paymentStatus==="paid"&&!svcPaymentProofFile){showSvcErr("પેમેન્ટ કર્યું હોય તો સ્ક્રીનશોટ પસંદ કરવો જરૂરી છે.");document.getElementById('svcPaymentScreenshot').focus();return}
-  const o={name,phone,gram:document.getElementById('sGram').value.trim(),item:items[0],bookingDate,bookingTime,docsStatus,paymentStatus,txnId,message:document.getElementById('sMessage').value.trim()};
+  // Reserve the selected date/time in Supabase for 10 minutes. The database enforces the 15/day limit and prevents duplicate active slots.
+  const submitButton=document.querySelector('#serviceForm button[type="submit"]');
+  const originalButtonText=submitButton?.textContent||"";
+  if(submitButton){submitButton.disabled=true;submitButton.textContent="બુકિંગ ચકાસી રહ્યા છીએ...";}
+  let hold;
+  try{
+    const sb=await window.srkSupabaseReady;
+    let serviceId=null;
+    const {data:serviceRow,error:serviceLookupError}=await sb.from('services').select('id').eq('name',items[0].name).eq('is_active',true).maybeSingle();
+    if(!serviceLookupError && serviceRow?.id) serviceId=serviceRow.id;
+    const notes=[
+      'Website booking',
+      'Service: '+items[0].name,
+      'Village/City: '+document.getElementById('sGram').value.trim(),
+      'Documents: '+docsStatus,
+      'Payment status selected by customer: '+paymentStatus,
+      'Customer note: '+document.getElementById('sMessage').value.trim(),
+      txnId?'Customer-entered UTR: '+txnId:''
+    ].filter(Boolean).join(' | ');
+    const {data,error}=await sb.rpc('create_booking_hold',{
+      p_full_name:name, p_mobile:phone, p_booking_date:bookingDate,
+      p_booking_time:bookingTime, p_service_id:serviceId, p_email:null, p_notes:notes
+    });
+    if(error) throw error;
+    hold=Array.isArray(data)?data[0]:data;
+    if(!hold?.booking_id || !hold?.booking_access_token) throw new Error('બુકિંગ હોલ્ડની પુષ્ટિ મળી નથી. ફરી પ્રયાસ કરો.');
+  }catch(err){
+    const msg=String(err?.message||err);
+    if(msg.includes('Daily booking limit reached')) showSvcErr('આ તારીખે 15 બુકિંગ પૂર્ણ થઈ ગયા છે. કૃપા કરીને બીજી તારીખ પસંદ કરો.');
+    else if(msg.includes('duplicate key') || msg.includes('idx_prevent_double_booking')) showSvcErr('આ સમય હમણાં જ બીજા ગ્રાહકે બુક કર્યો છે. કૃપા કરીને બીજો સમય પસંદ કરો.');
+    else showSvcErr('બુકિંગ હોલ્ડ થઈ શક્યું નથી: '+msg);
+    refreshAppointmentSlots();
+    if(submitButton){submitButton.disabled=false;submitButton.textContent=originalButtonText;}
+    return;
+  }
+  if(submitButton){submitButton.disabled=false;submitButton.textContent=originalButtonText;}
+  const o={name,phone,gram:document.getElementById('sGram').value.trim(),item:items[0],bookingDate,bookingTime,docsStatus,paymentStatus,txnId,message:document.getElementById('sMessage').value.trim(),bookingId:hold.booking_id,bookingToken:hold.booking_access_token,holdExpiresAt:hold.hold_expires_at};
   const text=makeServiceText(o);
   const sv=document.getElementById('serviceSuccessView'),fv=document.getElementById('serviceFormView');
   fv.style.display="none";sv.style.display="block";
-  sv.innerHTML='<div class="success-head"><div class="big-check">✓</div><h2 style="color:var(--primary)">બુકિંગ વિનંતી તૈયાર છે, '+esc(name.split(" ")[0])+'!</h2><p style="color:var(--muted)">હવે WhatsApp પર મોકલીને બુકિંગ પૂર્ણ કરો.</p></div>'
-    +'<div class="success-msg">📋 <b>'+esc(o.item.name)+'</b> — '+o.item.charge+'<br>'
+  sv.innerHTML='<div class="success-head"><div class="big-check">✓</div><h2 style="color:var(--primary)">બુકિંગ વિનંતી તૈયાર છે, '+esc(name.split(" ")[0])+'!</h2><p style="color:var(--muted)">તમારો સમય 10 મિનિટ માટે રોકવામાં આવ્યો છે. હવે WhatsApp પર વિગતો મોકલો.</p></div>'
+    +'<div class="success-msg">🧾 બુકિંગ રેફરન્સ: <b>'+esc(o.bookingId)+'</b><br>⏳ હોલ્ડ સમય: 10 મિનિટ<br>📋 <b>'+esc(o.item.name)+'</b> — '+o.item.charge+'<br>'
     +'📅 તારીખ: '+esc(o.bookingDate)+'<br>🕒 સમય: '+esc(formatSlot(o.bookingTime))+'<br>'
     +(o.docsStatus==="ready"?'📲 તમારા ડોક્યુમેન્ટ્સ WhatsApp પર મોકલો.':'ℹ️ ડોક્યુમેન્ટ્સ માટે અમારી ટીમ તમને માર્ગદર્શન આપશે.')+'<br>'
     +'💳 પેમેન્ટ કન્ફર્મ થયા પછી સર્વિસ શરૂ થશે.<br>📝 સરકારી ફી અલગ હોઈ શકે છે.</div>'
@@ -942,5 +980,14 @@ fetch('data.json')
 const hp=location.hash.replace('#','');if(hp&&document.getElementById('page-'+hp))showPage(hp);
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
+
+<script>
+  // Browser-safe Supabase publishable key. Never place a service-role/secret key here.
+  const SRK_SUPABASE_URL = "https://ajdomjtvrwtunuzvetir.supabase.co";
+  const SRK_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ZwmSeCNtHoGjI0Y8MFEloQ_RZz-5a-y";
+  window.srkSupabaseReady = import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm")
+    .then(({ createClient }) => createClient(SRK_SUPABASE_URL, SRK_SUPABASE_PUBLISHABLE_KEY));
+</script>
+
 </body>
 </html>
