@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Shri Radhe Krishna Digital Service</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#172033;font-family:system-ui,-apple-system,"Noto Sans Gujarati",sans-serif}
+main{max-width:1050px;margin:28px auto;padding:16px}.card{background:#fff;border:1px solid #e3e8f1;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 5px 20px #1020400a}
+h1{font-size:1.4rem;margin:0 0 6px;color:#174a8b}h2{font-size:1.1rem;margin:0 0 12px}
+input,button,textarea{font:inherit;padding:12px;border:1px solid #ccd5e2;border-radius:9px;width:100%;margin:5px 0}
+button{background:#174a8b;color:white;border:0;font-weight:700;cursor:pointer}button.secondary{background:#eef3fa;color:#174a8b}button.reject{background:#a83232}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+small,.muted{color:#64748b}.status{font-weight:700}.proof{max-width:220px;border-radius:8px;display:block;margin:10px 0}
+.hidden{display:none}.actions{display:flex;gap:8px}.actions button{flex:1}.err{color:#b42318}.good{color:#087443}
+</style>
+</head>
+<body><main>
+<div class="card"><h1>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ — Admin</h1><p class="muted">પેમેન્ટનો UTR અને બેંક/મર્ચન્ટ ખાતામાં જમા થયેલી રકમ ચકાસ્યા પછી જ Approve કરો. સ્ક્રીનશોટ એકલો પેમેન્ટનો પુરાવો નથી.</p></div>
+<section id="login" class="card"><h2>Admin Login</h2><input id="email" type="email" value="khushidigitaseva11@gmail.com" placeholder="Admin email"><input id="password" type="password" placeholder="Password"><button id="loginBtn">Login</button><p id="loginMsg" class="err"></p></section>
+<section id="dashboard" class="hidden"><div class="card"><div class="actions"><h2 style="flex:1">Pending Payments</h2><button id="refresh" class="secondary" style="max-width:150px">Refresh</button><button id="logout" class="secondary" style="max-width:110px">Logout</button></div><p id="msg" class="muted"></p></div><div id="payments"></div></section>
+</main>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const sb=createClient('https://ajdomjtvrwtunuzvetir.supabase.co','sb_publishable_ZwmSeCNtHoGjI0Y8MFEloQ_RZz-5a-y');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function setSession(){
+ const {data:{session}}=await sb.auth.getSession();
+ $('login').classList.toggle('hidden',!!session);$('dashboard').classList.toggle('hidden',!session);
+ if(session) await load();
+}
+async function load(){
+ $('msg').textContent='લોડ થઈ રહ્યું છે...';$('payments').innerHTML='';
+ const {data,error}=await sb.rpc('admin_get_pending_payments');
+ if(error){$('msg').textContent=error.message;return}
+ $('msg').textContent=data.length?data.length+' પેમેન્ટ ચકાસણી માટે બાકી':'હાલમાં કોઈ Pending Payment નથી.';
+ for(const p of data){
+  let proof='';
+  if(p.screenshot_path){
+   const {data:signed,error:signErr}=await sb.storage.from('booking-payment-proofs').createSignedUrl(p.screenshot_path,300);
+   if(!signErr&&signed?.signedUrl) proof='<a target="_blank" rel="noopener" href="'+esc(signed.signedUrl)+'"><img class="proof" src="'+esc(signed.signedUrl)+'" alt="Payment screenshot"></a>';
+  }
+  const el=document.createElement('article');el.className='card';
+  el.innerHTML='<h2>₹'+esc(p.amount)+' — '+esc(p.customer_name)+'</h2><div class="grid"><div><b>મોબાઈલ:</b> '+esc(p.mobile)+'</div><div><b>સર્વિસ:</b> '+esc(p.service_name)+'</div><div><b>તારીખ:</b> '+esc(p.booking_date)+'</div><div><b>સમય:</b> '+esc(p.booking_time)+'</div><div><b>UTR:</b> '+esc(p.utr_number)+'</div><div><b>Booking ID:</b> <small>'+esc(p.booking_id)+'</small></div></div>'+proof+'<label>Reject કારણ (જો Reject કરો)</label><input class="reason" placeholder="કારણ લખો (વૈકલ્પિક)"><div class="actions"><button class="approve">Approve</button><button class="reject">Reject</button></div>';
+  el.querySelector('.approve').onclick=()=>verify(p.payment_id,true,'');
+  el.querySelector('.reject').onclick=()=>verify(p.payment_id,false,el.querySelector('.reason').value);
+  $('payments').appendChild(el);
+ }
+}
+async function verify(id,approve,reason){
+ const promptText=approve?'શું બેંકમાં રકમ ખરેખર જમા થઈ છે અને UTR મેળ ખાય છે? Approve કરશો?':'પેમેન્ટ Reject કરશો?';
+ if(!confirm(promptText))return;
+ const {data,error}=await sb.rpc('admin_verify_booking_payment',{p_payment_id:id,p_approve:approve,p_rejection_reason:reason||null});
+ if(error){alert(error.message);return}
+ alert(data);await load();
+}
+$('loginBtn').onclick=async()=>{
+ $('loginMsg').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ if(error){$('loginMsg').textContent=error.message;return} $('password').value='';await setSession();
+};
+$('refresh').onclick=load;$('logout').onclick=async()=>{await sb.auth.signOut();await setSession()};
+await setSession();
+</script></body></html>
