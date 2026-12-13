@@ -901,6 +901,39 @@ function makeServiceText(o){
   return lines.join("\n");
 }
 
+
+async function uploadCustomerBookingDocuments(booking, input, button, status){
+  const files=Array.from(input.files||[]);
+  if(!files.length){status.textContent='કૃપા કરીને ઓછામાં ઓછી એક ફાઇલ પસંદ કરો.';return;}
+  if(files.length>8){status.textContent='એક વખતમાં વધુમાં વધુ 8 ફાઇલ અપલોડ કરી શકશો.';return;}
+  const allowed=new Set(['application/pdf','image/jpeg','image/png','image/webp','image/heic']);
+  for(const file of files){
+    const ext=(file.name.split('.').pop()||'').toLowerCase();
+    if(file.size>10*1024*1024){status.textContent=file.name+' 10 MBથી મોટી છે.';return;}
+    if(!allowed.has(file.type) && !['pdf','jpg','jpeg','png','webp','heic'].includes(ext)){status.textContent=file.name+' માન્ય PDF અથવા ફોટો નથી.';return;}
+  }
+  button.disabled=true;button.textContent='ડોક્યુમેન્ટ અપલોડ થઈ રહ્યા છે...';
+  try{
+    const client=await window.srkSupabaseReady;
+    for(let i=0;i<files.length;i++){
+      const file=files[i];
+      const safeName=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'_').slice(-90)||('document-'+i);
+      const path=booking.booking_id+'/'+booking.booking_access_token+'/'+Date.now()+'-'+i+'-'+safeName;
+      const {error}=await client.storage.from('booking-customer-documents').upload(path,file,{
+        contentType:file.type||'application/octet-stream',upsert:false
+      });
+      if(error)throw error;
+      status.textContent=(i+1)+' / '+files.length+' ફાઇલ અપલોડ થઈ.';
+    }
+    status.textContent='✓ બધા ડોક્યુમેન્ટ સફળતાપૂર્વક અપલોડ થયા. એડમિન હવે ચકાસી શકશે.';
+    input.value='';
+  }catch(err){
+    status.textContent='અપલોડ નિષ્ફળ: '+(err?.message||String(err));
+  }finally{
+    button.disabled=false;button.textContent='📤 ડોક્યુમેન્ટ અપલોડ કરો';
+  }
+}
+
 document.getElementById('serviceForm').addEventListener('submit',async e=>{
   e.preventDefault();hideSvcErr();
   const items=selectedServices();
@@ -1017,9 +1050,11 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
     +'📅 તારીખ: '+esc(o.bookingDate)+'<br>🕒 સમય: '+esc(formatSlot(o.bookingTime))+'<br>'
     +(o.docsStatus==="ready"?'📲 તમારા ડોક્યુમેન્ટ્સ WhatsApp પર મોકલો.':'ℹ️ ડોક્યુમેન્ટ્સ માટે અમારી ટીમ તમને માર્ગદર્શન આપશે.')+'<br>'
     +'💳 પેમેન્ટ કન્ફર્મ થયા પછી સર્વિસ શરૂ થશે.<br>📝 સરકારી ફી અલગ હોઈ શકે છે.</div>'
+    +'<div class="panel" style="margin:16px 0;border:1px solid #bfdbfe"><h3>📄 જરૂરી ડોક્યુમેન્ટ્સ અહીં અપલોડ કરો</h3><p class="hint">PDF, JPG, PNG, WEBP અથવા HEIC. દરેક ફાઇલ વધુમાં વધુ 10 MB. એક વખતમાં 8 ફાઇલ સુધી.</p><label for="svcCustomerDocs">ડોક્યુમેન્ટ પસંદ કરો</label><input id="svcCustomerDocs" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/jpeg,image/png,image/webp,image/heic"><button type="button" class="btn btn-green" id="svcUploadDocs" style="margin-top:12px">📤 ડોક્યુમેન્ટ અપલોડ કરો</button><p id="svcUploadStatus" class="hint" role="status" style="margin-top:10px"></p></div>'
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(text)+'">💬 WhatsApp પર બુકિંગ મોકલો</a><button type="button" class="btn btn-outline" id="svcSuccProof" style="border-color:var(--green);color:var(--green)">📎 સ્ક્રીનશોટ મોકલો</button><button type="button" class="btn btn-outline" id="svcSuccClose" style="border-color:var(--primary);color:var(--primary)">બંધ કરો</button></div>'
     +'<p style="color:var(--muted);font-size:.88rem;margin-top:14px;text-align:center">📞 સીધો કોલ: <a href="tel:+918511566026" style="color:var(--primary);font-weight:800">8511566026</a></p>';
   serviceModal.scrollTop=0;
+  document.getElementById('svcUploadDocs').addEventListener('click',()=>uploadCustomerBookingDocuments(hold,document.getElementById('svcCustomerDocs'),document.getElementById('svcUploadDocs'),document.getElementById('svcUploadStatus')));
   document.getElementById('svcSuccClose').addEventListener('click',closeService);
   document.getElementById('svcSuccProof').hidden=o.paymentStatus!=="paid";
   document.getElementById('svcSuccProof').addEventListener('click',()=>sharePaymentScreenshot(svcPaymentProofFile,o.txnId,"સર્વિસ બુકિંગ"));
