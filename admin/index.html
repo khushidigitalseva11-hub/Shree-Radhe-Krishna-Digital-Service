@@ -24,6 +24,7 @@ small,.muted{color:#64748b}.status{font-weight:700}.proof{max-width:220px;border
 </section>
 </main>
 <script type="module">
+import "../sentry-init.js";
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const sb=createClient('https://ajdomjtvrwtunuzvetir.supabase.co','sb_publishable_ZwmSeCNtHoGjI0Y8MFEloQ_RZz-5a-y');
 const $=id=>document.getElementById(id);
