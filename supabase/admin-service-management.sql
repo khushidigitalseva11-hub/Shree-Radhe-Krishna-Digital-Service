@@ -1,5 +1,7 @@
--- Admin service management and availability controls.
--- Apply only after explicit approval; this file is committed to the feature branch, not executed.
+-- APPLIED to the live Supabase project on 2026-12-13.
+-- Migration: admin_service_management_availability
+-- Adds Admin-managed service metadata and date-window validation.
+-- No existing service, booking, customer, or payment rows were deleted.
 ALTER TABLE public.services
   ADD COLUMN IF NOT EXISTS icon text NOT NULL DEFAULT '📋',
   ADD COLUMN IF NOT EXISTS english_name text,
