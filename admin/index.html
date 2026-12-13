@@ -67,12 +67,12 @@ async function load(){
   $('payments').appendChild(el);
  }
 }
-async function verify(id,approve,reason,mobile='',customer='',service=''){
+async function verify(id,approve,reason,mobile='',customer='',service=''){const waWindow=(!approve&&mobile)?window.open('about:blank','_blank'):null;
  const promptText=approve?'શું બેંકમાં રકમ ખરેખર જમા થઈ છે અને UTR મેળ ખાય છે? Approve કરશો?':'પેમેન્ટ Reject કરશો?';
  if(!confirm(promptText))return;
  const {data,error}=await sb.rpc('admin_verify_booking_payment',{p_payment_id:id,p_approve:approve,p_rejection_reason:reason||null});
- if(error){alert(error.message);return}
- alert(data);if(!approve&&mobile){const msg='નમસ્કાર '+customer+', તમારી '+service+' બુકિંગનું પેમેન્ટ/વિગત Reject થયું છે. કારણ: '+reason+'. કૃપા કરીને સુધારો કરીને અમારો સંપર્ક કરો. — શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ';window.open('https://wa.me/91'+String(mobile).replace(/\\D/g,'')+'?text='+encodeURIComponent(msg),'_blank','noopener');}await load();
+ if(error){if(waWindow)waWindow.close();alert(error.message);return}
+ alert(data);if(!approve&&mobile){const msg='નમસ્કાર '+customer+', તમારી '+service+' બુકિંગનું પેમેન્ટ/વિગત Reject થયું છે. કારણ: '+reason+'. કૃપા કરીને સુધારો કરીને અમારો સંપર્ક કરો. — શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ';if(waWindow)waWindow.location.href='https://wa.me/91'+String(mobile).replace(/\\D/g,'')+'?text='+encodeURIComponent(msg);}await load();
 }
 $('loginBtn').onclick=async()=>{
  $('loginMsg').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
