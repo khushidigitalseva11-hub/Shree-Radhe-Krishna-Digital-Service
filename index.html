@@ -883,7 +883,8 @@ function makeServiceText(o){
   lines.push("📅 બુકિંગની તારીખ: "+o.bookingDate);
   lines.push("🕒 બુકિંગનો સમય: "+formatSlot(o.bookingTime));
   if(o.bookingId)lines.push("બુકિંગ રેફરન્સ: "+o.bookingId);
-  if(o.holdExpiresAt)lines.push("⏳ આ સમય 10 મિનિટ માટે હોલ્ડ છે. સમય પૂરો થાય તે પહેલાં પેમેન્ટ/વિગતો પૂર્ણ કરો.");
+  if(o.paymentStatus==="paid")lines.push("💳 પેમેન્ટ પુરાવો નોંધાયો છે; Admin verification બાકી છે.");
+  else if(o.holdExpiresAt)lines.push("⏳ આ સમય 10 મિનિટ માટે હોલ્ડ છે. સમય પૂરો થાય તે પહેલાં પેમેન્ટ/વિગતો પૂર્ણ કરો.");
   lines.push("","📄 ડોક્યુમેન્ટ્સ: "+(o.docsStatus==="ready"?"તૈયાર છે — WhatsApp પર મોકલીશ":"ડોક્યુમેન્ટ્સ / માહિતી માટે મદદ જોઈએ છે"));
   lines.push("","💳 પેમેન્ટ: "+(o.paymentStatus==="paid"?"પેમેન્ટ કરી દીધું છે":"પેમેન્ટ બાકી છે"));
   if(o.paymentStatus==="paid")lines.push("UPI Transaction ID / UTR: "+o.txnId,"📎 પેમેન્ટ સ્ક્રીનશોટ WhatsApp પર attach કર્યો છે ／ કરવો પડશે");
@@ -1001,8 +1002,8 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
   const text=makeServiceText(o);
   const sv=document.getElementById('serviceSuccessView'),fv=document.getElementById('serviceFormView');
   fv.style.display="none";sv.style.display="block";
-  sv.innerHTML='<div class="success-head"><div class="big-check">✓</div><h2 style="color:var(--primary)">બુકિંગ વિનંતી તૈયાર છે, '+esc(name.split(" ")[0])+'!</h2><p style="color:var(--muted)">તમારો સમય 10 મિનિટ માટે રોકવામાં આવ્યો છે. હવે WhatsApp પર વિગતો મોકલો.</p></div>'
-    +'<div class="success-msg">🧾 બુકિંગ રેફરન્સ: <b>'+esc(o.bookingId)+'</b><br>⏳ હોલ્ડ સમય: 10 મિનિટ<br>📋 <b>'+esc(o.item.name)+'</b> — '+o.item.charge+'<br>'
+  sv.innerHTML='<div class="success-head"><div class="big-check">✓</div><h2 style="color:var(--primary)">બુકિંગ વિનંતી તૈયાર છે, '+esc(name.split(" ")[0])+'!</h2><p style="color:var(--muted)">'+(o.paymentStatus==="paid"?"તમારો પેમેન્ટ પુરાવો નોંધાયો છે. Admin verification પછી બુકિંગ કન્ફર્મ થશે.":"તમારો સમય 10 મિનિટ માટે રોકવામાં આવ્યો છે. હવે WhatsApp પર વિગતો મોકલો.")+'</p></div>'
+    +'<div class="success-msg">🧾 બુકિંગ રેફરન્સ: <b>'+esc(o.bookingId)+'</b><br>'+(o.paymentStatus==="paid"?"💳 પેમેન્ટ સ્થિતિ: Admin verification બાકી<br>":"⏳ હોલ્ડ સમય: 10 મિનિટ<br>")+'📋 <b>'+esc(o.item.name)+'</b> — '+o.item.charge+'<br>'
     +'📅 તારીખ: '+esc(o.bookingDate)+'<br>🕒 સમય: '+esc(formatSlot(o.bookingTime))+'<br>'
     +(o.docsStatus==="ready"?'📲 તમારા ડોક્યુમેન્ટ્સ WhatsApp પર મોકલો.':'ℹ️ ડોક્યુમેન્ટ્સ માટે અમારી ટીમ તમને માર્ગદર્શન આપશે.')+'<br>'
     +'💳 પેમેન્ટ કન્ફર્મ થયા પછી સર્વિસ શરૂ થશે.<br>📝 સરકારી ફી અલગ હોઈ શકે છે.</div>'
