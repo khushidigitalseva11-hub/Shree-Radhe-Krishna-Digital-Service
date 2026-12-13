@@ -972,7 +972,7 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
     if(paymentStatus==="paid"){
       let objectPath=(retryHold?.utr===txnId && retryHold?.screenshotPath)?retryHold.screenshotPath:null;
       if(!objectPath){
-        const ext=(svcPaymentProofFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
+        const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/heic':'heic' }[svcPaymentProofFile.type]||'jpg');
         objectPath=hold.booking_id+'/'+Date.now()+'.'+ext;
         const {error:uploadError}=await sb.storage.from('booking-payment-proofs').upload(objectPath,svcPaymentProofFile,{contentType:svcPaymentProofFile.type,upsert:false});
         if(uploadError) throw new Error('પેમેન્ટ સ્ક્રીનશોટ અપલોડ ન થયો: '+uploadError.message);
