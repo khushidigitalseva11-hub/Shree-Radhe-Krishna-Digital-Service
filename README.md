@@ -1,26 +1,46 @@
-# Shri Radhe Krishna Digital Service — Booking Hold Integration
+# શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ — Website & Booking
 
-## Included
-- `index.html`: website with Supabase 10-minute booking hold integration.
-- `data.json`: existing services and pricing data.
-- `logo.png`: existing business logo.
-- `payment-qr.png`: existing UPI QR image.
+## Files
+- `index.html`: મુખ્ય ગુજરાતી વેબસાઇટ, સર્વિસ બુકિંગ, UPI પેમેન્ટ પુરાવો અને PVC કાર્ડ ઓર્ડર.
+- `admin/index.html`: Admin login, બુકિંગ યાદી, private payment proof preview અને Approve/Reject.
+- `data.json`: હાલના સર્વિસ નામ, ભાવ, જરૂરી દસ્તાવેજો, PVC કાર્ડ અને UPI વિગતો.
+- `logo.png`, `payment-qr.png`: હાલના assets.
+- `database-backups/2026-12-13-live-functions-policies-snapshot.sql`: live Supabase functions અને RLS policies નો ફેરફાર પહેલાંનો snapshot.
+- `supabase/booking-security-fixes.sql`: તૈયાર કરેલી database સુધારાની SQL. આ SQL live database પર ચલાવવામાં આવી નથી.
 
-## Deploy
-Upload these files to the same folder in your GitHub Pages repository, replacing the current `index.html` and keeping the asset names unchanged.
+## Current architecture
+- Hosting: GitHub Pages.
+- Frontend: plain HTML, CSS અને JavaScript.
+- Backend/Auth/Database/Storage: Supabase.
+- Payment: UPI QR; customer enters UTR and uploads proof; Admin verifies actual bank credit before approval.
 
-## What this version does
-- Calls `public.create_booking_hold` when a customer submits a service booking.
-- Uses the configured Supabase project URL and publishable key.
-- Shows an error when the daily 15-booking cap is reached or the selected date/time is already held.
-- Includes the booking reference in the WhatsApp message.
-- The hold lasts 10 minutes and expires through the existing database cleanup routine.
+## Booking rules
+- એક booking માં એક service.
+- Appointment slots: 12:00 PM થી 9:00 PM, દર 30 મિનિટે.
+- 10-minute unpaid booking hold.
+- Maximum 15 active bookings per date.
+- Duplicate active date/time is blocked by the database unique index.
+- A booking with submitted payment proof remains in `payment_submitted` until Admin approves or rejects it; the unpaid-hold cleanup only expires `pending` bookings.
+- Payment screenshot is checked for allowed image MIME type and maximum 5 MB before creating the booking hold.
+- If upload or payment registration fails, the browser session retains the same booking token and screenshot path (when uploaded) to allow retry during the hold window.
 
-## Important checks before publishing
-1. Confirm `create_booking_hold` is executable by `anon` and `authenticated` (as previously granted).
-2. Confirm `bookings` has `hold_expires_at`, `booking_access_token`, and the active-slot unique index.
-3. Confirm the `services` table has `name`, `id`, and `is_active`. If service lookup does not match, the booking is still held with the selected service name stored in notes.
-4. Test with a future date and a test customer. Then test the 16th booking and a duplicate date/time.
-5. This update only creates the 10-minute hold. It does not yet submit payment proof to the payment-verification backend or confirm payment. Admin must still verify actual bank credit.
+## Admin security
+- Admin pages call `is_admin()` after login and reject signed-in users without the Admin role.
+- Admin RPC functions perform server-side Admin checks. Do not rely on hiding the dashboard as authorization.
+- Payment proof bucket is private; customers upload, only Admin policy allows reads.
+- Never put a Supabase service-role or secret key in browser code. The publishable key is expected to be public and is protected by RLS and function checks.
 
-The Supabase publishable key is intended for browser use, but database security still depends on correct RLS policies and function permissions. Never put a service-role/secret key in website code.
+## Deployment
+Do not publish this maintenance branch directly. Review the branch and apply the prepared database SQL after the database approval step. Publish the website only after the separate live-website approval.
+
+## Testing checklist
+1. Open all website sections and verify navigation and mobile layout.
+2. Check all 18 service names against Supabase `services.service_name`.
+3. Submit a booking with no payment and confirm 10-minute hold behavior.
+4. Submit paid booking with valid JPG/PNG/WebP/HEIC proof no larger than 5 MB.
+5. Try an unsupported file and a file over 5 MB; no hold should be created.
+6. Simulate upload/payment registration failure and retry the same slot before the hold expires.
+7. Confirm duplicate active slot and 16th daily booking are rejected.
+8. Confirm submitted-payment booking is not expired by the cleanup job.
+9. Test Admin login, pending payment list, proof viewing, Approve and Reject.
+10. Confirm non-admin authenticated account cannot access Admin RPC data.
