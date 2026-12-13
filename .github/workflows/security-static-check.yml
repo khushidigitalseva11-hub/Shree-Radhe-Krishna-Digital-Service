@@ -1,0 +1,25 @@
+name: Security static checks
+
+on:
+  pull_request:
+    branches: ["main"]
+  push:
+    branches:
+      - "feature/security-foundation-phase-1-2026-12-13"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static-security-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check inline JavaScript and security markers
+        run: node scripts/security-static-check.mjs
