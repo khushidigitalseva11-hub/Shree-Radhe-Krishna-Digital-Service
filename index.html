@@ -1021,21 +1021,28 @@ document.addEventListener('click',e=>{
   if(sb){e.preventDefault();openServiceBooking(sb.dataset.bookService);}
 });
 
-// Fetch data from data.json, falling back to local FALLBACK_DATA if fetch fails (e.g. file:// protocol)
-fetch('data.json')
-  .then(res => {
-    if (!res.ok) throw new Error("HTTP error " + res.status);
-    return res.json();
-  })
-  .then(data => {
-    configurePaymentUI(data);
-    renderApp(data);
-  })
-  .catch(err => {
-    console.warn("Could not load data.json via fetch (possibly opening as local file protocol), using embedded data:", err);
-    configurePaymentUI(FALLBACK_DATA);
-    renderApp(FALLBACK_DATA);
-  });
+// Load existing content, then overlay the managed Supabase service catalogue when available.
+async function loadWebsiteData(){
+  let data;
+  try{const res=await fetch('data.json');if(!res.ok)throw new Error('HTTP '+res.status);data=await res.json();}
+  catch(err){console.warn('data.json unavailable; using embedded defaults',err);data=FALLBACK_DATA;}
+  try{
+    const sb=await window.srkSupabaseReady;
+    const {data:managed,error}=await sb.from('services').select('service_name,english_name,description,service_charge,is_active,icon,category,is_featured,required_documents,available_from,available_until').eq('is_active',true).order('service_name');
+    if(error)throw error;
+    const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+    const legacy=new Map((data.services||[]).map(s=>[s.name,s]));
+    data.services=(managed||[]).filter(s=>!s.available_until||s.available_until>=today).map(s=>{
+      const old=legacy.get(s.service_name)||{};
+      const docs=Array.isArray(s.required_documents)&&s.required_documents.length?s.required_documents:(old.docs||[]);
+      return {...old,name:s.service_name,en:s.english_name||old.en||'',icon:s.icon||old.icon||'📋',cat:s.category||old.cat||'online',
+        charge:'₹'+Number(s.service_charge).toLocaleString('en-IN')+'/-',featured:!!s.is_featured,docs,
+        availableFrom:s.available_from||null,availableUntil:s.available_until||null};
+    });
+  }catch(err){console.warn('Managed service catalogue unavailable; showing existing published catalogue.',err);}
+  configurePaymentUI(data);renderApp(data);
+}
+loadWebsiteData();
 
 const hp=location.hash.replace(/^#/,'')||'home';showPage(hp,false);
 document.getElementById('year').textContent=new Date().getFullYear();
