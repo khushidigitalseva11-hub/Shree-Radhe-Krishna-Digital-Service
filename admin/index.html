@@ -16,7 +16,7 @@ small,.muted{color:#64748b}.status{font-weight:700}.proof{max-width:220px;border
 </head>
 <body><main>
 <div class="card"><h1>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ — Admin</h1><p class="muted">પેમેન્ટનો UTR અને બેંક/મર્ચન્ટ ખાતામાં જમા થયેલી રકમ ચકાસ્યા પછી જ Approve કરો. સ્ક્રીનશોટ એકલો પેમેન્ટનો પુરાવો નથી.</p></div>
-<section id="login" class="card"><h2>Admin Login</h2><input id="email" type="email" value="khushidigitalseva11@gmail.com" placeholder="Admin email"><input id="password" type="password" placeholder="Password"><button id="loginBtn">Login</button><p id="loginMsg" class="err"></p></section>
+<section id="login" class="card"><h2>Admin Login</h2><input id="email" type="email" autocomplete="username" placeholder="Admin email"><input id="password" type="password" placeholder="Password"><button id="loginBtn">Login</button><p id="loginMsg" class="err"></p></section>
 <section id="dashboard" class="hidden">
 <div class="card"><div class="actions"><h2 style="flex:1">Admin Dashboard</h2><button id="refresh" class="secondary" style="max-width:150px">Refresh</button><button id="logout" class="secondary" style="max-width:110px">Logout</button></div><p id="msg" class="muted"></p></div>
 <div class="card"><h2>📅 તમામ બુકિંગ</h2><p class="muted">ગ્રાહક, સેવા, તારીખ, સમય અને પેમેન્ટ સ્થિતિ.</p><div id="bookings" style="overflow:auto"></div></div>
@@ -30,6 +30,15 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function setSession(){
  const {data:{session}}=await sb.auth.getSession();
+ if(session){
+  const {data:isAdmin,error}=await sb.rpc('is_admin');
+  if(error || isAdmin!==true){
+   await sb.auth.signOut();
+   $('login').classList.remove('hidden');$('dashboard').classList.add('hidden');
+   $('loginMsg').textContent='આ એકાઉન્ટને Admin પરવાનગી નથી.';
+   return;
+  }
+ }
  $('login').classList.toggle('hidden',!!session);$('dashboard').classList.toggle('hidden',!session);
  if(session) await load();
 }
