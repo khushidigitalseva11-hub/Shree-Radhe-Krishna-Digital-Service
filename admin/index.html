@@ -49,7 +49,7 @@ async function load(){
  if(bookingError){$('bookings').textContent='બુકિંગ લોડ કરવામાં ભૂલ: '+bookingError.message;}
  else if(!bookings.length){$('bookings').textContent='હાલમાં કોઈ બુકિંગ નથી.';}
  else{
-  const rows=bookings.map(b=>'<tr><td>'+esc(b.customer_name)+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.service_name)+'</td><td>'+esc(b.booking_date)+'</td><td>'+esc(b.booking_time)+'</td><td>'+esc(b.booking_status)+'</td><td>'+esc(b.payment_status||'Pending')+'</td><td>₹'+esc(b.amount||'—')+'</td><td>'+esc(b.utr_number||'—')+'</td><td>'+esc(b.booking_reference||'—')+'</td></tr>').join('');
+  const rows=bookings.map(b=>'<tr><td>'+esc(b.customer_name)+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.service_name)+'</td><td>'+esc(b.booking_date)+'</td><td>'+esc(b.booking_time)+'</td><td>'+esc(b.booking_status==='expired'?'સમય પૂર્ણ':b.booking_status)+'</td><td>'+esc(b.booking_status==='expired'?'—':(b.payment_status||'Pending'))+'</td><td>₹'+esc(b.booking_status==='expired'?'—':(b.amount||'—'))+'</td><td>'+esc(b.booking_status==='expired'?'—':(b.utr_number||'—'))+'</td><td>'+esc(b.booking_reference||'—')+'</td></tr>').join('');
   $('bookings').innerHTML='<table style="width:100%;border-collapse:collapse;min-width:850px"><thead><tr><th>ગ્રાહક</th><th>મોબાઈલ</th><th>સેવા</th><th>તારીખ</th><th>સમય</th><th>બુકિંગ</th><th>પેમેન્ટ</th><th>રકમ</th><th>UTR</th><th>બુકિંગ રેફરન્સ</th></tr></thead><tbody>'+rows+'</tbody></table>';
  }
  const {data,error}=await sb.rpc('admin_get_pending_payments');
