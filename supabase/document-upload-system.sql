@@ -1,23 +1,37 @@
 -- Customer document upload system for Shri Radhe Krishna Digital Service
--- Apply to the existing Supabase project. Customer files remain private.
+-- Existing Supabase project: Shree-Radhe-Krishna-Digital-Service
+-- Customer files are private. Customers can upload only with the booking's access token.
+
 insert into storage.buckets (id,name,public,file_size_limit,allowed_mime_types)
 values ('booking-customer-documents','booking-customer-documents',false,10485760,
   array['application/pdf','image/jpeg','image/png','image/webp','image/heic'])
 on conflict (id) do update set public=false,file_size_limit=10485760,allowed_mime_types=excluded.allowed_mime_types;
 
+create schema if not exists private;
+revoke all on schema private from public;
+grant usage on schema private to anon,authenticated;
+
+create or replace function private.can_upload_booking_document(p_booking_id text,p_access_token text)
+returns boolean language sql stable security definer set search_path=''
+as $$
+  select exists (
+    select 1 from public.bookings b
+    where b.id::text=p_booking_id
+      and b.booking_access_token::text=p_access_token
+      and b.status in ('pending','payment_submitted','confirmed','completed')
+  );
+$$;
+revoke all on function private.can_upload_booking_document(text,text) from public;
+grant execute on function private.can_upload_booking_document(text,text) to anon,authenticated;
+
 drop policy if exists "Customers upload documents with booking token" on storage.objects;
 create policy "Customers upload documents with booking token"
-on storage.objects for insert to anon, authenticated
+on storage.objects for insert to anon,authenticated
 with check (
   bucket_id='booking-customer-documents'
   and (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
   and (storage.foldername(name))[2] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
-  and exists (
-    select 1 from public.bookings b
-    where b.id::text=(storage.foldername(name))[1]
-      and b.booking_access_token::text=(storage.foldername(name))[2]
-      and b.status in ('pending','payment_submitted','confirmed','completed')
-  )
+  and private.can_upload_booking_document((storage.foldername(name))[1],(storage.foldername(name))[2])
   and lower(storage.extension(name)) in ('pdf','jpg','jpeg','png','webp','heic')
 );
 
