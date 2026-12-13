@@ -998,8 +998,10 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
     }
   }catch(err){
     const msg=String(err?.message||err);
+    const activeMatch=msg.match(/ACTIVE_BOOKING_EXISTS:([^:]+):([^:]+):([^:]+)/);
     if(msg.includes('Daily booking limit reached')) showSvcErr('આ તારીખે 15 બુકિંગ પૂર્ણ થઈ ગયા છે. કૃપા કરીને બીજી તારીખ પસંદ કરો.');
-    else if(msg.includes('duplicate key') || msg.includes('idx_prevent_double_booking')) showSvcErr('આ સમય હમણાં જ બીજા ગ્રાહકે બુક કર્યો છે. કૃપા કરીને બીજો સમય પસંદ કરો.');
+    else if(activeMatch) showSvcErr('તમારા મોબાઈલ નંબર પર પહેલેથી સક્રિય બુકિંગ છે. રેફરન્સ: '+activeMatch[1]+' | તારીખ: '+activeMatch[2]+' | સમય: '+activeMatch[3]+'. નવું બુકિંગ કરતા પહેલાં હાલના બુકિંગની પ્રક્રિયા પૂર્ણ કરો અથવા 10 મિનિટનો હોલ્ડ પૂરો થવા દો.');
+    else if(msg.includes('duplicate key') || msg.includes('idx_prevent_double_booking') || msg.includes('Slot already booked')) showSvcErr('આ સમય હમણાં જ બુક થઈ ગયો છે. કૃપા કરીને બીજો સમય પસંદ કરો.');
     else showSvcErr('બુકિંગ હોલ્ડ થઈ શક્યું નથી: '+msg);
     refreshAppointmentSlots();
     if(submitButton){submitButton.disabled=false;submitButton.textContent=originalButtonText;}
