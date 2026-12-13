@@ -6,7 +6,7 @@
 - `data.json`: હાલના સર્વિસ નામ, ભાવ, જરૂરી દસ્તાવેજો, PVC કાર્ડ અને UPI વિગતો.
 - `logo.png`, `payment-qr.png`: હાલના assets.
 - `database-backups/2026-12-13-live-functions-policies-snapshot.sql`: live Supabase functions અને RLS policies નો ફેરફાર પહેલાંનો snapshot.
-- `supabase/booking-security-fixes.sql`: તૈયાર કરેલી database સુધારાની SQL. આ SQL live database પર ચલાવવામાં આવી નથી.
+- `supabase/booking-security-fixes.sql`: Supabase પર લાગુ કરેલી SQL migration નો source.
 
 ## Current architecture
 - Hosting: GitHub Pages.
@@ -30,8 +30,16 @@
 - Payment proof bucket is private; customers upload, only Admin policy allows reads.
 - Never put a Supabase service-role or secret key in browser code. The publishable key is expected to be public and is protected by RLS and function checks.
 
-## Deployment
-Do not publish this maintenance branch directly. Review the branch and apply the prepared database SQL after the database approval step. Publish the website only after the separate live-website approval.
+## Database deployment status
+- Applied to the live Supabase project on 2026-12-13 as migration `20261213032906_booking_security_admin_and_payment_proof_validation`.
+- Updated `is_admin()` to require `role='admin'`.
+- Updated `submit_booking_payment()` with booking-token, hold-expiry, proof-object/path validation, and safe idempotent retry.
+- Existing RLS policies and grants were retained; all five core public tables remain RLS-enabled.
+- Pre-change function and policy definitions are preserved in the snapshot file above.
+
+## Website deployment
+- This maintenance branch is intended to be merged into `main` after explicit website-publishing approval.
+- After merge, verify the GitHub Pages deployment and perform the manual booking/admin checklist below.
 
 ## Testing checklist
 1. Open all website sections and verify navigation and mobile layout.
@@ -44,3 +52,5 @@ Do not publish this maintenance branch directly. Review the branch and apply the
 8. Confirm submitted-payment booking is not expired by the cleanup job.
 9. Test Admin login, pending payment list, proof viewing, Approve and Reject.
 10. Confirm non-admin authenticated account cannot access Admin RPC data.
+
+Note: Live browser booking, storage upload, and Admin approval/rejection flows have not yet been integration-tested.
