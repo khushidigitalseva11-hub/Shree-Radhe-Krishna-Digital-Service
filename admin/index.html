@@ -49,8 +49,8 @@ async function load(){
  if(bookingError){$('bookings').textContent='બુકિંગ લોડ કરવામાં ભૂલ: '+bookingError.message;}
  else if(!bookings.length){$('bookings').textContent='હાલમાં કોઈ બુકિંગ નથી.';}
  else{
-  const rows=bookings.map(b=>'<tr><td>'+esc(b.customer_name)+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.service_name)+'</td><td>'+esc(b.booking_date)+'</td><td>'+esc(b.booking_time)+'</td><td>'+esc(b.booking_status)+'</td><td>'+esc(b.payment_status||'Pending')+'</td><td>₹'+esc(b.amount||'—')+'</td><td>'+esc(b.utr_number||'—')+'</td></tr>').join('');
-  $('bookings').innerHTML='<table style="width:100%;border-collapse:collapse;min-width:850px"><thead><tr><th>ગ્રાહક</th><th>મોબાઈલ</th><th>સેવા</th><th>તારીખ</th><th>સમય</th><th>બુકિંગ</th><th>પેમેન્ટ</th><th>રકમ</th><th>UTR</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  const rows=bookings.map(b=>'<tr><td>'+esc(b.customer_name)+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.service_name)+'</td><td>'+esc(b.booking_date)+'</td><td>'+esc(b.booking_time)+'</td><td>'+esc(b.booking_status)+'</td><td>'+esc(b.payment_status||'Pending')+'</td><td>₹'+esc(b.amount||'—')+'</td><td>'+esc(b.utr_number||'—')+'</td><td>'+esc(b.booking_reference||'—')+'</td></tr>').join('');
+  $('bookings').innerHTML='<table style="width:100%;border-collapse:collapse;min-width:850px"><thead><tr><th>ગ્રાહક</th><th>મોબાઈલ</th><th>સેવા</th><th>તારીખ</th><th>સમય</th><th>બુકિંગ</th><th>પેમેન્ટ</th><th>રકમ</th><th>UTR</th><th>બુકિંગ રેફરન્સ</th></tr></thead><tbody>'+rows+'</tbody></table>';
  }
  const {data,error}=await sb.rpc('admin_get_pending_payments');
  if(error){$('msg').textContent=error.message;return}
@@ -62,7 +62,7 @@ async function load(){
    if(!signErr&&signed?.signedUrl) proof='<a target="_blank" rel="noopener" href="'+esc(signed.signedUrl)+'"><img class="proof" src="'+esc(signed.signedUrl)+'" alt="Payment screenshot"></a>';
   }
   const el=document.createElement('article');el.className='card';
-  el.innerHTML='<h2>₹'+esc(p.amount)+' — '+esc(p.customer_name)+'</h2><div class="grid"><div><b>મોબાઈલ:</b> '+esc(p.mobile)+'</div><div><b>સર્વિસ:</b> '+esc(p.service_name)+'</div><div><b>તારીખ:</b> '+esc(p.booking_date)+'</div><div><b>સમય:</b> '+esc(p.booking_time)+'</div><div><b>UTR:</b> '+esc(p.utr_number)+'</div><div><b>Booking ID:</b> <small>'+esc(p.booking_id)+'</small></div></div>'+proof+'<label>Reject કારણ (Reject કરો તો ફરજિયાત)</label><input class="reason" placeholder="ગ્રાહકને મોકલવાનું કારણ લખો"><div class="actions"><button class="approve">Approve</button><button class="reject">Reject</button></div>';
+  el.innerHTML='<h2>₹'+esc(p.amount)+' — '+esc(p.customer_name)+'</h2><div class="grid"><div><b>મોબાઈલ:</b> '+esc(p.mobile)+'</div><div><b>સર્વિસ:</b> '+esc(p.service_name)+'</div><div><b>તારીખ:</b> '+esc(p.booking_date)+'</div><div><b>સમય:</b> '+esc(p.booking_time)+'</div><div><b>UTR:</b> '+esc(p.utr_number)+'</div><div><b>બુકિંગ રેફરન્સ:</b> '+esc(p.booking_reference||'—')+'</div></div>'+proof+'<label>Reject કારણ (Reject કરો તો ફરજિયાત)</label><input class="reason" placeholder="ગ્રાહકને મોકલવાનું કારણ લખો"><div class="actions"><button class="approve">Approve</button><button class="reject">Reject</button></div>';
   el.querySelector('.approve').onclick=()=>verify(p.payment_id,true,'');
   el.querySelector('.reject').onclick=()=>{const reason=el.querySelector('.reason').value.trim();if(!reason){alert('Reject કારણ લખવું ફરજિયાત છે.');return}verify(p.payment_id,false,reason,p.mobile,p.customer_name,p.service_name)};
   $('payments').appendChild(el);
