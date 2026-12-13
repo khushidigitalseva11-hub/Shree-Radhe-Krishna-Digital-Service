@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#eff8ff"/><stop offset="1" stop-color="#b8e2ff"/></linearGradient><linearGradient id="card" x2="1" y2="1"><stop stop-color="#d9d4f4"/><stop offset=".52" stop-color="#b9e4ff"/><stop offset="1" stop-color="#78c8f2"/></linearGradient><linearGradient id="blue" x2="1" y2="1"><stop stop-color="#073b82"/><stop offset="1" stop-color="#0879c9"/></linearGradient></defs>
+<rect width="1200" height="675" rx="34" fill="url(#bg)"/><circle cx="1110" cy="40" r="230" fill="#fff" opacity=".38"/><path d="M0 560 Q300 480 590 590 T1200 540 V675 H0Z" fill="#0879c9" opacity=".12"/>
+<text x="58" y="92" font-family="Arial,sans-serif" font-size="56" font-weight="800" fill="#073b82">PAN CARD SERVICE</text>
+<text x="60" y="150" font-family="Arial,sans-serif" font-size="42" font-weight="700" fill="#f07816">નવું પાનકાર્ડ</text>
+<text x="62" y="198" font-family="Arial,sans-serif" font-size="25" fill="#173b66">ઓનલાઇન અરજી માટે માર્ગદર્શન અને સહાય</text>
+<rect x="640" y="185" width="500" height="300" rx="28" fill="url(#card)" stroke="#fff" stroke-width="9"/>
+<text x="680" y="245" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#182d55">આવકવેરા વિભાગ</text><text x="680" y="278" font-family="Arial,sans-serif" font-size="18" fill="#182d55">INCOME TAX DEPARTMENT</text>
+<circle cx="1080" cy="245" r="32" fill="#fff" opacity=".75"/><path d="M1080 222v46m-18-23h36" stroke="#173b66" stroke-width="4"/>
+<rect x="680" y="310" width="82" height="100" rx="12" fill="#fff" opacity=".9"/><circle cx="721" cy="345" r="18" fill="#91a6bd"/><path d="M692 394q29-48 58 0" fill="#91a6bd"/>
+<text x="790" y="338" font-family="Arial,sans-serif" font-size="20" fill="#19345e">Permanent Account Number</text><text x="790" y="382" font-family="Arial,sans-serif" font-size="29" font-weight="700" fill="#102b55">PAN •••• ••••</text><text x="790" y="427" font-family="Arial,sans-serif" font-size="18" fill="#19345e">નમૂનાત્મક કાર્ડ ચિત્ર</text>
+<rect x="58" y="245" width="520" height="275" rx="24" fill="#fff" opacity=".92"/><text x="92" y="300" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#073b82">જરૂરી ડોક્યુમેન્ટ્સ</text>
+<g font-family="Arial,sans-serif" font-size="23" fill="#26384e"><text x="96" y="350">✓ આધારકાર્ડ અને ફોટો</text><text x="96" y="393">✓ આધાર સાથે લિંક મોબાઇલ</text><text x="96" y="436">✓ સહી અને Email ID</text><text x="96" y="479">✓ માતા-પિતાનું પૂરું નામ</text></g>
+<rect x="650" y="525" width="490" height="105" rx="24" fill="url(#blue)"/><text x="690" y="568" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#fff">સર્વિસ ચાર્જ</text><text x="690" y="615" font-family="Arial,sans-serif" font-size="46" font-weight="800" fill="#fff">₹150/-</text>
+<text x="60" y="610" font-family="Arial,sans-serif" font-size="21" fill="#173b66">Shree Radhe Krishna Digital Service</text>
+</svg>
