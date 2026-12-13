@@ -123,7 +123,7 @@ BEGIN
 END;
 $function$;
 
-CREATE OR REPLACE FUNCTION public.create_booking_hold(p_full_name text, p_mobile text, p_booking_date date, p_booking_time time without time zone, p_service_id uuid, p_email text DEFAULT NULL::text, p_notes text DEFAULT NULL::text)
+CREATE OR REPLACE FUNCTION public.create_booking_hold(p_full_name text, p_mobile text, p_booking_date date, p_booking_time time without time zone, p_service_id uuid DEFAULT NULL::uuid, p_email text DEFAULT NULL::text, p_notes text DEFAULT NULL::text)
  RETURNS TABLE(booking_id uuid, booking_access_token uuid, hold_expires_at timestamp with time zone, message text)
  LANGUAGE plpgsql
  SECURITY DEFINER
