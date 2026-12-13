@@ -2,7 +2,9 @@
 
 ## Files
 - `index.html`: મુખ્ય ગુજરાતી વેબસાઇટ, સર્વિસ બુકિંગ, UPI પેમેન્ટ પુરાવો અને PVC કાર્ડ ઓર્ડર.
-- `admin/index.html`: Admin login, બુકિંગ યાદી, private payment proof preview, Approve/Reject અને rejection WhatsApp message.\n- `admin/services.html`: Admin-only service catalogue management (add/edit, price, documents, category, active/featured, availability dates).\n- `supabase/admin-service-management.sql`: applied migration for service metadata/date rules and mandatory rejection reason.
+- `admin/index.html`: Admin login, બુકિંગ યાદી, private payment proof preview, Approve/Reject અને rejection WhatsApp message.
+- `admin/services.html`: Admin-only service catalogue management (add/edit, price, documents, category, active/featured, availability dates).
+- `supabase/admin-service-management.sql`: applied migration for service metadata/date rules and mandatory rejection reason.
 - `data.json`: હાલના સર્વિસ નામ, ભાવ, જરૂરી દસ્તાવેજો, PVC કાર્ડ અને UPI વિગતો.
 - `logo.png`, `payment-qr.png`: હાલના assets.
 - `database-backups/2026-12-13-live-functions-policies-snapshot.sql`: live Supabase functions અને RLS policies નો ફેરફાર પહેલાંનો snapshot.
