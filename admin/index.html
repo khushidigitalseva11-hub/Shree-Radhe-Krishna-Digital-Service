@@ -20,6 +20,7 @@ small,.muted{color:#64748b}.status{font-weight:700}.proof{max-width:220px;border
 <section id="dashboard" class="hidden">
 <div class="card"><div class="actions"><h2 style="flex:1">Admin Dashboard</h2><a href="./services.html" style="display:inline-block;padding:12px;background:#eef3fa;color:#174a8b;border-radius:9px;text-decoration:none;font-weight:700">🛠️ સર્વિસ મેનેજમેન્ટ</a><button id="refresh" class="secondary" style="max-width:150px">Refresh</button><button id="logout" class="secondary" style="max-width:110px">Logout</button></div><p id="msg" class="muted"></p></div>
 <div class="card"><h2>📅 તમામ બુકિંગ</h2><p class="muted">ગ્રાહક, સેવા, તારીખ, સમય અને પેમેન્ટ સ્થિતિ.</p><div id="bookings" style="overflow:auto"></div></div>
+<div class="card"><h2>📄 Customer Documents</h2><p class="muted">ગ્રાહકો દ્વારા બુકિંગ માટે અપલોડ કરેલા ખાનગી ડોક્યુમેન્ટ્સ.</p><div id="documents" style="overflow:auto"></div></div>
 <div class="card"><h2>💳 Pending Payments</h2><p class="muted">UTR અને ખાતામાં જમા રકમ ચકાસ્યા પછી જ Approve કરો.</p><div id="payments"></div></div>
 </section>
 </main>
@@ -44,7 +45,7 @@ async function setSession(){
  if(session) await load();
 }
 async function load(){
- $('msg').textContent='લોડ થઈ રહ્યું છે...';$('payments').innerHTML='';$('bookings').innerHTML='';
+ $('msg').textContent='લોડ થઈ રહ્યું છે...';$('payments').innerHTML='';$('bookings').innerHTML='';$('documents').innerHTML='';
  const {data:bookings, error:bookingError}=await sb.rpc('admin_get_all_bookings');
  if(bookingError){$('bookings').textContent='બુકિંગ લોડ કરવામાં ભૂલ: '+bookingError.message;}
  else if(!bookings.length){$('bookings').textContent='હાલમાં કોઈ બુકિંગ નથી.';}
@@ -82,6 +83,19 @@ async function load(){
   el.querySelector('.approve').onclick=()=>verify(p.payment_id,true,'');
   el.querySelector('.reject').onclick=()=>{const reason=el.querySelector('.reason').value.trim();if(!reason){alert('Reject કારણ લખવું ફરજિયાત છે.');return}verify(p.payment_id,false,reason,p.mobile,p.customer_name,p.service_name)};
   $('payments').appendChild(el);
+ }
+
+ const {data:docs,error:docsError}=await sb.rpc('admin_get_booking_documents');
+ if(docsError){$('documents').textContent='ડોક્યુમેન્ટ્સ લોડ કરવામાં ભૂલ: '+docsError.message;}
+ else if(!docs?.length){$('documents').textContent='હજુ કોઈ ગ્રાહકે ડોક્યુમેન્ટ અપલોડ કર્યા નથી.';}
+ else{
+  const cards=[];
+  for(const d of docs){
+   const {data:signed,error:signError}=await sb.storage.from('booking-customer-documents').createSignedUrl(d.file_path,300);
+   const link=!signError&&signed?.signedUrl?'<a target="_blank" rel="noopener" href="'+esc(signed.signedUrl)+'">ફાઇલ જુઓ / ડાઉનલોડ કરો</a>':'લિંક બનાવવામાં ભૂલ';
+   cards.push('<article style="padding:14px;border:1px solid #e2e8f0;border-radius:12px;margin:10px 0"><b>'+esc(d.customer_name)+'</b> — '+esc(d.mobile)+'<br>બુકિંગ: '+esc(d.booking_reference||d.booking_id)+'<br>ફાઇલ: '+esc(d.file_name)+'<br><small>'+esc(d.content_type)+' · '+(d.file_size?Math.round(d.file_size/1024)+' KB':'કદ અજ્ઞાત')+' · '+esc(d.uploaded_at)+'</small><br>'+link+'</article>');
+  }
+  $('documents').innerHTML=cards.join('');
  }
 }
 async function verify(id,approve,reason,mobile='',customer='',service=''){const waWindow=(!approve&&mobile)?window.open('about:blank','_blank'):null;
