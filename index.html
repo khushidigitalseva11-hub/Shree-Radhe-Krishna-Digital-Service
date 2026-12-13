@@ -950,7 +950,7 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
     if(!hold?.booking_id || !hold?.booking_access_token) throw new Error('બુકિંગ હોલ્ડની પુષ્ટિ મળી નથી. ફરી પ્રયાસ કરો.');
     if(paymentStatus==="paid"){
       if(!svcPaymentProofFile || svcPaymentProofFile.size>5*1024*1024) throw new Error('પેમેન્ટ સ્ક્રીનશોટ 5 MBથી નાનો હોવો જોઈએ.');
-      if(!/^image\\/(jpeg|png|webp|heic)$/.test(svcPaymentProofFile.type)) throw new Error('માત્ર JPG, PNG, WEBP અથવા HEIC સ્ક્રીનશોટ અપલોડ કરો.');
+      if(!/^image\/(jpeg|png|webp|heic)$/.test(svcPaymentProofFile.type)) throw new Error('માત્ર JPG, PNG, WEBP અથવા HEIC સ્ક્રીનશોટ અપલોડ કરો.');
       const ext=(svcPaymentProofFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
       const objectPath=hold.booking_id+'/'+Date.now()+'.'+ext;
       const {error:uploadError}=await sb.storage.from('booking-payment-proofs').upload(objectPath,svcPaymentProofFile,{contentType:svcPaymentProofFile.type,upsert:false});
