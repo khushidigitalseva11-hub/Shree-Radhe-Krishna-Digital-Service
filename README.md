@@ -38,8 +38,8 @@
 - Pre-change function and policy definitions are preserved in the snapshot file above.
 
 ## Website deployment
-- This maintenance branch is intended to be merged into `main` after explicit website-publishing approval.
-- After merge, verify the GitHub Pages deployment and perform the manual booking/admin checklist below.
+- The approved maintenance changes have been merged into `main`.
+- Confirm the GitHub Pages deployment completes, then perform the manual booking/admin checklist below.
 
 ## Testing checklist
 1. Open all website sections and verify navigation and mobile layout.
