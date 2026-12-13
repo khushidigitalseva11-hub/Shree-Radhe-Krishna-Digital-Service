@@ -8,6 +8,7 @@ const targets = [
   "index.html",
   "admin/index.html",
   "admin/services.html",
+  "sentry-init.js",
 ];
 const required = [
   ["index.html", /create_booking_hold/],
@@ -38,6 +39,12 @@ for (const relative of targets) {
     continue;
   }
   const html = fs.readFileSync(full, "utf8");
+  if (relative.endsWith(".js")) {
+    const check = spawnSync(process.execPath, ["--check", full], { encoding: "utf8" });
+    if (check.status !== 0) fail("JavaScript syntax error in " + relative + ":\n" + (check.stderr || check.stdout));
+    else pass("JavaScript syntax checked: " + relative);
+    continue;
+  }
   const scriptPattern = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
   let match;
   let index = 0;
