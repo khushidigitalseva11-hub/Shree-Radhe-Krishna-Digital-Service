@@ -2,7 +2,9 @@
 
 ## Files
 - `index.html`: મુખ્ય ગુજરાતી વેબસાઇટ, સર્વિસ બુકિંગ, UPI પેમેન્ટ પુરાવો અને PVC કાર્ડ ઓર્ડર.
-- `admin/index.html`: Admin login, બુકિંગ યાદી, private payment proof preview અને Approve/Reject.
+- `admin/index.html`: Admin login, બુકિંગ યાદી, private payment proof preview, Approve/Reject અને rejection WhatsApp message.
+- `admin/services.html`: Admin-only service catalogue management (add/edit, price, documents, category, active/featured, availability dates).
+- `supabase/admin-service-management.sql`: applied migration for service metadata/date rules and mandatory rejection reason.
 - `data.json`: હાલના સર્વિસ નામ, ભાવ, જરૂરી દસ્તાવેજો, PVC કાર્ડ અને UPI વિગતો.
 - `logo.png`, `payment-qr.png`: હાલના assets.
 - `database-backups/2026-12-13-live-functions-policies-snapshot.sql`: live Supabase functions અને RLS policies નો ફેરફાર પહેલાંનો snapshot.
@@ -54,3 +56,20 @@
 10. Confirm non-admin authenticated account cannot access Admin RPC data.
 
 Note: Live browser booking, storage upload, and Admin approval/rejection flows have not yet been integration-tested.
+
+
+## Admin service management (feature branch)
+- New Admin-only service manager can add/edit services, prices, English/Gujarati names, icons, categories, required documents, featured visibility, active state, and date windows.
+- Public catalogue overlays active Supabase services on the existing data.json catalogue; the legacy catalogue remains the fallback if the database schema/migration is not yet applied.
+- Booking selector checks the selected service date window; the database function also enforces it to prevent direct-call bypass.
+- Payment rejection requires a reason and prepares a WhatsApp message for the customer.
+- Migration source: `supabase/admin-service-management.sql`. Applied to live Supabase on 2026-12-13 after approval as `admin_service_management_availability`.
+- Changes are isolated on `feature/admin-service-management-2026-12-13`; not merged or published.
+
+
+## Live database migration verification (2026-12-13)
+- Added service metadata columns: icon, English name, category, featured flag, required documents, available-from and available-until dates.
+- Updated `create_booking_hold` to enforce the service availability window server-side while retaining the 10-minute hold, 15/day limit and duplicate-slot check.
+- Updated `admin_verify_booking_payment` to require a rejection reason and retain the existing Admin check and booking/payment status transitions.
+- Verified new columns, updated function definitions and existing service RLS policies after migration.
+- No existing data rows were deleted. Browser end-to-end testing remains pending.
