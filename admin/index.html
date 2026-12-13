@@ -49,8 +49,24 @@ async function load(){
  if(bookingError){$('bookings').textContent='બુકિંગ લોડ કરવામાં ભૂલ: '+bookingError.message;}
  else if(!bookings.length){$('bookings').textContent='હાલમાં કોઈ બુકિંગ નથી.';}
  else{
-  const rows=bookings.map(b=>'<tr><td>'+esc(b.customer_name)+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.service_name)+'</td><td>'+esc(b.booking_date)+'</td><td>'+esc(b.booking_time)+'</td><td>'+esc(b.booking_status==='expired'?'સમય પૂર્ણ':b.booking_status)+'</td><td>'+esc(b.booking_status==='expired'?'—':(b.payment_status||'Pending'))+'</td><td>₹'+esc(b.booking_status==='expired'?'—':(b.amount||'—'))+'</td><td>'+esc(b.booking_status==='expired'?'—':(b.utr_number||'—'))+'</td><td>'+esc(b.booking_reference||'—')+'</td></tr>').join('');
-  $('bookings').innerHTML='<table style="width:100%;border-collapse:collapse;min-width:850px"><thead><tr><th>ગ્રાહક</th><th>મોબાઈલ</th><th>સેવા</th><th>તારીખ</th><th>સમય</th><th>બુકિંગ</th><th>પેમેન્ટ</th><th>રકમ</th><th>UTR</th><th>બુકિંગ રેફરન્સ</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  const rows=bookings.map(b=>{
+   const hasPayment=!!(b.payment_status||b.utr_number);
+   const status=b.booking_status==='expired'?'સમય પૂર્ણ':b.booking_status;
+   const payment=b.booking_status==='expired'?'—':(b.payment_status||'Pending');
+   let wa='';
+   if(hasPayment && b.mobile){
+    const paymentMessage=b.payment_status==='verified'
+      ? 'નમસ્કાર '+b.customer_name+', તમારા '+b.service_name+' માટેનું પેમેન્ટ સફળતાપૂર્વક ચકાસાઈ ગયું છે. બુકિંગ રેફરન્સ: '+(b.booking_reference||'—')+'. — શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ'
+      : b.payment_status==='rejected'
+      ? 'નમસ્કાર '+b.customer_name+', તમારા '+b.service_name+' માટેનું પેમેન્ટ ચકાસણીમાં મંજૂર થયું નથી. કૃપા કરીને અમારો સંપર્ક કરો. બુકિંગ રેફરન્સ: '+(b.booking_reference||'—')+'. — શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ'
+      : 'નમસ્કાર '+b.customer_name+', તમારા '+b.service_name+' માટેનું પેમેન્ટ પ્રાપ્ત થયું છે અને હાલમાં ચકાસણી હેઠળ છે. ચકાસણી પૂર્ણ થયા પછી તમને જાણ કરીશું. બુકિંગ રેફરન્સ: '+(b.booking_reference||'—')+'. — શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ';
+    const phone=String(b.mobile).replace(/\\D/g,'');
+    const waUrl='https://wa.me/91'+phone+'?text='+encodeURIComponent(paymentMessage);
+    wa='<a href="'+esc(waUrl)+'" target="_blank" rel="noopener" style="display:inline-block;padding:7px 9px;background:#16a34a;color:#fff;border-radius:7px;text-decoration:none;font-weight:700;white-space:nowrap">WhatsApp મેસેજ</a>';
+   }
+   return '<tr><td>'+esc(b.customer_name)+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.service_name)+'</td><td>'+esc(b.booking_date)+'</td><td>'+esc(b.booking_time)+'</td><td>'+esc(status)+'</td><td>'+esc(payment)+'</td><td>₹'+esc(b.booking_status==='expired'?'—':(b.amount||'—'))+'</td><td>'+esc(b.booking_status==='expired'?'—':(b.utr_number||'—'))+'</td><td>'+esc(b.booking_reference||'—')+'</td><td>'+wa+'</td></tr>';
+  }).join('');
+  $('bookings').innerHTML='<table style="width:100%;border-collapse:collapse;min-width:980px"><thead><tr><th>ગ્રાહક</th><th>મોબાઈલ</th><th>સેવા</th><th>તારીખ</th><th>સમય</th><th>બુકિંગ</th><th>પેમેન્ટ</th><th>રકમ</th><th>UTR</th><th>બુકિંગ રેફરન્સ</th><th>મેસેજ</th></tr></thead><tbody>'+rows+'</tbody></table>';
  }
  const {data,error}=await sb.rpc('admin_get_pending_payments');
  if(error){$('msg').textContent=error.message;return}
