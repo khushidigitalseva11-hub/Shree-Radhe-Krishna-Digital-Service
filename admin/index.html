@@ -52,7 +52,7 @@ async function load(){
   const rows=bookings.map(b=>{
    const hasPayment=!!(b.payment_status||b.utr_number);
    const status=b.booking_status==='expired'?'સમય પૂર્ણ':b.booking_status;
-   const payment=b.booking_status==='expired'?'—':(b.payment_status||'Pending');
+   const payment=b.payment_status==='verified'?'ચકાસાયેલ':b.payment_status==='rejected'?'નામંજૂર':b.payment_status==='pending'?'ચકાસણી બાકી':'પેમેન્ટ થયું નથી';
    let wa='';
    if(hasPayment && b.mobile){
     const paymentMessage=b.payment_status==='verified'
