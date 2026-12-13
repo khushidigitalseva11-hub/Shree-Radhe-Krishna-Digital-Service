@@ -287,7 +287,7 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
   <label for="pvcTxnId">UPI Transaction ID / UTR નંબર *</label>
   <input id="pvcTxnId" type="text" maxlength="80" placeholder="UPI Transaction ID લખો">
   <label for="pvcPaymentScreenshot">પેમેન્ટનો સ્ક્રીનશોટ પસંદ કરો *</label>
-  <input id="pvcPaymentScreenshot" type="file" accept="image/*">
+  <input id="pvcPaymentScreenshot" type="file" accept="image/jpeg,image/png,image/webp,image/heic">
   <small class="hint">ઓર્ડર મેસેજ મોકલ્યા પછી WhatsAppમાં આ સ્ક્રીનશોટ પણ attach કરીને મોકલો.</small>
 </div>
 <div class="summary-box" id="orderSummary"></div>
@@ -883,7 +883,8 @@ function makeServiceText(o){
   lines.push("📅 બુકિંગની તારીખ: "+o.bookingDate);
   lines.push("🕒 બુકિંગનો સમય: "+formatSlot(o.bookingTime));
   if(o.bookingId)lines.push("બુકિંગ રેફરન્સ: "+o.bookingId);
-  if(o.holdExpiresAt)lines.push("⏳ આ સમય 10 મિનિટ માટે હોલ્ડ છે. સમય પૂરો થાય તે પહેલાં પેમેન્ટ/વિગતો પૂર્ણ કરો.");
+  if(o.paymentStatus==="paid")lines.push("💳 પેમેન્ટ પુરાવો નોંધાયો છે; Admin verification બાકી છે.");
+  else if(o.holdExpiresAt)lines.push("⏳ આ સમય 10 મિનિટ માટે હોલ્ડ છે. સમય પૂરો થાય તે પહેલાં પેમેન્ટ/વિગતો પૂર્ણ કરો.");
   lines.push("","📄 ડોક્યુમેન્ટ્સ: "+(o.docsStatus==="ready"?"તૈયાર છે — WhatsApp પર મોકલીશ":"ડોક્યુમેન્ટ્સ / માહિતી માટે મદદ જોઈએ છે"));
   lines.push("","💳 પેમેન્ટ: "+(o.paymentStatus==="paid"?"પેમેન્ટ કરી દીધું છે":"પેમેન્ટ બાકી છે"));
   if(o.paymentStatus==="paid")lines.push("UPI Transaction ID / UTR: "+o.txnId,"📎 પેમેન્ટ સ્ક્રીનશોટ WhatsApp પર attach કર્યો છે ／ કરવો પડશે");
@@ -920,6 +921,8 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
   svcPaymentProofFile=document.getElementById('svcPaymentScreenshot').files[0]||null;
   if(paymentStatus==="paid"&&!txnId){showSvcErr("પેમેન્ટ કર્યું હોય તો UPI Transaction ID / UTR નંબર લખવો જરૂરી છે.");document.getElementById('svcTxnId').focus();return}
   if(paymentStatus==="paid"&&!svcPaymentProofFile){showSvcErr("પેમેન્ટ કર્યું હોય તો સ્ક્રીનશોટ પસંદ કરવો જરૂરી છે.");document.getElementById('svcPaymentScreenshot').focus();return}
+  if(paymentStatus==="paid"&&svcPaymentProofFile.size>5*1024*1024){showSvcErr("પેમેન્ટ સ્ક્રીનશોટ 5 MBથી મોટો ન હોવો જોઈએ.");document.getElementById('svcPaymentScreenshot').focus();return}
+  if(paymentStatus==="paid"&&!/^image\/(jpeg|png|webp|heic)$/.test(svcPaymentProofFile.type)){showSvcErr("માત્ર JPG, PNG, WEBP અથવા HEIC સ્ક્રીનશોટ અપલોડ કરો.");document.getElementById('svcPaymentScreenshot').focus();return}
   // Reserve the selected date/time in Supabase for 10 minutes. The database enforces the 15/day limit and prevents duplicate active slots.
   const submitButton=document.querySelector('#serviceForm button[type="submit"]');
   const originalButtonText=submitButton?.textContent||"";
@@ -941,20 +944,41 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
       'Customer note: '+document.getElementById('sMessage').value.trim(),
       txnId?'Customer-entered UTR: '+txnId:''
     ].filter(Boolean).join(' | ');
-    const {data,error}=await sb.rpc('create_booking_hold',{
-      p_full_name:name, p_mobile:phone, p_booking_date:bookingDate,
-      p_booking_time:bookingTime, p_service_id:serviceId, p_email:null, p_notes:notes
-    });
-    if(error) throw error;
-    hold=Array.isArray(data)?data[0]:data;
-    if(!hold?.booking_id || !hold?.booking_access_token) throw new Error('બુકિંગ હોલ્ડની પુષ્ટિ મળી નથી. ફરી પ્રયાસ કરો.');
+    let retryHold=null;
     if(paymentStatus==="paid"){
-      if(!svcPaymentProofFile || svcPaymentProofFile.size>5*1024*1024) throw new Error('પેમેન્ટ સ્ક્રીનશોટ 5 MBથી નાનો હોવો જોઈએ.');
-      if(!/^image\/(jpeg|png|webp|heic)$/.test(svcPaymentProofFile.type)) throw new Error('માત્ર JPG, PNG, WEBP અથવા HEIC સ્ક્રીનશોટ અપલોડ કરો.');
-      const ext=(svcPaymentProofFile.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'');
-      const objectPath=hold.booking_id+'/'+Date.now()+'.'+ext;
-      const {error:uploadError}=await sb.storage.from('booking-payment-proofs').upload(objectPath,svcPaymentProofFile,{contentType:svcPaymentProofFile.type,upsert:false});
-      if(uploadError) throw new Error('પેમેન્ટ સ્ક્રીનશોટ અપલોડ ન થયો: '+uploadError.message);
+      try{retryHold=JSON.parse(sessionStorage.getItem('srkPaymentHold')||'null')}catch(_){retryHold=null}
+      if(retryHold && (retryHold.phone!==phone || retryHold.bookingDate!==bookingDate || retryHold.bookingTime!==bookingTime || retryHold.serviceId!==serviceId)){
+        retryHold=null;
+      }
+      if(retryHold && (!retryHold.holdExpiresAt || Date.parse(retryHold.holdExpiresAt)<=Date.now())){
+        sessionStorage.removeItem('srkPaymentHold');retryHold=null;
+      }
+    }
+    if(retryHold?.bookingId && retryHold?.bookingToken){
+      hold={booking_id:retryHold.bookingId,booking_access_token:retryHold.bookingToken,hold_expires_at:retryHold.holdExpiresAt};
+    }else{
+      const {data,error}=await sb.rpc('create_booking_hold',{
+        p_full_name:name, p_mobile:phone, p_booking_date:bookingDate,
+        p_booking_time:bookingTime, p_service_id:serviceId, p_email:null, p_notes:notes
+      });
+      if(error) throw error;
+      hold=Array.isArray(data)?data[0]:data;
+      if(!hold?.booking_id || !hold?.booking_access_token) throw new Error('બુકિંગ હોલ્ડની પુષ્ટિ મળી નથી. ફરી પ્રયાસ કરો.');
+      if(paymentStatus==="paid"){
+        retryHold={bookingId:hold.booking_id,bookingToken:hold.booking_access_token,holdExpiresAt:hold.hold_expires_at,phone,bookingDate,bookingTime,serviceId,utr:txnId,screenshotPath:null};
+        sessionStorage.setItem('srkPaymentHold',JSON.stringify(retryHold));
+      }
+    }
+    if(paymentStatus==="paid"){
+      let objectPath=(retryHold?.utr===txnId && retryHold?.screenshotPath)?retryHold.screenshotPath:null;
+      if(!objectPath){
+        const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/heic':'heic' }[svcPaymentProofFile.type]||'jpg');
+        objectPath=hold.booking_id+'/'+Date.now()+'.'+ext;
+        const {error:uploadError}=await sb.storage.from('booking-payment-proofs').upload(objectPath,svcPaymentProofFile,{contentType:svcPaymentProofFile.type,upsert:false});
+        if(uploadError) throw new Error('પેમેન્ટ સ્ક્રીનશોટ અપલોડ ન થયો: '+uploadError.message);
+        retryHold={...(retryHold||{}),bookingId:hold.booking_id,bookingToken:hold.booking_access_token,holdExpiresAt:hold.hold_expires_at,phone,bookingDate,bookingTime,serviceId,utr:txnId,screenshotPath:objectPath};
+        sessionStorage.setItem('srkPaymentHold',JSON.stringify(retryHold));
+      }
       const {error:paymentError}=await sb.rpc('submit_booking_payment',{
         p_booking_id:hold.booking_id,
         p_access_token:hold.booking_access_token,
@@ -962,6 +986,7 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
         p_screenshot_path:objectPath
       });
       if(paymentError) throw new Error('પેમેન્ટ પુરાવો નોંધાયો નથી: '+paymentError.message);
+      sessionStorage.removeItem('srkPaymentHold');
     }
   }catch(err){
     const msg=String(err?.message||err);
@@ -977,8 +1002,8 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
   const text=makeServiceText(o);
   const sv=document.getElementById('serviceSuccessView'),fv=document.getElementById('serviceFormView');
   fv.style.display="none";sv.style.display="block";
-  sv.innerHTML='<div class="success-head"><div class="big-check">✓</div><h2 style="color:var(--primary)">બુકિંગ વિનંતી તૈયાર છે, '+esc(name.split(" ")[0])+'!</h2><p style="color:var(--muted)">તમારો સમય 10 મિનિટ માટે રોકવામાં આવ્યો છે. હવે WhatsApp પર વિગતો મોકલો.</p></div>'
-    +'<div class="success-msg">🧾 બુકિંગ રેફરન્સ: <b>'+esc(o.bookingId)+'</b><br>⏳ હોલ્ડ સમય: 10 મિનિટ<br>📋 <b>'+esc(o.item.name)+'</b> — '+o.item.charge+'<br>'
+  sv.innerHTML='<div class="success-head"><div class="big-check">✓</div><h2 style="color:var(--primary)">બુકિંગ વિનંતી તૈયાર છે, '+esc(name.split(" ")[0])+'!</h2><p style="color:var(--muted)">'+(o.paymentStatus==="paid"?"તમારો પેમેન્ટ પુરાવો નોંધાયો છે. Admin verification પછી બુકિંગ કન્ફર્મ થશે.":"તમારો સમય 10 મિનિટ માટે રોકવામાં આવ્યો છે. હવે WhatsApp પર વિગતો મોકલો.")+'</p></div>'
+    +'<div class="success-msg">🧾 બુકિંગ રેફરન્સ: <b>'+esc(o.bookingId)+'</b><br>'+(o.paymentStatus==="paid"?"💳 પેમેન્ટ સ્થિતિ: Admin verification બાકી<br>":"⏳ હોલ્ડ સમય: 10 મિનિટ<br>")+'📋 <b>'+esc(o.item.name)+'</b> — '+o.item.charge+'<br>'
     +'📅 તારીખ: '+esc(o.bookingDate)+'<br>🕒 સમય: '+esc(formatSlot(o.bookingTime))+'<br>'
     +(o.docsStatus==="ready"?'📲 તમારા ડોક્યુમેન્ટ્સ WhatsApp પર મોકલો.':'ℹ️ ડોક્યુમેન્ટ્સ માટે અમારી ટીમ તમને માર્ગદર્શન આપશે.')+'<br>'
     +'💳 પેમેન્ટ કન્ફર્મ થયા પછી સર્વિસ શરૂ થશે.<br>📝 સરકારી ફી અલગ હોઈ શકે છે.</div>'
