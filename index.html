@@ -98,7 +98,7 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 .modal-head.svc-head{background:linear-gradient(130deg,#7a3a08,var(--accent))}.modal-head.svc-head p{color:#ffe9d6}
 
 /* Professional single-service booking UI (PVC tick-order UI remains unchanged) */
-.svc-select-card{background:linear-gradient(135deg,#f8fbff,#eef4fb);border:1.5px solid #cbd8e8;border-radius:18px;padding:18px;margin-bottom:16px}
+.service-image{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:13px;margin:0 0 14px;background:#eef6ff}.svc-select-card{background:linear-gradient(135deg,#f8fbff,#eef4fb);border:1.5px solid #cbd8e8;border-radius:18px;padding:18px;margin-bottom:16px}
 .svc-select-card .svc-top{display:flex;align-items:center;gap:13px}
 .svc-select-card .svc-icon{width:52px;height:52px;border-radius:15px;background:#fff;display:grid;place-items:center;font-size:1.65rem;box-shadow:0 4px 12px rgba(18,38,58,.08)}
 .svc-select-card .svc-name{font-weight:900;color:var(--primary);font-size:1.05rem}
@@ -473,7 +473,7 @@ function renderApp(data) {
 }
 
 function renderServices(){
-  document.getElementById('servicesGrid').innerHTML=SERVICES.map((s,i)=>'<article class="card searchable" data-cat="'+s.cat+'" data-index="'+i+'">'+(s.featured?'<span class="featured-badge">Featured</span>':'')+'<div class="icon">'+s.icon+'</div><h3>'+esc(s.name)+'</h3><div class="en">'+esc(s.en)+'</div><details><summary>જરૂરી ડોક્યુમેન્ટ્સ</summary><ul>'+s.docs.map(d=>'<li>'+d+'</li>').join("")+'</ul></details><div class="card-foot"><div class="charge-row"><span class="charge">સર્વિસ ચાર્જ '+s.charge+'</span><button type="button" class="order-btn" data-book-service="'+esc(s.name)+'">બુકિંગ શરૂ કરો →</button></div></div></article>').join("");
+  document.getElementById('servicesGrid').innerHTML=SERVICES.map((s,i)=>'<article class="card searchable" data-cat="'+s.cat+'" data-index="'+i+'">'+(s.featured?'<span class="featured-badge">Featured</span>':'')+(s.image?'<img class="service-image" src="'+esc(s.image)+'" alt="'+esc(s.name)+' service image" loading="lazy">':'<div class="icon">'+s.icon+'</div>')+'<h3>'+esc(s.name)+'</h3><div class="en">'+esc(s.en)+'</div><details><summary>જરૂરી ડોક્યુમેન્ટ્સ</summary><ul>'+s.docs.map(d=>'<li>'+d+'</li>').join("")+'</ul></details><div class="card-foot"><div class="charge-row"><span class="charge">સર્વિસ ચાર્જ '+s.charge+'</span><button type="button" class="order-btn" data-book-service="'+esc(s.name)+'">બુકિંગ શરૂ કરો →</button></div></div></article>').join("");
 }
 
 function cardWa(s){return '<a class="wa-btn" target="_blank" rel="noopener" href="'+waLink('નમસ્કાર, મારે "'+s.name+'" વિશે માહિતી જોઈએ છે.')+'">💬 WhatsApp પર પૂછો</a>'}
