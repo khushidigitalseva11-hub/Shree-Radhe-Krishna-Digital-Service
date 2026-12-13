@@ -1,4 +1,5 @@
--- Prepared migration for live approval. NOT EXECUTED.
+-- APPLIED to the live Supabase project on 2026-12-13.
+-- Migration: 20261213032906_booking_security_admin_and_payment_proof_validation
 -- No rows are deleted or truncated. Existing RLS policies and grants are preserved.
 -- Pre-change definitions are preserved in database-backups/2026-12-13-live-functions-policies-snapshot.sql.
 
@@ -123,8 +124,7 @@ BEGIN
 END;
 $function$;
 
--- The existing policies already restrict customer table reads and private proof reads.
--- They continue to call public.is_admin(), now with an explicit role='admin' check.
--- Admin RPCs keep their in-function authorization checks and existing authenticated grants.
+-- Existing policies continue to call public.is_admin(), now with role='admin' enforcement.
+-- Admin RPC authorization and existing function grants remain unchanged.
 -- create_booking_hold / submit_booking_payment remain available to anon for public bookings,
 -- with booking UUID + private access token validation.
