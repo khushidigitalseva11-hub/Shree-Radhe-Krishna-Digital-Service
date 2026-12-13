@@ -828,6 +828,12 @@ function refreshAppointmentSlots(){
   }
   const now=new Date();
   const today=localDateString(now);
+  const selected=selectedServices()[0];
+  if(selected && ((selected.availableFrom && chosenDate<selected.availableFrom) || (selected.availableUntil && chosenDate>selected.availableUntil))){
+    svcBookingTime.disabled=true;
+    svcBookingTime.innerHTML='<option value="">આ સર્વિસ આ તારીખે ઉપલબ્ધ નથી. સર્વિસની માન્ય તારીખ પસંદ કરો.</option>';
+    renderSvcSummary();return;
+  }
   const slots=appointmentSlots.filter(slot=>{
     if(chosenDate!==today) return true;
     const [h,m]=slot.split(":").map(Number);
