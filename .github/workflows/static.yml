@@ -29,7 +29,7 @@ jobs:
       - name: Stage public website files only
         run: |
           mkdir -p .site
-          cp index.html data.json logo.png payment-qr.png sentry-init.js CNAME .site/
+          cp index.html contact.html terms.html refund-policy.html data.json logo.png payment-qr.png sentry-init.js CNAME .site/
           cp -R admin .site/admin
           touch .site/.nojekyll
       - name: Upload artifact
