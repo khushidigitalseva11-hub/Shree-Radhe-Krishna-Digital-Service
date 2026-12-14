@@ -12,16 +12,49 @@ button{background:#174a8b;color:white;border:0;font-weight:700;cursor:pointer}bu
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 small,.muted{color:#64748b}.status{font-weight:700}.proof{max-width:220px;border-radius:8px;display:block;margin:10px 0}
 .hidden{display:none}.actions{display:flex;gap:8px}.actions button{flex:1}.err{color:#b42318}.good{color:#087443}
+
+:root{--navy:#12345a;--blue:#1763a6;--soft:#edf4fb;--line:#e4eaf2;--green:#16834a;--red:#b42318}
+body{background:#f5f7fb;color:#172b43}
+main{max-width:1240px;margin:0 auto;padding:20px}
+.card{border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 8px 26px #12345a0a}
+.brandbar{display:flex;align-items:center;justify-content:space-between;gap:16px;background:linear-gradient(120deg,#12345a,#1763a6);color:#fff}
+.brandbar h1{color:#fff;font-size:1.45rem}.brandbar p{color:#d9e9f8;margin:5px 0 0}
+.brandmark{width:48px;height:48px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:25px;flex:none}
+.login-wrap{max-width:480px;margin:38px auto;padding:28px}
+.login-wrap h2{font-size:1.35rem;color:var(--navy)}
+.login-wrap input{width:100%;margin:8px 0}
+.login-wrap button.primary{background:var(--blue);padding:13px}
+.login-note{background:#f1f6fb;border-radius:10px;padding:12px;color:#53677d;font-size:.9rem}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.admin-nav a{padding:9px 13px;border-radius:10px;background:var(--soft);color:var(--navy);text-decoration:none;font-weight:700}
+.admin-nav a:hover{background:#dceafa}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat strong{display:block;font-size:1.65rem;color:var(--navy);margin-top:5px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.search{max-width:340px!important;margin:0!important}
+#bookings table{font-size:.92rem}
+#bookings th{background:#eff5fb;color:#23415f;position:sticky;top:0}
+#bookings th,#bookings td{padding:10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+#documents article{background:#fbfdff}
+#documents a{display:inline-block;margin:8px 12px 0 0;font-weight:700}
+.delete-document{width:auto!important}
+button:focus,input:focus{outline:3px solid #b9d8f6;outline-offset:1px}
+@media(max-width:760px){main{padding:10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.brandbar{align-items:flex-start}.actions{flex-wrap:wrap}.actions button,.actions a{flex:1}.search{max-width:none!important;width:100%}}
+@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat{padding:12px}.stat strong{font-size:1.35rem}.admin-nav a{font-size:.88rem;padding:8px 10px}}
+
 </style>
 </head>
 <body><main>
-<div class="card"><h1>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ — Admin</h1><p class="muted">પેમેન્ટનો UTR અને બેંક/મર્ચન્ટ ખાતામાં જમા થયેલી રકમ ચકાસ્યા પછી જ Approve કરો. સ્ક્રીનશોટ એકલો પેમેન્ટનો પુરાવો નથી.</p></div>
-<section id="login" class="card"><h2>Admin Login</h2><input id="email" type="email" autocomplete="username" placeholder="Admin email"><input id="password" type="password" placeholder="Password"><button id="loginBtn">Login</button><p id="loginMsg" class="err"></p></section>
+<div class="card brandbar"><div><h1>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ</h1><p>Admin Control Panel · બુકિંગ, દસ્તાવેજો અને પેમેન્ટ મેનેજમેન્ટ</p></div><div class="brandmark">🏢</div></div>
+<section id="login" class="card login-wrap"><div class="brandmark" style="margin:0 auto 12px;background:#eaf3fc;color:#1763a6">🔐</div><h2 style="text-align:center">Admin Login</h2><p class="muted" style="text-align:center">ફક્ત અધિકૃત Admin જ અહીં પ્રવેશી શકે છે.</p><label for="email">Admin Email</label><input id="email" type="email" autocomplete="username" placeholder="તમારું Admin Email"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="તમારો Password"><button type="button" id="togglePassword" class="secondary">પાસવર્ડ બતાવો</button><button id="loginBtn" class="primary">સુરક્ષિત Login કરો</button><div class="login-note">તમારું Admin Email અને Password Supabase Auth માંથી જ ચકાસવામાં આવે છે. વેબસાઇટમાં કોઈ નવો અથવા ડિફોલ્ટ પાસવર્ડ બનાવવામાં આવ્યો નથી.</div><p id="loginMsg" class="err"></p></section>
 <section id="dashboard" class="hidden">
-<div class="card"><div class="actions"><h2 style="flex:1">Admin Dashboard</h2><a href="./services.html" style="display:inline-block;padding:12px;background:#eef3fa;color:#174a8b;border-radius:9px;text-decoration:none;font-weight:700">🛠️ સર્વિસ મેનેજમેન્ટ</a><button id="refresh" class="secondary" style="max-width:150px">Refresh</button><button id="logout" class="secondary" style="max-width:110px">Logout</button></div><p id="msg" class="muted"></p></div>
-<div class="card"><h2>📅 તમામ બુકિંગ</h2><p class="muted">ગ્રાહક, સેવા, તારીખ, સમય અને પેમેન્ટ સ્થિતિ.</p><div id="bookings" style="overflow:auto"></div></div>
-<div class="card"><h2>📄 Customer Documents</h2><p class="muted">ગ્રાહકો દ્વારા બુકિંગ માટે અપલોડ કરેલા ખાનગી ડોક્યુમેન્ટ્સ.</p><div id="documents" style="overflow:auto"></div></div>
-<div class="card"><h2>💳 Pending Payments</h2><p class="muted">UTR અને ખાતામાં જમા રકમ ચકાસ્યા પછી જ Approve કરો.</p><div id="payments"></div></div>
+<div class="card"><div class="admin-top"><div><h2 style="margin:0">Admin Dashboard</h2><p id="msg" class="muted" style="margin:5px 0 0">ડેટા લોડ થઈ રહ્યો છે...</p></div><div class="actions"><a href="./services.html" style="display:inline-block;padding:12px;background:#eef3fa;color:#174a8b;border-radius:9px;text-decoration:none;font-weight:700">🛠️ સર્વિસ મેનેજમેન્ટ</a><button id="refresh" class="secondary" style="max-width:120px">↻ Refresh</button><button id="logout" class="secondary" style="max-width:100px">Logout</button></div></div><nav class="admin-nav"><a href="#bookingsPanel">📅 બુકિંગ</a><a href="#documentsPanel">📄 ગ્રાહક દસ્તાવેજો</a><a href="#paymentsPanel">💳 પેમેન્ટ</a><a href="./services.html">🛠️ સર્વિસ મેનેજમેન્ટ</a></nav></div>
+<div class="stats"><div class="stat">કુલ બુકિંગ<strong id="statBookings">—</strong></div><div class="stat">દસ્તાવેજો<strong id="statDocuments">—</strong></div><div class="stat">Pending Payments<strong id="statPayments">—</strong></div><div class="stat">આજના બુકિંગ<strong id="statToday">—</strong></div></div>
+<div class="card" id="bookingsPanel"><div class="section-head"><div><h2>📅 તમામ બુકિંગ</h2><p class="muted">ગ્રાહક, સેવા, તારીખ, સમય અને પેમેન્ટ સ્થિતિ.</p></div><input id="bookingSearch" class="search" type="search" placeholder="નામ, મોબાઈલ અથવા રેફરન્સ શોધો"></div><div id="bookings" style="overflow:auto"></div></div>
+<div class="card" id="documentsPanel"><div class="section-head"><div><h2>📄 Customer Documents</h2><p class="muted">કામ પૂર્ણ થયા પછી જ દસ્તાવેજ કાયમી ડિલીટ કરો.</p></div><input id="documentSearch" class="search" type="search" placeholder="ગ્રાહક અથવા ફાઇલ શોધો"></div><div id="documents" style="overflow:auto"></div></div>
+<div class="card" id="paymentsPanel"><div class="section-head"><div><h2>💳 Pending Payments</h2><p class="muted">UTR અને ખાતામાં જમા રકમ ચકાસ્યા પછી જ Approve કરો.</p></div><input id="paymentSearch" class="search" type="search" placeholder="ગ્રાહક, UTR અથવા રેફરન્સ શોધો"></div><div id="payments"></div></div>
 </section>
 </main>
 <script type="module">
@@ -67,7 +100,7 @@ async function load(){
    }
    return '<tr><td>'+esc(b.customer_name)+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.service_name)+'</td><td>'+esc(b.booking_date)+'</td><td>'+esc(b.booking_time)+'</td><td>'+esc(status)+'</td><td>'+esc(payment)+'</td><td>₹'+esc(b.booking_status==='expired'?'—':(b.amount||'—'))+'</td><td>'+esc(b.booking_status==='expired'?'—':(b.utr_number||'—'))+'</td><td>'+esc(b.booking_reference||'—')+'</td><td>'+wa+'</td></tr>';
   }).join('');
-  $('bookings').innerHTML='<table style="width:100%;border-collapse:collapse;min-width:980px"><thead><tr><th>ગ્રાહક</th><th>મોબાઈલ</th><th>સેવા</th><th>તારીખ</th><th>સમય</th><th>બુકિંગ</th><th>પેમેન્ટ</th><th>રકમ</th><th>UTR</th><th>બુકિંગ રેફરન્સ</th><th>મેસેજ</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  $('bookings').innerHTML='<table id="bookingsTable" style="width:100%;border-collapse:collapse;min-width:980px"><thead><tr><th>ગ્રાહક</th><th>મોબાઈલ</th><th>સેવા</th><th>તારીખ</th><th>સમય</th><th>બુકિંગ</th><th>પેમેન્ટ</th><th>રકમ</th><th>UTR</th><th>બુકિંગ રેફરન્સ</th><th>મેસેજ</th></tr></thead><tbody>'+rows+'</tbody></table>';
  }
  const {data,error}=await sb.rpc('admin_get_pending_payments');
  if(error){$('msg').textContent=error.message;return}
@@ -82,6 +115,7 @@ async function load(){
   el.innerHTML='<h2>₹'+esc(p.amount)+' — '+esc(p.customer_name)+'</h2><div class="grid"><div><b>મોબાઈલ:</b> '+esc(p.mobile)+'</div><div><b>સર્વિસ:</b> '+esc(p.service_name)+'</div><div><b>તારીખ:</b> '+esc(p.booking_date)+'</div><div><b>સમય:</b> '+esc(p.booking_time)+'</div><div><b>UTR:</b> '+esc(p.utr_number)+'</div><div><b>બુકિંગ રેફરન્સ:</b> '+esc(p.booking_reference||'—')+'</div></div>'+proof+'<label>Reject કારણ (Reject કરો તો ફરજિયાત)</label><input class="reason" placeholder="ગ્રાહકને મોકલવાનું કારણ લખો"><div class="actions"><button class="approve">Approve</button><button class="reject">Reject</button></div>';
   el.querySelector('.approve').onclick=()=>verify(p.payment_id,true,'');
   el.querySelector('.reject').onclick=()=>{const reason=el.querySelector('.reason').value.trim();if(!reason){alert('Reject કારણ લખવું ફરજિયાત છે.');return}verify(p.payment_id,false,reason,p.mobile,p.customer_name,p.service_name)};
+  el.dataset.search=[p.customer_name,p.mobile,p.service_name,p.utr_number,p.booking_reference].join(' ').toLowerCase();
   $('payments').appendChild(el);
  }
 
@@ -93,10 +127,29 @@ async function load(){
   for(const d of docs){
    const {data:signed,error:signError}=await sb.storage.from('booking-customer-documents').createSignedUrl(d.file_path,300);
    const link=!signError&&signed?.signedUrl?'<a target="_blank" rel="noopener" href="'+esc(signed.signedUrl)+'">ફાઇલ જુઓ / ડાઉનલોડ કરો</a>':'લિંક બનાવવામાં ભૂલ';
-   cards.push('<article style="padding:14px;border:1px solid #e2e8f0;border-radius:12px;margin:10px 0"><b>'+esc(d.customer_name)+'</b> — '+esc(d.mobile)+'<br>બુકિંગ: '+esc(d.booking_reference||d.booking_id)+'<br>ફાઇલ: '+esc(d.file_name)+'<br><small>'+esc(d.content_type)+' · '+(d.file_size?Math.round(d.file_size/1024)+' KB':'કદ અજ્ઞાત')+' · '+esc(d.uploaded_at)+'</small><br>'+link+'</article>');
+   const card=document.createElement('article');card.style.cssText='padding:14px;border:1px solid #e2e8f0;border-radius:12px;margin:10px 0;background:#fbfdff';
+   card.innerHTML='<b>'+esc(d.customer_name)+'</b> — '+esc(d.mobile)+'<br>બુકિંગ: '+esc(d.booking_reference||d.booking_id)+'<br>ફાઇલ: '+esc(d.file_name)+'<br><small>'+esc(d.content_type)+' · '+(d.file_size?Math.round(d.file_size/1024)+' KB':'કદ અજ્ઞાત')+' · '+esc(d.uploaded_at)+'</small><br>'+link+'<br><button type="button" class="delete-document" style="width:auto;margin-top:10px;background:#b91c1c;color:#fff;padding:9px 12px">🗑️ કામ પૂર્ણ થયા પછી ડોક્યુમેન્ટ ડિલીટ કરો</button>';
+   card.querySelector('.delete-document').onclick=()=>deleteCustomerDocument(d.file_path,d.file_name,d.booking_reference||d.booking_id);
+   cards.push(card);
   }
-  $('documents').innerHTML=cards.join('');
+  $('documents').replaceChildren(...cards);
  }
+ $('statBookings').textContent=bookingError?'—':bookings.length;
+ $('statDocuments').textContent=docsError?'—':(docs?.length||0);
+ $('statPayments').textContent=data.length;
+ $('statToday').textContent=bookingError?'—':bookings.filter(b=>String(b.booking_date)===new Date().toISOString().slice(0,10)).length;
+ applyAdminSearch();
+}
+function applyAdminSearch(){
+ const apply=(inputId,selector)=>{const q=($(inputId)?.value||'').trim().toLowerCase();document.querySelectorAll(selector).forEach(el=>{el.style.display=!q||(el.textContent+' '+(el.dataset.search||'')).toLowerCase().includes(q)?'':'none';});};
+ apply('bookingSearch','#bookings tbody tr');apply('documentSearch','#documents article');apply('paymentSearch','#payments article');
+}
+['bookingSearch','documentSearch','paymentSearch'].forEach(id=>$(id)?.addEventListener('input',applyAdminSearch));
+async function deleteCustomerDocument(filePath,fileName,bookingReference){
+ if(!confirm('શું ગ્રાહકનું કામ પૂર્ણ થઈ ગયું છે?\n\nફાઇલ: '+fileName+'\nબુકિંગ: '+bookingReference+'\n\nફાઇલ કાયમી રીતે ડિલીટ થશે. આ પગલું પાછું ફેરવી શકાશે નહીં.')) return;
+ const {error}=await sb.storage.from('booking-customer-documents').remove([filePath]);
+ if(error){alert('ડોક્યુમેન્ટ ડિલીટ થયું નથી: '+error.message);return;}
+ alert('ડોક્યુમેન્ટ સફળતાપૂર્વક ડિલીટ થયું.');await load();
 }
 async function verify(id,approve,reason,mobile='',customer='',service=''){const waWindow=(!approve&&mobile)?window.open('about:blank','_blank'):null;
  const promptText=approve?'શું બેંકમાં રકમ ખરેખર જમા થઈ છે અને UTR મેળ ખાય છે? Approve કરશો?':'પેમેન્ટ Reject કરશો?';
@@ -105,6 +158,7 @@ async function verify(id,approve,reason,mobile='',customer='',service=''){const 
  if(error){if(waWindow)waWindow.close();alert(error.message);return}
  alert(data);if(!approve&&mobile){const msg='નમસ્કાર '+customer+', તમારી '+service+' બુકિંગનું પેમેન્ટ/વિગત Reject થયું છે. કારણ: '+reason+'. કૃપા કરીને સુધારો કરીને અમારો સંપર્ક કરો. — શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ';if(waWindow)waWindow.location.href='https://wa.me/91'+String(mobile).replace(/\D/g,'')+'?text='+encodeURIComponent(msg);}await load();
 }
+$('togglePassword').onclick=()=>{const p=$('password');p.type=p.type==='password'?'text':'password';$('togglePassword').textContent=p.type==='password'?'પાસવર્ડ બતાવો':'પાસવર્ડ છુપાવો';};
 $('loginBtn').onclick=async()=>{
  $('loginMsg').textContent='';const {error}=await sb.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
  if(error){$('loginMsg').textContent=error.message;return} $('password').value='';await setSession();
