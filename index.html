@@ -380,7 +380,7 @@ function renderApp(data) {
 
   // Featured Section Grid
   document.getElementById('featuredPvcGrid').innerHTML = PVC_CARDS.filter(c=>c.featured).map(c=>
-    '<article class="card"><span class="featured-badge">⭐ Featured</span><div class="icon">'+c.icon+'</div><h3>'+esc(c.name)+'</h3><p>PVC કાર્ડ પ્રિન્ટિંગ — પેમેન્ટ પછી કુરિયર</p><div class="card-foot"><span class="amount">₹'+PVC_PRICE+'/- પ્રતિ કાર્ડ</span><br><button type="button" class="order-btn" data-order-card="'+esc(c.name)+'" style="margin-top:10px">🪪 આ કાર્ડ ઓર્ડર કરો</button></div></article>'
+    '<article class="card"><span class="featured-badge">⭐ Featured</span><div class="icon">'+c.icon+'</div><h3>'+esc(c.name)+'</h3><p>PVC કાર્ડ પ્રિન્ટિંગ — All India Courier</p><div class="card-foot"><span class="amount">₹'+PVC_PRICE+'/- પ્રતિ કાર્ડ</span><br><button type="button" class="order-btn" data-order-card="'+esc(c.name)+'" style="margin-top:10px">🪪 આ કાર્ડ ઓર્ડર કરો</button></div></article>'
   ).join("");
 
   document.getElementById('featuredServicesGrid').innerHTML = SERVICES.filter(s=>s.featured).map((s,i)=>
