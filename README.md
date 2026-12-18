@@ -9,6 +9,7 @@
 - `logo.png`: વેબસાઇટ લોગો.
 - `database-backups/2026-12-13-live-functions-policies-snapshot.sql`: જૂના live Supabase functions અને RLS policies નો snapshot.
 - `supabase/booking-security-fixes.sql`: booking security migration source.
+- `supabase/remove-customer-online-payment-keep-bookings.sql`: confirmed-booking workflow and payment-free Admin booking RPC.
 
 ## Current architecture
 - Hosting: GitHub Pages.
