@@ -110,3 +110,7 @@ $function$;
 REVOKE EXECUTE ON FUNCTION public.submit_booking_payment(uuid, uuid, text, text) FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.admin_get_pending_payments() FROM PUBLIC, anon, authenticated;
 REVOKE EXECUTE ON FUNCTION public.admin_verify_booking_payment(uuid, boolean, text) FROM PUBLIC, anon, authenticated;
+
+-- Public customer booking is intentionally available to anonymous website visitors only.
+REVOKE EXECUTE ON FUNCTION public.create_booking_hold(text, text, date, time without time zone, uuid, text, text) FROM PUBLIC, authenticated;
+GRANT EXECUTE ON FUNCTION public.create_booking_hold(text, text, date, time without time zone, uuid, text, text) TO anon;
