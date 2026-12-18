@@ -104,3 +104,9 @@ begin
  order by b.booking_date desc,b.booking_time desc;
 end;
 $function$;
+
+
+-- Payment RPCs are retained for history but disabled for new API calls.
+REVOKE EXECUTE ON FUNCTION public.submit_booking_payment(uuid, uuid, text, text) FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.admin_get_pending_payments() FROM PUBLIC, anon, authenticated;
+REVOKE EXECUTE ON FUNCTION public.admin_verify_booking_payment(uuid, boolean, text) FROM PUBLIC, anon, authenticated;
