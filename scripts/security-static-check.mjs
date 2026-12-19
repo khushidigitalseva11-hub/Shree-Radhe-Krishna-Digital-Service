@@ -39,7 +39,7 @@ for(const relative of publicFiles){
 }
 const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
 if(!html.includes("918511566026")||!html.includes("WhatsApp પર બુકિંગ મોકલો"))fail("Post-booking WhatsApp handoff missing");
-if(/<a\\b[^>]*href=["\']https:\\/\\/wa\\.me\\//i.test(html))fail("Direct WhatsApp link appears before appointment booking");
+if(html.includes('href="https://wa.me/'))fail("Direct WhatsApp link appears before appointment booking");
 const admin=fs.readFileSync(path.join(root,"admin/index.html"),"utf8");
 if(!/rpc\(['"]is_admin['"]\)/.test(admin))fail("Admin authorization check missing");
 if(!failed)pass("WhatsApp-only website checks passed.");
