@@ -127,6 +127,30 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 @media(max-width:1280px){nav a{padding:9px 10px;font-size:.88rem}.logo-text span{display:none}.logo{max-width:260px}}
 @media(max-width:1150px){.hero-grid,.split,.contact-grid{grid-template-columns:1fr}.hamburger{display:grid;place-items:center;order:2;margin-left:auto}nav{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:18px;box-shadow:0 20px 45px rgba(0,0,0,.2);padding:12px;display:none;flex-direction:column;align-items:stretch;z-index:1001}nav.open{display:flex}nav a{text-align:left;padding:13px 16px;font-size:1rem}nav .nav-cta{margin-left:0;text-align:center}.logo-text span{display:block}.logo{max-width:none}}
 @media(max-width:640px){.logo-img{width:60px;height:60px;flex-basis:60px}.logo-text strong{font-size:1rem}.logo-text span{font-size:.72rem}.hero{padding:40px 0 36px}.profile-card{padding:20px 16px}.topbar .container{justify-content:center;text-align:center}.hero-btns .btn{width:100%}.form-row,.pvc-list{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.cta,.pvc-banner{padding:28px 20px}.modal-body{padding:18px 16px 22px}}
+
+/* Compact brand profile and promotional showcase */
+.hero{padding:34px 0 38px}
+.hero-grid.hero-redesign{grid-template-columns:minmax(0,.92fr) minmax(360px,1.08fr);gap:34px;align-items:center}
+.brand-mini{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding:12px 15px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;max-width:560px}
+.brand-mini img{width:68px;height:68px;flex:0 0 68px;object-fit:contain;border-radius:50%;background:#fff;padding:3px}
+.brand-mini h3{font-size:1.02rem;margin:0 0 3px;color:#fff}.brand-mini p{font-size:.78rem;color:#d7e5f2;margin:0 0 3px}.brand-rating{font-size:.78rem;color:#ffd166;font-weight:700}
+.hero-copy .badge{margin-bottom:14px}.hero-copy .sub{margin-bottom:20px}.hero-copy .hero-btns{gap:9px}.hero-copy .hero-btns .btn{min-height:42px;padding:9px 15px;font-size:.86rem}
+.brand-contact{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px;color:#d7e5f2;font-size:.8rem}.brand-contact a{color:#fff;font-weight:700}
+.promo-slider{position:relative;min-height:365px;border-radius:24px;overflow:hidden;background:#f5f7fb;box-shadow:0 22px 48px rgba(0,0,0,.24);color:#172b43}
+.promo-track{position:relative;min-height:365px}.promo-slide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:30px 34px 50px;opacity:0;visibility:hidden;transform:translateX(14px);transition:opacity .55s ease,transform .55s ease,visibility .55s;background:linear-gradient(135deg,#f9fbff,#eaf2ff)}
+.promo-slide.is-active{opacity:1;visibility:visible;transform:translateX(0)}
+.promo-kicker{display:inline-flex;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(23,43,67,.12);font-size:.78rem;font-weight:800;color:#1b4167}
+.promo-slide h2{font-size:clamp(1.45rem,2.4vw,2.1rem);line-height:1.2;margin:12px 0 7px;color:#122c49}.promo-slide p{max-width:390px;color:#53677c;margin:0;font-size:.95rem}.promo-foot{margin-top:18px;color:#147342;font-weight:800;font-size:.84rem}
+.promo-art{position:absolute;right:30px;top:52px;width:180px;height:170px;display:grid;place-items:center}
+.promo-card-shape{display:grid;place-items:center;width:112px;height:148px;border-radius:16px;background:linear-gradient(145deg,#0c2345,#1769a8 55%,#f7c84b);border:5px solid #f8d36b;box-shadow:0 15px 25px rgba(16,43,74,.25);color:#fff;text-align:center;font-weight:900;font-size:1.2rem;letter-spacing:1px;transform:rotate(9deg)}
+.promo-spark{position:absolute;right:4px;top:8px;color:#e5a900;font-size:3.5rem}.promo-digital{background:linear-gradient(135deg,#e9fbf1,#d9f1e8)}.promo-symbol{font-size:8rem;line-height:1;color:#16a765;text-shadow:8px 12px 0 rgba(20,112,75,.12)}.promo-orbit{position:absolute;right:0;top:5px;color:#f1b832;font-size:3rem}
+.promo-booking{background:linear-gradient(135deg,#fff6e7,#ffebcb)}.promo-calendar{font-size:7rem;filter:drop-shadow(0 14px 12px rgba(45,54,72,.15))}.promo-check{position:absolute;right:2px;bottom:12px;background:#20b56a;color:#fff;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;font-size:1.8rem;font-weight:900}
+.promo-controls{position:absolute;left:30px;right:30px;bottom:18px;display:flex;align-items:center;justify-content:space-between;z-index:2}.promo-dots{display:flex;gap:7px}.promo-dot{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:#9aa9b8;cursor:pointer;transition:width .2s,background .2s}.promo-dot.active{width:24px;background:#1c9a61}.promo-caption{font-size:.74rem;color:#687b8e;font-weight:700}
+@media(max-width:1150px){.hero-grid.hero-redesign{grid-template-columns:1fr 1fr;gap:22px}.promo-slider,.promo-track{min-height:340px}.promo-art{right:12px;transform:scale(.85);transform-origin:top right}}
+@media(max-width:760px){.hero{padding:24px 0 28px}.hero-grid.hero-redesign{grid-template-columns:1fr;gap:22px}.brand-mini{margin-bottom:18px}.promo-slider,.promo-track{min-height:300px}.promo-slide{padding:24px 22px 48px}.promo-art{right:12px;top:42px;transform:scale(.72);transform-origin:top right}.promo-slide h2{max-width:62%;font-size:1.45rem}.promo-slide p{max-width:62%;font-size:.86rem}.promo-controls{left:22px;right:22px;bottom:15px}.brand-contact{gap:8px 14px}.hero-copy .hero-btns .btn{width:auto}}
+@media(max-width:420px){.brand-mini img{width:56px;height:56px;flex-basis:56px}.brand-mini h3{font-size:.9rem}.brand-mini p{font-size:.7rem}.promo-art{right:-2px;transform:scale(.62);transform-origin:top right}.promo-slide h2,.promo-slide p{max-width:65%}.promo-slider,.promo-track{min-height:285px}}
+@media(prefers-reduced-motion:reduce){.promo-slide{transition:none}}
+
 </style>
 </head>
 <body>
@@ -145,21 +169,27 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 </nav></div></header>
 <main>
 <section class="page active" id="page-home">
-<div class="hero"><div class="container hero-grid"><div>
+<div class="hero"><div class="container hero-grid hero-redesign">
+<div class="hero-copy">
+<div class="brand-mini">
+<img src="logo.png?v=2" alt="શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ લોગો">
+<div><h3>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ</h3><p>CSC / Digital Seva Centre • Kosamadi, Ankleshwar</p><span class="brand-rating">★★★★★ ભરોસાપાત્ર અને ઝડપી સેવા</span></div>
+</div>
 <div class="badge"><span class="dot"></span> PVC કાર્ડ પ્રિન્ટિંગ • All India Courier</div>
 <h1>તમારું PVC કાર્ડ <span>ઘરબેઠાં મેળવો</span></h1>
-<p class="sub">પાનકાર્ડ, આધારકાર્ડ, આયુષ્માન કાર્ડ, ઈ-નિર્માણ, PF, ચૂંટણી કાર્ડ — તમારી જરૂરિયાત જણાવો, PDF અથવા ફોટો WhatsApp પર મોકલો અને ઓર્ડર નોંધાવો.</p>
-<div class="hero-btns"><button type="button" class="btn btn-primary" data-book-service="">📅 એપોઇન્ટમેન્ટ</button><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20PVC%20%E0%AA%95%E0%AA%BE%E0%AA%B0%E0%AB%8D%E0%AA%A1%20%E0%AA%AE%E0%AA%BE%E0%AA%9F%E0%AB%87%20%E0%AA%AE%E0%AA%BE%E0%AA%B9%E0%AA%BF%E0%AA%A4%E0%AB%80%20%E0%AA%85%E0%AA%A8%E0%AB%87%20%E0%AA%AC%E0%AB%81%E0%AA%95%E0%AA%BF%E0%AA%82%E0%AA%97%20%E0%AA%95%E0%AA%B0%E0%AA%BE%E0%AA%B5%E0%AA%B5%E0%AB%81%E0%AA%82%20%E0%AA%9B%E0%AB%87.">WhatsApp પર પૂછપરછ કરો</a><a href="https://wa.me/918511566026" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp કરો</a><a href="#" class="btn btn-outline" data-nav="services">બધી સર્વિસો જુઓ →</a></div>
-<div class="hero-stats"><div><strong>ઘણી સેવાઓ</strong><span>એક જ સ્થળે</span></div><div><strong>WhatsApp</strong><span>સરળ પૂછપરછ</span></div></div></div>
+<p class="sub">પાનકાર્ડ, આધારકાર્ડ, આયુષ્માન કાર્ડ, ઈ-નિર્માણ, PF અને બીજી ડિજિટલ સેવાઓ — સરળ બુકિંગ અને વિશ્વસનીય સહાય.</p>
+<div class="hero-btns"><button type="button" class="btn btn-primary" data-book-service="">📅 એપોઇન્ટમેન્ટ</button><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20%E0%AA%B8%E0%AA%B0%E0%AB%8D%E0%AA%B5%E0%AA%BF%E0%AA%B8%20%E0%AA%B5%E0%AA%BF%E0%AA%B6%E0%AB%87%20%E0%AA%AE%E0%AA%BE%E0%AA%B9%E0%AA%BF%E0%AA%A4%E0%AB%80%20%E0%AA%9C%E0%AB%8B%E0%AA%88%E0%AA%8F%20%E0%AA%9B%E0%AB%87.">WhatsApp સહાય</a><a href="#" class="btn btn-outline" data-nav="services">બધી સર્વિસો જુઓ →</a></div>
+<div class="brand-contact"><a href="tel:+918511566026">📞 85115 66026</a><span>✉️ khushidigitalseva11@gmail.com</span></div>
 </div>
-<div class="profile-card">
-<img src="logo.png?v=2" alt="શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ" class="profile-card-img">
-<h3>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ</h3><p class="role">CSC ／ Digital Seva Centre, Kosamadi, Ankleshwar</p>
-<div class="rating">★★★★★ ભરોસાપાત્ર અને ઝડપી સેવા</div>
-<div class="profile-links"><a class="call-btn" href="tel:+918511566026">📞 Call કરો</a><a class="whatsapp-btn" href="https://wa.me/918511566026" target="_blank" rel="noopener">💬 WhatsApp</a></div>
-<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20PVC%20%E0%AA%95%E0%AA%BE%E0%AA%B0%E0%AB%8D%E0%AA%A1%20%E0%AA%AE%E0%AA%BE%E0%AA%9F%E0%AB%87%20%E0%AA%AE%E0%AA%BE%E0%AA%B9%E0%AA%BF%E0%AA%A4%E0%AB%80%20%E0%AA%85%E0%AA%A8%E0%AB%87%20%E0%AA%AC%E0%AB%81%E0%AA%95%E0%AA%BF%E0%AA%82%E0%AA%97%20%E0%AA%95%E0%AA%B0%E0%AA%BE%E0%AA%B5%E0%AA%B5%E0%AB%81%E0%AA%82%20%E0%AA%9B%E0%AB%87.">WhatsApp પર પૂછપરછ કરો</a>
-<div class="mail-line">✉️ <a href="mailto:khushidigitalseva11@gmail.com">khushidigitalseva11@gmail.com</a></div>
-</div></div></div>
+<div class="promo-slider" aria-label="સર્વિસ અને માર્કેટિંગ પ્રમોશન">
+<div class="promo-track">
+<article class="promo-slide promo-pvc is-active" aria-hidden="false"><span class="promo-kicker">ઘરબેઠાં સુવિધા</span><div class="promo-art" aria-hidden="true"><span class="promo-card-shape">PVC<br> CARD</span><span class="promo-spark">✦</span></div><h2>PVC કાર્ડ પ્રિન્ટિંગ</h2><p>તમારા જરૂરી કાર્ડ હવે સુંદર અને ટકાઉ PVCમાં.</p><span class="promo-foot">All India Courier ઉપલબ્ધ</span></article>
+<article class="promo-slide promo-digital" aria-hidden="true"><span class="promo-kicker">ડિજિટલ સેવાઓ</span><div class="promo-art" aria-hidden="true"><span class="promo-symbol">✦</span><span class="promo-orbit">●</span></div><h2>સરકારી અને ડિજિટલ સેવાઓ</h2><p>PAN • આધાર • આયુષ્માન • PF • ઈ-શ્રમ અને વધુ.</p><span class="promo-foot">એક જ સ્થળે અનેક સેવાઓ</span></article>
+<article class="promo-slide promo-booking" aria-hidden="true"><span class="promo-kicker">સરળ પ્રક્રિયા</span><div class="promo-art" aria-hidden="true"><span class="promo-calendar">📅</span><span class="promo-check">✓</span></div><h2>ઓનલાઈન એપોઇન્ટમેન્ટ</h2><p>વેબસાઇટ પર તારીખ અને સમય પસંદ કરીને બુકિંગ કરો.</p><span class="promo-foot">બુકિંગ પછી WhatsApp પર સંપર્ક</span></article>
+</div>
+<div class="promo-controls"><div class="promo-dots" role="group" aria-label="પ્રમોશન પસંદ કરો"><button type="button" class="promo-dot active" aria-label="પ્રમોશન 1" aria-pressed="true"></button><button type="button" class="promo-dot" aria-label="પ્રમોશન 2" aria-pressed="false"></button><button type="button" class="promo-dot" aria-label="પ્રમોશન 3" aria-pressed="false"></button></div><span class="promo-caption">અમારી સેવાઓ • એક જ સ્થળે</span></div>
+</div>
+</div></div>
 
 <div class="container" style="padding-top:52px">
 <div class="section-head"><span class="tag">PVC કાર્ડ પ્રિન્ટિંગ</span><h2>કયું કાર્ડ પ્રિન્ટ કરવું છે? Tick કરો</h2><p>નીચેના બધા PVC કાર્ડ ચાર્જ માટે WhatsApp પર પૂછો પ્રિન્ટ થાય છે. ઓર્ડર ફોર્મમાં કાર્ડ પસંદ કરીને સંખ્યા લખો — ઓર્ડર મળ્યા પછી ચાર્જ અને આગળની પ્રક્રિયાની વિગતો માટે સંપર્ક કરીશું.</p></div>
@@ -653,5 +683,28 @@ document.getElementById("enquiryForm")?.addEventListener("submit",e=>{e.preventD
 })();
 </script>
 <script type="module" src="sentry-init.js"></script>
+
+<script>
+(function(){
+ const slider=document.querySelector('.promo-slider');
+ if(!slider)return;
+ const slides=[...slider.querySelectorAll('.promo-slide')];
+ const dots=[...slider.querySelectorAll('.promo-dot')];
+ let active=0,timer=null;
+ function show(index){
+  active=(index+slides.length)%slides.length;
+  slides.forEach((slide,i)=>{const on=i===active;slide.classList.toggle('is-active',on);slide.setAttribute('aria-hidden',String(!on));});
+  dots.forEach((dot,i)=>{const on=i===active;dot.classList.toggle('active',on);dot.setAttribute('aria-pressed',String(on));});
+ }
+ function restart(){if(timer)clearInterval(timer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(active+1),5000);}
+ dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);restart();}));
+ slider.addEventListener('mouseenter',()=>{if(timer)clearInterval(timer);});
+ slider.addEventListener('mouseleave',restart);
+ slider.addEventListener('focusin',()=>{if(timer)clearInterval(timer);});
+ slider.addEventListener('focusout',restart);
+ show(0);restart();
+})();
+</script>
+
 </body>
 </html>
