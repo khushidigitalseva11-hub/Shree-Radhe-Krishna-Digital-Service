@@ -294,19 +294,20 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
   <div class="svc-top"><div class="svc-icon" id="svcSelectedIcon">📋</div><div style="min-width:0"><div class="svc-name" id="svcSelectedName">સર્વિસ પસંદ કરો</div><div class="svc-en" id="svcSelectedEn">Service selection</div></div></div>
 </div>
 <label class="svc-picker-label" for="svcServiceSelect">બીજી સર્વિસ પસંદ કરવી હોય તો અહીંથી બદલો</label>
-<select id="svcServiceSelect" class="svc-picker" required><option value="">-- સર્વિસ પસંદ કરો --</option></select><div class="order-section pvc-booking-options" id="pvcBookingOptions" hidden><h4>🪪 PVC કાર્ડની વિગતો</h4><label class="svc-picker-label" for="svcPvcCardSelect">કયું PVC કાર્ડ બનાવવું છે? *</label><select id="svcPvcCardSelect" class="svc-picker"><option value="">-- કાર્ડ પસંદ કરો --</option></select><label class="svc-picker-label" for="svcPvcSoftCopy">તમારી પાસે PDF / સોફ્ટ કોપી છે? *</label><select id="svcPvcSoftCopy" class="svc-picker"><option value="">-- વિકલ્પ પસંદ કરો --</option><option value="yes">હા, મારી પાસે PDF / સોફ્ટ કોપી છે</option><option value="no">ના, PDF ડાઉનલોડ કરવામાં મદદ જોઈએ છે</option></select><p class="hint" style="margin-top:8px">PDF ડાઉનલોડ માટેનો ચાર્જ અને આગળની પ્રક્રિયા બુકિંગ પછી WhatsApp પર કન્ફર્મ થશે.</p></div>
+<select id="svcServiceSelect" class="svc-picker" required><option value="">-- સર્વિસ પસંદ કરો --</option></select>
 </div>
 
-<div class="order-section"><h4>2️⃣ જરૂરી ડોક્યુમેન્ટ્સ — Tick કરેલા સર્વિસ મુજબ</h4><p class="hint">નીચે Tick કરેલી સર્વિસ માટે જરૂરી ડોક્યુમેન્ટ્સ બતાવવામાં આવ્યા છે. WhatsApp પર આ જ ડોક્યુમેન્ટ્સ મોકલવા પડશે.</p><div class="svc-docs" id="svcDocsBox"></div></div>
-<div class="order-section"><h4>3️⃣ ડોક્યુમેન્ટ્સની સ્થિતિ</h4>
+<div class="order-section" id="generalDocsSection"><h4>જરૂરી ડોક્યુમેન્ટ્સ</h4><p class="hint">પસંદ કરેલી સર્વિસ માટે જરૂરી ડોક્યુમેન્ટ્સ અહીં દેખાશે.</p><div class="svc-docs" id="svcDocsBox"></div></div>
+<div class="order-section" id="generalDocsStatusSection"><h4>ડોક્યુમેન્ટ્સની સ્થિતિ</h4>
 <label class="svc-picker-label" for="svcDocsStatus">તમારા ડોક્યુમેન્ટ્સ તૈયાર છે?</label>
-<select id="svcDocsStatus" class="svc-picker" required>
+<select id="svcDocsStatus" class="svc-picker">
 <option value="">-- સ્થિતિ પસંદ કરો --</option>
-<option value="ready">હા, બધા ડોક્યુમેન્ટ્સ તૈયાર છે — WhatsApp પર મોકલીશ</option>
+<option value="ready">હા, જરૂરી ડોક્યુમેન્ટ્સ તૈયાર છે — અપલોડ કરીશ / WhatsApp પર મોકલીશ</option>
 <option value="help">ના, ડોક્યુમેન્ટ્સ / માહિતી માટે મદદ જોઈએ છે</option>
 </select>
-<p class="hint" style="margin-top:8px">ડોક્યુમેન્ટ્સની સ્પષ્ટ PDF અથવા ફોટો WhatsApp પર મોકલી શકશો.</p></div>
-<div class="order-section"><h4>4️⃣ બુકિંગની તારીખ અને સમય પસંદ કરો 📅</h4>
+<p class="hint" style="margin-top:8px">આ વિકલ્પ સામાન્ય સરકારી અને ડિજિટલ સેવાઓ માટે છે.</p></div>
+<div class="order-section pvc-booking-options" id="pvcBookingOptions" hidden><h4>🪪 PVC કાર્ડ માટે અલગ વિગતો</h4><label class="svc-picker-label" for="svcPvcCardSelect">કયું PVC કાર્ડ બનાવવું છે? *</label><select id="svcPvcCardSelect" class="svc-picker"><option value="">-- કાર્ડ પસંદ કરો --</option></select><label class="svc-picker-label" for="svcPvcSoftCopy">તમારી પાસે આ કાર્ડની PDF / સોફ્ટ કોપી છે? *</label><select id="svcPvcSoftCopy" class="svc-picker"><option value="">-- વિકલ્પ પસંદ કરો --</option><option value="yes">હા, મારી પાસે PDF / સોફ્ટ કોપી છે — અપલોડ કરીશ</option><option value="no">ના, PDF ડાઉનલોડ / પ્રિન્ટ માટે મદદ જોઈએ છે</option></select><p class="hint" style="margin-top:8px">PDF ન હોય તો ડાઉનલોડમાં મદદ અને તેના ચાર્જની માહિતી બુકિંગ પછી WhatsApp પર મળશે. PVC બુકિંગમાં સામાન્ય ડોક્યુમેન્ટ્સની સ્થિતિ પૂછવામાં આવતી નથી.</p></div>
+<div class="order-section"><h4>બુકિંગની તારીખ અને સમય પસંદ કરો 📅</h4>
 <p class="hint">ઓનલાઈન બુકિંગનો સમય સવારે 10:00 થી રાત્રે 9:00 સુધી છે. ઉપલબ્ધ એપોઇન્ટમેન્ટ સમય બપોરે 12:00 થી રાત્રે 9:00 સુધી પસંદ કરી શકશો.</p>
 <div class="form-row">
   <div><label for="svcBookingDate">બુકિંગની તારીખ *</label><input id="svcBookingDate" type="date" required></div>
@@ -314,7 +315,7 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 </div>
 <div class="svc-booking-note">🕙 ઓનલાઈન બુકિંગ કલાકો: સવારે 10:00 થી રાત્રે 9:00<br>🕛 એપોઇન્ટમેન્ટ સ્લોટ: બપોરે 12:00 થી રાત્રે 9:00</div>
 </div>
-<div class="order-section"><h4>5️⃣ તમારી વિગત 📍</h4>
+<div class="order-section"><h4>તમારી વિગત 📍</h4>
 <div class="form-row"><div><label>તમારું નામ *</label><input id="sName" type="text" placeholder="પૂરું નામ લખો"></div><div><label>મોબાઈલ નંબર (WhatsApp વાળો) *</label><input id="sPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 અંકનો નંબર"></div></div>
 <label>ગામ ／ શહેર (Optional)</label><input id="sGram" type="text" placeholder="દા.ત. કોસમાડી, અંકલેશ્વર">
 <label>વિગત (Optional)</label><textarea id="sMessage" rows="3" placeholder="દા.ત. નવું પાનકાર્ડ બનાવવું છે, ફોટો તૈયાર છે..."></textarea>
@@ -372,9 +373,14 @@ function selectedServices(){
 }
 
 function renderSelectedService(){
-  const pvcBox=document.getElementById("pvcBookingOptions");
-  if(pvcBox){const isPvc=selectedServices()[0]?.name==="PVC કાર્ડ પ્રિન્ટિંગ";pvcBox.hidden=!isPvc;document.getElementById("svcPvcCardSelect").required=!!isPvc;document.getElementById("svcPvcSoftCopy").required=!!isPvc;}
   const items=selectedServices();
+  const isPvc=items[0]?.name==="PVC કાર્ડ પ્રિન્ટિંગ";
+  const pvcBox=document.getElementById("pvcBookingOptions");
+  const generalDocs=document.getElementById("generalDocsSection");
+  const generalStatus=document.getElementById("generalDocsStatusSection");
+  if(pvcBox){pvcBox.hidden=!isPvc;document.getElementById("svcPvcCardSelect").required=!!isPvc;document.getElementById("svcPvcSoftCopy").required=!!isPvc;}
+  if(generalDocs)generalDocs.hidden=!!isPvc;
+  if(generalStatus)generalStatus.hidden=!!isPvc;
   const icon=document.getElementById('svcSelectedIcon');
   const name=document.getElementById('svcSelectedName');
   const en=document.getElementById('svcSelectedEn');
@@ -391,6 +397,9 @@ function renderSelectedService(){
 function renderSvcSummary(){
   const items=selectedServices();
   const docsStatus=document.getElementById('svcDocsStatus')?.value||"";
+  const isPvc=items[0]?.name==="PVC કાર્ડ પ્રિન્ટિંગ";
+  const pvcCard=document.getElementById("svcPvcCardSelect")?.value||"";
+  const pvcSoftCopy=document.getElementById("svcPvcSoftCopy")?.value||"";
   const itemText=items.length?esc(items[0].name):"સર્વિસ પસંદ કરવાનું બાકી છે";
   const docsText=docsStatus==="ready"?"તૈયાર છે":docsStatus==="help"?"મદદ જોઈએ છે":"પસંદ કરવાનું બાકી";
   const dateValue=document.getElementById('svcBookingDate')?.value||"પસંદ કરેલી નથી";
@@ -400,7 +409,7 @@ function renderSvcSummary(){
     +'<div class="summary-row"><span>પસંદ કરેલી સર્વિસ</span><b>'+itemText+'</b></div>'
     +'<div class="summary-row"><span>તારીખ</span><b>'+esc(dateValue)+'</b></div>'
     +'<div class="summary-row"><span>સમય</span><b>'+esc(timeValue)+'</b></div>'
-    +'<div class="summary-row"><span>ડોક્યુમેન્ટ્સ</span><b>'+docsText+'</b></div>'
+    +(isPvc?'<div class="summary-row"><span>PVC કાર્ડ</span><b>'+esc(pvcCard||"પસંદ કરવાનું બાકી")+'</b></div><div class="summary-row"><span>PDF / સોફ્ટ કોપી</span><b>'+(pvcSoftCopy==="yes"?"ગ્રાહક પાસે છે":pvcSoftCopy==="no"?"ડાઉનલોડમાં મદદ જોઈએ":"પસંદ કરવાનું બાકી")+'</b></div>':'<div class="summary-row"><span>ડોક્યુમેન્ટ્સની સ્થિતિ</span><b>'+docsText+'</b></div>')
 ;
 }
 
@@ -422,7 +431,7 @@ function hideSvcErr(){svcError.style.display="none"}
 svcServiceSelect.addEventListener('change',()=>{
   hideSvcErr();renderSelectedService();renderSvcSummary();renderSvcDocs();
 });
-['svcDocsStatus'].forEach(id=>{
+['svcDocsStatus','svcPvcCardSelect','svcPvcSoftCopy'].forEach(id=>{
   document.getElementById(id).addEventListener('change',()=>{hideSvcErr();renderSvcSummary();});
 });
 
@@ -516,7 +525,12 @@ function makeServiceText(o){
   lines.push("📅 બુકિંગની તારીખ: "+o.bookingDate);
   lines.push("🕒 બુકિંગનો સમય: "+formatSlot(o.bookingTime));
   if(o.bookingReference)lines.push("બુકિંગ રેફરન્સ: "+o.bookingReference);
-  lines.push("","📄 ડોક્યુમેન્ટ્સ: "+(o.docsStatus==="ready"?"તૈયાર છે — WhatsApp પર મોકલીશ":"ડોક્યુમેન્ટ્સ / માહિતી માટે મદદ જોઈએ છે"));
+  if(o.item.name==="PVC કાર્ડ પ્રિન્ટિંગ"){
+    lines.push("","🪪 PVC કાર્ડ: "+(o.pvcCard||"પસંદ નથી"));
+    lines.push("📁 PDF / સોફ્ટ કોપી: "+(o.pvcSoftCopy==="yes"?"ગ્રાહક પાસે છે — અપલોડ કરશે":"ગ્રાહક પાસે નથી — ડાઉનલોડ / પ્રિન્ટ મદદ જોઈએ છે"));
+  }else{
+    lines.push("","📄 ડોક્યુમેન્ટ્સ: "+(o.docsStatus==="ready"?"તૈયાર છે — અપલોડ / WhatsApp પર મોકલશે":"તૈયાર નથી — માર્ગદર્શન જોઈએ છે"));
+  }
   if(o.message)lines.push("","📝 વિગત: "+o.message);
   lines.push("——————————————","ચાર્જ અને પેમેન્ટની વિગતો WhatsApp પર કન્ફર્મ થશે. આભાર 🙏");
   return lines.join("\n");
@@ -573,13 +587,13 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
       showSvcErr("પસંદ કરેલો સમય પસાર થઈ ગયો છે. બીજો સમય પસંદ કરો.");refreshAppointmentSlots();svcBookingTime.focus();return;
     }
   }
-  const docsStatus=document.getElementById('svcDocsStatus').value;
   const isPvc=items[0].name==="PVC કાર્ડ પ્રિન્ટિંગ";
+  const docsStatus=isPvc?"":document.getElementById('svcDocsStatus').value;
   const pvcCard=isPvc?document.getElementById("svcPvcCardSelect").value:"";
   const pvcSoftCopy=isPvc?document.getElementById("svcPvcSoftCopy").value:"";
   if(isPvc&&!pvcCard){showSvcErr("કૃપા કરીને PVC કાર્ડનો પ્રકાર પસંદ કરો.");document.getElementById("svcPvcCardSelect").focus();return;}
   if(isPvc&&!pvcSoftCopy){showSvcErr("કૃપા કરીને PDF / સોફ્ટ કોપીની સ્થિતિ પસંદ કરો.");document.getElementById("svcPvcSoftCopy").focus();return;}
-  if(!docsStatus){showSvcErr("કૃપા કરીને ડોક્યુમેન્ટ્સની સ્થિતિ પસંદ કરો.");document.getElementById('svcDocsStatus').focus();return;}
+  if(!isPvc&&!docsStatus){showSvcErr("કૃપા કરીને ડોક્યુમેન્ટ્સની સ્થિતિ પસંદ કરો.");document.getElementById('svcDocsStatus').focus();return;}
   const name=document.getElementById('sName').value.trim();
   if(name.length<2){showSvcErr("કૃપા કરીને તમારું પૂરું નામ લખો.");document.getElementById('sName').focus();return;}
   const phone=document.getElementById('sPhone').value.replace(/[^0-9]/g,"");
@@ -600,7 +614,7 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
       'Website booking',
       'Service: '+items[0].name,
       'Village/City: '+document.getElementById('sGram').value.trim(),
-      'Documents: '+docsStatus,
+      'Documents: '+(isPvc?'Not applicable - separate PVC soft-copy flow':docsStatus),
       isPvc?'PVC card: '+pvcCard:'',
       isPvc?'PDF soft copy: '+(pvcSoftCopy==='yes'?'Customer has file':'Download assistance required'):'',
       'Customer note: '+document.getElementById('sMessage').value.trim()
@@ -628,16 +642,23 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
   const text=makeServiceText(o);
   const sv=document.getElementById('serviceSuccessView'),fv=document.getElementById('serviceFormView');
   fv.style.display="none";sv.style.display="block";
+  const isPvcBooking=o.item.name==="PVC કાર્ડ પ્રિન્ટિંગ";
+  const successNextStep=isPvcBooking
+    ?(o.pvcSoftCopy==="yes"?"📁 તમારી PDF / સોફ્ટ કોપી અહીં અપલોડ કરો.":"📁 તમારી પાસે PDF નથી — ડાઉનલોડ / પ્રિન્ટ માટેની મદદ અને ચાર્જ અમારી ટીમ WhatsApp પર કન્ફર્મ કરશે.")
+    :(o.docsStatus==="ready"?"📲 તમારા તૈયાર ડોક્યુમેન્ટ્સ અહીં અપલોડ કરો અથવા WhatsApp પર મોકલો.":"ℹ️ ડોક્યુમેન્ટ્સ અંગે મદદ જોઈએ છે તે નોંધાયું છે. અમારી ટીમ WhatsApp પર માર્ગદર્શન આપશે.");
+  const uploadPanel=(!isPvcBooking||o.pvcSoftCopy==="yes")
+    ?'<div class="panel" style="margin:16px 0;border:1px solid #bfdbfe"><h3>'+(isPvcBooking?'📁 PDF / સોફ્ટ કોપી અપલોડ કરો':'📄 જરૂરી ડોક્યુમેન્ટ્સ અપલોડ કરો')+'</h3><p class="hint">PDF, JPG, PNG, WEBP અથવા HEIC. દરેક ફાઇલ વધુમાં વધુ 10 MB. એક વખતમાં 8 ફાઇલ સુધી.</p><label for="svcCustomerDocs">ફાઇલ પસંદ કરો</label><input id="svcCustomerDocs" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/jpeg,image/png,image/webp,image/heic"><button type="button" class="btn btn-green" id="svcUploadDocs" style="margin-top:12px">📤 અપલોડ કરો</button><p id="svcUploadStatus" class="hint" role="status" style="margin-top:10px"></p></div>'
+    :"";
   sv.innerHTML='<div class="success-head"><div class="big-check">✓</div><h2 style="color:var(--primary)">બુકિંગ સફળતાપૂર્વક નોંધાયું, '+esc(name.split(" ")[0])+'!</h2><p style="color:var(--muted)">તમારું બુકિંગ વેબસાઇટ પર નોંધાઈ ગયું છે. પસંદ કરેલી તારીખ પહેલાં અમારી ટીમ WhatsApp પર ચાર્જ અને આગળની પ્રક્રિયા કન્ફર્મ કરશે.</p></div>'
     +'<div class="success-msg">🧾 બુકિંગ રેફરન્સ: <b>'+esc(o.bookingReference)+'</b><br>📋 <b>'+esc(o.item.name)+'</b><br>'
-    +'📅 તારીખ: '+esc(o.bookingDate)+'<br>🕒 સમય: '+esc(formatSlot(o.bookingTime))+'<br>'
-    +(o.docsStatus==="ready"?'📲 તમારા ડોક્યુમેન્ટ્સ WhatsApp પર મોકલો.':'ℹ️ ડોક્યુમેન્ટ્સ માટે અમારી ટીમ તમને માર્ગદર્શન આપશે.')+'<br>'
+    +'📅 તારીખ: '+esc(o.bookingDate)+'<br>🕒 સમય: '+esc(formatSlot(o.bookingTime))+'<br>'+successNextStep+'<br>'
     +'📞 ચાર્જ અને પેમેન્ટની વિગતો WhatsApp પર કન્ફર્મ થશે.</div>'
-    +'<div class="panel" style="margin:16px 0;border:1px solid #bfdbfe"><h3>📄 જરૂરી ડોક્યુમેન્ટ્સ અહીં અપલોડ કરો</h3><p class="hint">PDF, JPG, PNG, WEBP અથવા HEIC. દરેક ફાઇલ વધુમાં વધુ 10 MB. એક વખતમાં 8 ફાઇલ સુધી.</p><label for="svcCustomerDocs">ડોક્યુમેન્ટ પસંદ કરો</label><input id="svcCustomerDocs" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/jpeg,image/png,image/webp,image/heic"><button type="button" class="btn btn-green" id="svcUploadDocs" style="margin-top:12px">📤 ડોક્યુમેન્ટ અપલોડ કરો</button><p id="svcUploadStatus" class="hint" role="status" style="margin-top:10px"></p></div>'
+    +uploadPanel
     +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(text)+'">💬 WhatsApp પર બુકિંગ મોકલો</a><button type="button" class="btn btn-outline" id="svcSuccClose" style="border-color:var(--primary);color:var(--primary)">બંધ કરો</button></div>'
     +'<p style="color:var(--muted);font-size:.88rem;margin-top:14px;text-align:center">📞 સીધો કોલ: <a href="tel:+918511566026" style="color:var(--primary);font-weight:800">8511566026</a></p>';
   serviceModal.scrollTop=0;
-  document.getElementById('svcUploadDocs').addEventListener('click',()=>uploadCustomerBookingDocuments(hold,document.getElementById('svcCustomerDocs'),document.getElementById('svcUploadDocs'),document.getElementById('svcUploadStatus')));
+  const uploadButton=document.getElementById('svcUploadDocs');
+  if(uploadButton)uploadButton.addEventListener('click',()=>uploadCustomerBookingDocuments(hold,document.getElementById('svcCustomerDocs'),uploadButton,document.getElementById('svcUploadStatus')));
   document.getElementById('svcSuccClose').addEventListener('click',closeService);
 });
 
