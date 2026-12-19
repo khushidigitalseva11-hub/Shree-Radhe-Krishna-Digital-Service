@@ -55,6 +55,10 @@ if(!admin.includes("admin_mark_booking_completed")||!admin.includes("formatAdmin
 if(!admin.includes('id="exportMonth"')||!admin.includes("exportMonthBtn")||!admin.includes("exportAllBtn"))fail("Monthly / all-time Excel export controls missing");
 if(!admin.includes("function zipXlsx")||!admin.includes("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")||!admin.includes("formatAdminTime(b.booking_time)"))fail("Excel workbook export or AM/PM formatting missing");
 
+const serviceAdmin=fs.readFileSync(path.join(root,"admin/services.html"),"utf8");
+if(!serviceAdmin.includes('id="logoFile"')||!serviceAdmin.includes("service-logos")||!serviceAdmin.includes("logo_path"))fail("Admin service logo upload feature missing");
+if(!serviceAdmin.includes("MAX_LOGO_BYTES")||!serviceAdmin.includes("createObjectURL"))fail("Service logo size validation or preview missing");
+if(!html.includes("logo_path")||!html.includes("service-logos")||!html.includes("s.logoUrl"))fail("Homepage service cards do not render uploaded logos");
 const promotions=fs.readFileSync(path.join(root,"admin/promotions.html"),"utf8");
 if(!promotions.includes("marketing_promotions")||!promotions.includes("site-promotions")||!promotions.includes("video/mp4"))fail("Admin photo/video promotion manager incomplete");
 if(!html.includes("marketing_promotions")||!html.includes("loadCampaignSlides"))fail("Homepage marketing promotion carousel missing");
