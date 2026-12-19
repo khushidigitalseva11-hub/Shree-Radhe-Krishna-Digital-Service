@@ -519,8 +519,6 @@ document.addEventListener('keydown',e=>{if(e.key==="Escape"&&serviceModal.classL
 function makeServiceText(o){
   const lines=["🙏 નમસ્કાર, શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ","📋 સર્વિસ બુકિંગ વિનંતી","——————————————","નામ: "+o.name,"મોબાઈલ (WhatsApp): "+o.phone];
   if(o.gram)lines.push("ગામ ／ શહેર: "+o.gram);
-  if(o.pvcCard)lines.push("PVC કાર્ડ પ્રકાર: "+o.pvcCard);
-  if(o.pvcSoftCopy)lines.push("PDF / સોફ્ટ કોપી: "+(o.pvcSoftCopy==="yes"?"ગ્રાહક પાસે તૈયાર છે":"ડાઉનલોડમાં મદદ જોઈએ છે"));
   lines.push("","પસંદ કરેલી સર્વિસ: "+o.item.name);
   lines.push("📅 બુકિંગની તારીખ: "+o.bookingDate);
   lines.push("🕒 બુકિંગનો સમય: "+formatSlot(o.bookingTime));
