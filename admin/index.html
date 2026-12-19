@@ -168,7 +168,7 @@ function makeExcelFile(bookings,filename){
 }
 async function exportBookings(mode){
  const month=$('exportMonth').value;
- if(mode==='month'&&!/^\\d{4}-\\d{2}$/.test(month)){alert('કૃપા કરીને મહિનો પસંદ કરો.');return;}
+ if(mode==='month'&&!/^\d{4}-\d{2}$/.test(month)){alert('કૃપા કરીને મહિનો પસંદ કરો.');return;}
  const button=mode==='month' ? $('exportMonthBtn') : $('exportAllBtn');
  const oldText=button.textContent;button.disabled=true;button.textContent='તૈયાર થઈ રહ્યું છે...';
  $('exportMsg').textContent='તાજા બુકિંગ લોડ થઈ રહ્યા છે...';
