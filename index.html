@@ -33,7 +33,7 @@ header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);box-s
 .logo-text{min-width:0;line-height:1.22}.logo-text strong{display:block;font-size:clamp(1.02rem,2vw,1.24rem);line-height:1.22;color:var(--primary);font-weight:900;letter-spacing:.015em}.logo-text span{display:block;font-size:.84rem;color:var(--muted);letter-spacing:.075em;text-transform:uppercase;font-weight:800;line-height:1.3;margin-top:3px}
 nav{display:flex;align-items:center;gap:2px;flex-wrap:wrap;justify-content:flex-end}nav a{padding:9px 11px;border-radius:999px;font-weight:700;font-size:.9rem;color:var(--primary);white-space:nowrap}
 img{max-width:100%}:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
-nav a:hover,nav a.active{background:var(--primary);color:#fff}nav a.nav-cta{background:var(--green);color:#fff!important;margin-left:6px}
+nav a:hover,nav a.active{background:var(--primary);color:#fff}nav .nav-cta{background:var(--green);color:#fff!important;margin-left:6px;border:0;padding:9px 12px;border-radius:999px;font:inherit;font-weight:800;cursor:pointer}
 .hamburger{display:none;border:0;background:var(--primary);color:#fff;width:46px;height:46px;border-radius:12px;font-size:1.3rem;cursor:pointer;place-items:center}
 .hero{background:linear-gradient(130deg,var(--primary) 0%,var(--primary2) 60%,#7a3a08 135%);color:#fff;padding:60px 0 52px}
 .hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:42px;align-items:center}
@@ -124,7 +124,7 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 
 .svc-docs{background:#eef4fb;border:1.5px solid #bfdbfe;border-radius:16px;padding:16px 18px;margin-bottom:14px}.svc-docs h4{color:var(--primary);margin-bottom:8px}.svc-docs ul{list-style:none}.svc-docs li{font-size:.9rem;color:#334155;padding:3px 0 3px 20px;position:relative}.svc-docs li::before{content:"•";position:absolute;left:6px;color:var(--primary);font-weight:900}.svc-docs .dsvc{font-weight:800;color:var(--primary);margin-top:8px}.svc-docs .dsvc:first-child{margin-top:0}
 @media(max-width:1280px){nav a{padding:9px 10px;font-size:.88rem}.logo-text span{display:none}.logo{max-width:260px}}
-@media(max-width:1150px){.hero-grid,.split,.contact-grid{grid-template-columns:1fr}.hamburger{display:grid;place-items:center;order:2;margin-left:auto}nav{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:18px;box-shadow:0 20px 45px rgba(0,0,0,.2);padding:12px;display:none;flex-direction:column;align-items:stretch;z-index:1001}nav.open{display:flex}nav a{text-align:left;padding:13px 16px;font-size:1rem}nav a.nav-cta{margin-left:0;text-align:center}.logo-text span{display:block}.logo{max-width:none}}
+@media(max-width:1150px){.hero-grid,.split,.contact-grid{grid-template-columns:1fr}.hamburger{display:grid;place-items:center;order:2;margin-left:auto}nav{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:18px;box-shadow:0 20px 45px rgba(0,0,0,.2);padding:12px;display:none;flex-direction:column;align-items:stretch;z-index:1001}nav.open{display:flex}nav a{text-align:left;padding:13px 16px;font-size:1rem}nav .nav-cta{margin-left:0;text-align:center}.logo-text span{display:block}.logo{max-width:none}}
 @media(max-width:640px){.logo-img{width:60px;height:60px;flex-basis:60px}.logo-text strong{font-size:1rem}.logo-text span{font-size:.72rem}.hero{padding:40px 0 36px}.profile-card{padding:20px 16px}.topbar .container{justify-content:center;text-align:center}.hero-btns .btn{width:100%}.form-row,.pvc-list{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.cta,.pvc-banner{padding:28px 20px}.modal-body{padding:18px 16px 22px}}
 </style>
 </head>
@@ -140,7 +140,7 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 <a href="#home" data-nav="home" class="active">Home</a><a href="#featured" data-nav="featured">Featured</a><a href="#services" data-nav="services">Services</a><a href="#schemes" data-nav="schemes">CSC Schemes</a><a href="#digital-gujarat" data-nav="digital-gujarat">Digital Gujarat</a><a href="#online-forms" data-nav="online-forms">Online Forms</a><a href="#contact" data-nav="contact">Contact</a>
 <a href="https://www.instagram.com/digital.gujarat.radhe_krishna/" target="_blank" rel="noopener">📷 Instagram</a>
 <a href="admin/" class="admin-nav-link" style="background:#174a8b;color:#fff!important;border-radius:999px;padding:9px 12px;font-weight:800;margin-left:6px">🔐 Admin Login</a>
-<a href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20PVC%20%E0%AA%95%E0%AA%BE%E0%AA%B0%E0%AB%8D%E0%AA%A1%20%E0%AA%AE%E0%AA%BE%E0%AA%9F%E0%AB%87%20%E0%AA%AE%E0%AA%BE%E0%AA%B9%E0%AA%BF%E0%AA%A4%E0%AB%80%20%E0%AA%85%E0%AA%A8%E0%AB%87%20%E0%AA%AC%E0%AB%81%E0%AA%95%E0%AA%BF%E0%AA%82%E0%AA%97%20%E0%AA%95%E0%AA%B0%E0%AA%BE%E0%AA%B5%E0%AA%B5%E0%AB%81%E0%AA%82%20%E0%AA%9B%E0%AB%87." class="nav-cta" target="_blank" rel="noopener">WhatsApp પૂછપરછ</a>
+<button type="button" class="nav-cta" data-book-service="">એપોઇન્ટમેન્ટ બુક કરો</button>
 </nav></div></header>
 <main>
 <section class="page active" id="page-home">
@@ -148,7 +148,7 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 <div class="badge"><span class="dot"></span> PVC કાર્ડ પ્રિન્ટિંગ • All India Courier</div>
 <h1>તમારું PVC કાર્ડ <span>ઘરબેઠાં મેળવો</span></h1>
 <p class="sub">પાનકાર્ડ, આધારકાર્ડ, આયુષ્માન કાર્ડ, ઈ-નિર્માણ, PF, ચૂંટણી કાર્ડ — તમારી જરૂરિયાત જણાવો, PDF અથવા ફોટો WhatsApp પર મોકલો અને ઓર્ડર નોંધાવો.</p>
-<div class="hero-btns"><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20PVC%20%E0%AA%95%E0%AA%BE%E0%AA%B0%E0%AB%8D%E0%AA%A1%20%E0%AA%AE%E0%AA%BE%E0%AA%9F%E0%AB%87%20%E0%AA%AE%E0%AA%BE%E0%AA%B9%E0%AA%BF%E0%AA%A4%E0%AB%80%20%E0%AA%85%E0%AA%A8%E0%AB%87%20%E0%AA%AC%E0%AB%81%E0%AA%95%E0%AA%BF%E0%AA%82%E0%AA%97%20%E0%AA%95%E0%AA%B0%E0%AA%BE%E0%AA%B5%E0%AA%B5%E0%AB%81%E0%AA%82%20%E0%AA%9B%E0%AB%87.">WhatsApp પર પૂછપરછ કરો</a><a href="https://wa.me/918511566026" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp કરો</a><a href="#" class="btn btn-outline" data-nav="services">બધી સર્વિસો જુઓ →</a></div>
+<div class="hero-btns"><button type="button" class="btn btn-primary" data-book-service="">વેબસાઇટ પર એપોઇન્ટમેન્ટ બુક કરો</button><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20PVC%20%E0%AA%95%E0%AA%BE%E0%AA%B0%E0%AB%8D%E0%AA%A1%20%E0%AA%AE%E0%AA%BE%E0%AA%9F%E0%AB%87%20%E0%AA%AE%E0%AA%BE%E0%AA%B9%E0%AA%BF%E0%AA%A4%E0%AB%80%20%E0%AA%85%E0%AA%A8%E0%AB%87%20%E0%AA%AC%E0%AB%81%E0%AA%95%E0%AA%BF%E0%AA%82%E0%AA%97%20%E0%AA%95%E0%AA%B0%E0%AA%BE%E0%AA%B5%E0%AA%B5%E0%AB%81%E0%AA%82%20%E0%AA%9B%E0%AB%87.">WhatsApp પર પૂછપરછ કરો</a><a href="https://wa.me/918511566026" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp કરો</a><a href="#" class="btn btn-outline" data-nav="services">બધી સર્વિસો જુઓ →</a></div>
 <div class="hero-stats"><div><strong>ઘણી સેવાઓ</strong><span>એક જ સ્થળે</span></div><div><strong>WhatsApp</strong><span>સરળ પૂછપરછ</span></div></div></div>
 </div>
 <div class="profile-card">
@@ -231,7 +231,7 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 <div class="contact-item"><div class="icon">🪪</div><div><h4>PVC કાર્ડ ઓર્ડર</h4><p>WhatsApp પર પૂછપરછ કરો — All India Courier.</p><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20PVC%20%E0%AA%95%E0%AA%BE%E0%AA%B0%E0%AB%8D%E0%AA%A1%20%E0%AA%AE%E0%AA%BE%E0%AA%9F%E0%AB%87%20%E0%AA%AE%E0%AA%BE%E0%AA%B9%E0%AA%BF%E0%AA%A4%E0%AB%80%20%E0%AA%85%E0%AA%A8%E0%AB%87%20%E0%AA%AC%E0%AB%81%E0%AA%95%E0%AA%BF%E0%AA%82%E0%AA%97%20%E0%AA%95%E0%AA%B0%E0%AA%BE%E0%AA%B5%E0%AA%B5%E0%AB%81%E0%AA%82%20%E0%AA%9B%E0%AB%87.">WhatsApp પર પૂછપરછ કરો</a></div></div>
 <div style="background:#eef4fb;border:2px dashed #93c5fd;border-radius:18px;padding:22px;text-align:center;color:var(--primary)"><div style="font-size:2rem">🗺️</div><strong>૬૧-એ આત્મીય વિલા શોપિંગ, કોસમાડી, અંકલેશ્વર</strong><br><small>તાલુકો અંકલેશ્વર, જિલ્લો ભરૂચ - 393001</small><br><a href="https://www.google.com/maps/search/?api=1&query=Atmiya+Villa+Shopping+Kosamadi+Ankleshwar+Bharuch+393001" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;background:var(--primary);color:#fff;font-weight:800;padding:9px 16px;border-radius:999px">Google Maps પર જુઓ ↗</a></div>
 </div>
-<div class="panel"><h3>Enquiry મોકલો — WhatsApp પર જશે</h3><p style="color:var(--muted);font-size:.93rem">તમારી સર્વિસ પસંદ કરો અને WhatsApp પર પૂછપરછ મોકલો.</p>
+<div class="panel"><h3>વેબસાઈટ પર એપોઇન્ટમેન્ટ બુક કરો</h3><p style="color:var(--muted);font-size:.93rem">સર્વિસ પસંદ કરો. ત્યારબાદ તારીખ અને સમય સાથે બુકિંગ વેબસાઈટ પર નોંધાવો.</p>
 <form id="enquiryForm"><div class="form-row"><div><label>તમારું નામ *</label><input id="fName" type="text" placeholder="તમારું નામ લખો" required></div><div><label>મોબાઈલ નંબર *</label><input id="fPhone" type="tel" inputmode="numeric" placeholder="10 અંકનો નંબર" pattern="[0-9]{10}" required></div></div>
 <label>કઈ સેવા જોઈએ છે? *</label><select id="fService" required></select>
 <label>વિગત (Optional)</label><textarea id="fMessage" rows="4" placeholder="દા.ત. નવું પાનકાર્ડ બનાવવું છે..."></textarea>
@@ -248,6 +248,52 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 </div><div class="footer-bottom">© <span id="year"></span> શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ | ૬૧-એ આત્મીય વિલા શોપિંગ, કોસમાડી, અંકલેશ્વર, ભરૂચ - 393001 | 🙏 જય શ્રી રાધે કૃષ્ણ</div></div></footer>
 <a class="floating-wa" href="https://wa.me/918511566026" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 
+<div class="modal-overlay" id="serviceModal"><div class="modal" role="dialog" aria-modal="true">
+<div class="modal-head svc-head"><div><h2>📋 સર્વિસ બુકિંગ</h2><p>સર્વિસ પસંદ કરો • વિગતો भरो • વેબસાઇટ પર બુકિંગ નોંધાવો</p></div><button class="modal-close" id="serviceClose">✕</button></div>
+<div class="modal-body" id="serviceFormView">
+<div class="book-error" id="serviceError"></div>
+<form id="serviceForm" novalidate>
+
+<div class="order-section">
+<h4>1️⃣ પસંદ કરેલી સર્વિસ</h4>
+<p class="hint">તમે જે સર્વિસનું બુકિંગ કરવા માંગો છો તે અહીં પસંદ કરો. એક બુકિંગમાં એક જ સર્વિસ લેવામાં આવશે.</p>
+<div class="svc-select-card" id="svcSelectedCard">
+  <div class="svc-top"><div class="svc-icon" id="svcSelectedIcon">📋</div><div style="min-width:0"><div class="svc-name" id="svcSelectedName">સર્વિસ પસંદ કરો</div><div class="svc-en" id="svcSelectedEn">Service selection</div></div></div>
+</div>
+<label class="svc-picker-label" for="svcServiceSelect">બીજી સર્વિસ પસંદ કરવી હોય તો અહીંથી બદલો</label>
+<select id="svcServiceSelect" class="svc-picker" required><option value="">-- સર્વિસ પસંદ કરો --</option></select>
+</div>
+
+<div class="order-section"><h4>2️⃣ જરૂરી ડોક્યુમેન્ટ્સ — Tick કરેલા સર્વિસ મુજબ</h4><p class="hint">નીચે Tick કરેલી સર્વિસ માટે જરૂરી ડોક્યુમેન્ટ્સ બતાવવામાં આવ્યા છે. WhatsApp પર આ જ ડોક્યુમેન્ટ્સ મોકલવા પડશે.</p><div class="svc-docs" id="svcDocsBox"></div></div>
+<div class="order-section"><h4>3️⃣ ડોક્યુમેન્ટ્સની સ્થિતિ</h4>
+<label class="svc-picker-label" for="svcDocsStatus">તમારા ડોક્યુમેન્ટ્સ તૈયાર છે?</label>
+<select id="svcDocsStatus" class="svc-picker" required>
+<option value="">-- સ્થિતિ પસંદ કરો --</option>
+<option value="ready">હા, બધા ડોક્યુમેન્ટ્સ તૈયાર છે — WhatsApp પર મોકલીશ</option>
+<option value="help">ના, ડોક્યુમેન્ટ્સ / માહિતી માટે મદદ જોઈએ છે</option>
+</select>
+<p class="hint" style="margin-top:8px">ડોક્યુમેન્ટ્સની સ્પષ્ટ PDF અથવા ફોટો WhatsApp પર મોકલી શકશો.</p></div>
+<div class="order-section"><h4>4️⃣ બુકિંગની તારીખ અને સમય પસંદ કરો 📅</h4>
+<p class="hint">ઓનલાઈન બુકિંગનો સમય સવારે 10:00 થી રાત્રે 9:00 સુધી છે. ઉપલબ્ધ એપોઇન્ટમેન્ટ સમય બપોરે 12:00 થી રાત્રે 9:00 સુધી પસંદ કરી શકશો.</p>
+<div class="form-row">
+  <div><label for="svcBookingDate">બુકિંગની તારીખ *</label><input id="svcBookingDate" type="date" required></div>
+  <div><label for="svcBookingTime">બુકિંગનો સમય *</label><select id="svcBookingTime" class="svc-picker" required disabled><option value="">પહેલા તારીખ પસંદ કરો</option></select></div>
+</div>
+<div class="svc-booking-note">🕙 ઓનલાઈન બુકિંગ કલાકો: સવારે 10:00 થી રાત્રે 9:00<br>🕛 એપોઇન્ટમેન્ટ સ્લોટ: બપોરે 12:00 થી રાત્રે 9:00</div>
+</div>
+<div class="order-section"><h4>5️⃣ તમારી વિગત 📍</h4>
+<div class="form-row"><div><label>તમારું નામ *</label><input id="sName" type="text" placeholder="પૂરું નામ લખો"></div><div><label>મોબાઈલ નંબર (WhatsApp વાળો) *</label><input id="sPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 અંકનો નંબર"></div></div>
+<label>ગામ ／ શહેર (Optional)</label><input id="sGram" type="text" placeholder="દા.ત. કોસમાડી, અંકલેશ્વર">
+<label>વિગત (Optional)</label><textarea id="sMessage" rows="3" placeholder="દા.ત. નવું પાનકાર્ડ બનાવવું છે, ફોટો તૈયાર છે..."></textarea>
+</div>
+<div class="summary-box" id="svcSummary"></div>
+</div>
+<button type="submit" class="btn btn-green" style="font-size:1.05rem;padding:16px">✅ વેબસાઇટ પર બુકિંગ નોંધાવો</button>
+<p class="hint" style="text-align:center;margin-top:10px">બટન દબાવતા તમારું બુકિંગ વેબસાઇટ પર નોંધાશે. ત્યારબાદ જરૂરી ડોક્યુમેન્ટ્સ અહીં અપલોડ કરી શકશો.</p>
+</form></div>
+<div class="modal-body" id="serviceSuccessView" style="display:none"></div>
+</div></div>
+
 <script>
 const WA_NUMBER="918511566026";let PVC_CARDS=[],SERVICES=[];
 function waLink(message){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(message);}
@@ -256,7 +302,7 @@ function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;"
 function renderApp(data){
  PVC_CARDS=data.pvcCards||[];SERVICES=data.services||[];
  const pvcCard=c=>'<article class="card">'+(c.featured?'<span class="featured-badge">Featured</span>':'')+'<div class="icon">'+esc(c.icon)+'</div><h3>'+esc(c.name)+'</h3><p>PVC કાર્ડ પ્રિન્ટિંગ — All India Courier</p><div class="card-foot"><a class="wa-btn" target="_blank" rel="noopener" href="'+serviceWhatsApp(c.name)+'">WhatsApp પર પૂછપરછ કરો</a></div></article>';
- const serviceCard=s=>'<article class="card searchable" data-cat="'+esc(s.cat||"online")+'"><div class="icon">'+esc(s.icon||"📋")+'</div><h3>'+esc(s.name)+'</h3><div class="en">'+esc(s.en||"")+'</div><details><summary>જરૂરી ડોક્યુમેન્ટ્સ</summary><ul>'+(s.docs||[]).map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul></details><div class="card-foot"><a class="wa-btn" target="_blank" rel="noopener" href="'+serviceWhatsApp(s.name)+'">WhatsApp પર પૂછપરછ કરો</a></div></article>';
+ const serviceCard=s=>'<article class="card searchable" data-cat="'+esc(s.cat||"online")+'"><div class="icon">'+esc(s.icon||"📋")+'</div><h3>'+esc(s.name)+'</h3><div class="en">'+esc(s.en||"")+'</div><details><summary>જરૂરી ડોક્યુમેન્ટ્સ</summary><ul>'+(s.docs||[]).map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul></details><div class="card-foot"><button type="button" class="wa-btn" data-book-service="'+esc(s.name)+'">વેબસાઇટ પર એપોઇન્ટમેન્ટ બુક કરો</button><a class="wa-btn" target="_blank" rel="noopener" href="'+serviceWhatsApp(s.name)+'">WhatsApp પર પૂછપરછ કરો</a></div></article>';
  document.getElementById("pvcHomeGrid").innerHTML=PVC_CARDS.map(pvcCard).join("");document.getElementById("featuredPvcGrid").innerHTML=PVC_CARDS.filter(c=>c.featured).map(pvcCard).join("");
  const popular=SERVICES.filter(s=>s.name.includes("પાનકાર્ડ")||s.name.includes("આયુષ્માન")||s.name.includes("PM કિસાન")||s.name.includes("7-12"));
  document.getElementById("homePopularGrid").innerHTML=popular.map(serviceCard).join("");document.getElementById("featuredServicesGrid").innerHTML=SERVICES.filter(s=>s.featured).map(serviceCard).join("");document.getElementById("servicesGrid").innerHTML=SERVICES.map(serviceCard).join("");document.getElementById("schemesGrid").innerHTML=SERVICES.filter(s=>s.cat==="yojana").map(serviceCard).join("");document.getElementById("formsGrid").innerHTML=SERVICES.filter(s=>s.cat==="online"||s.cat==="dakhlo").map(serviceCard).join("");const fsel=document.getElementById("fService");if(fsel)fsel.innerHTML='<option value="">-- સર્વિસ પસંદ કરો --</option>'+SERVICES.map(x=>'<option>'+esc(x.name)+'</option>').join("");applyFilter();
@@ -264,10 +310,288 @@ function renderApp(data){
 let activeCat="all";const searchInput=document.getElementById("serviceSearch");
 function applyFilter(){const q=(searchInput?.value||"").trim().toLowerCase();let count=0;document.querySelectorAll("#servicesGrid .searchable").forEach(card=>{const show=(activeCat==="all"||card.dataset.cat===activeCat)&&card.textContent.toLowerCase().includes(q);card.style.display=show?"":"none";if(show)count++;});const no=document.getElementById("noResult");if(no)no.style.display=count?"none":"block";}
 searchInput?.addEventListener("input",applyFilter);document.getElementById("searchBtn")?.addEventListener("click",applyFilter);document.querySelectorAll("#catChips .chip").forEach(ch=>ch.addEventListener("click",()=>{document.querySelectorAll("#catChips .chip").forEach(x=>x.classList.remove("active"));ch.classList.add("active");activeCat=ch.dataset.cat;applyFilter();}));
+// ===== PROFESSIONAL SINGLE-SERVICE BOOKING LOGIC =====
+const serviceModal=document.getElementById('serviceModal'),
+      svcSummaryBox=document.getElementById('svcSummary'),
+      svcDocsBox=document.getElementById('svcDocsBox'),
+      svcError=document.getElementById('serviceError'),
+      svcServiceSelect=document.getElementById('svcServiceSelect');
+
+function selectedServices(){
+  const value=svcServiceSelect ? svcServiceSelect.value : "";
+  if(value==="" || !SERVICES[Number(value)]) return [];
+  const s=SERVICES[Number(value)];
+  return [{index:Number(value),name:s.name,docs:s.docs||[],icon:s.icon||"📋",en:s.en||""}];
+}
+
+function renderSelectedService(){
+  const items=selectedServices();
+  const icon=document.getElementById('svcSelectedIcon');
+  const name=document.getElementById('svcSelectedName');
+  const en=document.getElementById('svcSelectedEn');
+  if(!items.length){
+    icon.textContent="📋"; name.textContent="સર્વિસ પસંદ કરો";
+    en.textContent="Service selection";
+  }else{
+    const s=items[0];
+    icon.textContent=s.icon; name.textContent=s.name;
+    en.textContent=s.en||"Selected service";
+  }
+}
+
+function renderSvcSummary(){
+  const items=selectedServices();
+  const docsStatus=document.getElementById('svcDocsStatus')?.value||"";
+  const itemText=items.length?esc(items[0].name):"સર્વિસ પસંદ કરવાનું બાકી છે";
+  const docsText=docsStatus==="ready"?"તૈયાર છે":docsStatus==="help"?"મદદ જોઈએ છે":"પસંદ કરવાનું બાકી";
+  const dateValue=document.getElementById('svcBookingDate')?.value||"પસંદ કરેલી નથી";
+  const timeSelect=document.getElementById('svcBookingTime');
+  const timeValue=timeSelect?.value ? timeSelect.options[timeSelect.selectedIndex].text : "પસંદ કરેલો નથી";
+  svcSummaryBox.innerHTML='<h4>🧾 બુકિંગનો સારાંશ</h4>'
+    +'<div class="summary-row"><span>પસંદ કરેલી સર્વિસ</span><b>'+itemText+'</b></div>'
+    +'<div class="summary-row"><span>તારીખ</span><b>'+esc(dateValue)+'</b></div>'
+    +'<div class="summary-row"><span>સમય</span><b>'+esc(timeValue)+'</b></div>'
+    +'<div class="summary-row"><span>ડોક્યુમેન્ટ્સ</span><b>'+docsText+'</b></div>'
+;
+}
+
+function renderSvcDocs(){
+  const items=selectedServices();
+  if(!items.length){
+    svcDocsBox.innerHTML='<p style="color:var(--muted);text-align:center">સર્વિસ પસંદ કરો — જરૂરી ડોક્યુમેન્ટ્સ અહીં દેખાશે.</p>';
+    return;
+  }
+  const s=items[0];
+  let html='<h4>📄 '+esc(s.name)+' માટે જરૂરી ડોક્યુમેન્ટ્સ</h4><ul>';
+  s.docs.forEach(d=>{html+='<li>'+esc(d)+'</li>';});
+  html+='</ul>';
+  svcDocsBox.innerHTML=html;
+}
+
+function hideSvcErr(){svcError.style.display="none"}
+
+svcServiceSelect.addEventListener('change',()=>{
+  hideSvcErr();renderSelectedService();renderSvcSummary();renderSvcDocs();
+});
+['svcDocsStatus'].forEach(id=>{
+  document.getElementById(id).addEventListener('change',()=>{hideSvcErr();renderSvcSummary();});
+});
+
+document.getElementById('sPhone').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,"").slice(0,10);});
+
+function showSvcErr(m){svcError.textContent=m;svcError.style.display="block";svcError.scrollIntoView({behavior:"smooth",block:"center"});}
+
+// Appointment date/time: online enquiry hours 10 AM-9 PM; selectable slots 12 PM-9 PM.
+const svcBookingDate=document.getElementById('svcBookingDate');
+const svcBookingTime=document.getElementById('svcBookingTime');
+const appointmentSlots=["12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30","19:00","19:30","20:00","20:30","21:00"];
+
+function localDateString(d){
+  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,"0"),day=String(d.getDate()).padStart(2,"0");
+  return y+"-"+m+"-"+day;
+}
+function formatSlot(slot){
+  const [hh,mm]=slot.split(":").map(Number);
+  const suffix=hh>=12?"PM":"AM";
+  const h=hh%12||12;
+  return String(h).padStart(2,"0")+":"+String(mm).padStart(2,"0")+" "+suffix;
+}
+function refreshAppointmentSlots(){
+  const chosenDate=svcBookingDate.value;
+  svcBookingTime.innerHTML="";
+  if(!chosenDate){
+    svcBookingTime.disabled=true;
+    svcBookingTime.innerHTML='<option value="">પહેલા તારીખ પસંદ કરો</option>';
+    renderSvcSummary();
+    return;
+  }
+  const now=new Date();
+  const today=localDateString(now);
+  const selected=selectedServices()[0];
+  if(selected && ((selected.availableFrom && chosenDate<selected.availableFrom) || (selected.availableUntil && chosenDate>selected.availableUntil))){
+    svcBookingTime.disabled=true;
+    svcBookingTime.innerHTML='<option value="">આ સર્વિસ આ તારીખે ઉપલબ્ધ નથી. સર્વિસની માન્ય તારીખ પસંદ કરો.</option>';
+    renderSvcSummary();return;
+  }
+  const slots=appointmentSlots.filter(slot=>{
+    if(chosenDate!==today) return true;
+    const [h,m]=slot.split(":").map(Number);
+    const slotDate=new Date(now.getFullYear(),now.getMonth(),now.getDate(),h,m);
+    return slotDate.getTime()>now.getTime();
+  });
+  svcBookingTime.disabled=false;
+  if(!slots.length){
+    svcBookingTime.innerHTML='<option value="">આજના બધા સમય પૂરા થયા — બીજી તારીખ પસંદ કરો</option>';
+  }else{
+    svcBookingTime.innerHTML='<option value="">-- સમય પસંદ કરો --</option>'+slots.map(slot=>'<option value="'+slot+'">'+formatSlot(slot)+'</option>').join("");
+  }
+  renderSvcSummary();
+}
+svcBookingDate.min=localDateString(new Date());
+svcBookingDate.addEventListener('change',()=>{
+  hideSvcErr();
+  refreshAppointmentSlots();
+});
+svcBookingTime.addEventListener('change',()=>{
+  hideSvcErr();
+  renderSvcSummary();
+});
+
+function openServiceBooking(preselect){
+  document.getElementById('serviceFormView').style.display="block";
+  document.getElementById('serviceSuccessView').style.display="none";
+  hideSvcErr();
+  const idx=SERVICES.findIndex(s=>s.name===preselect);
+  svcServiceSelect.value=idx>=0?String(idx):"";
+  document.getElementById('svcDocsStatus').value="";
+  svcBookingDate.value="";
+  refreshAppointmentSlots();
+  renderSelectedService();renderSvcSummary();renderSvcDocs();
+  serviceModal.classList.add('open');
+  document.body.style.overflow="hidden";
+  serviceModal.scrollTop=0;
+}
+function closeService(){serviceModal.classList.remove('open');document.body.style.overflow="";}
+document.getElementById('serviceClose').addEventListener('click',closeService);
+serviceModal.addEventListener('click',e=>{if(e.target===serviceModal)closeService();});
+document.addEventListener('keydown',e=>{if(e.key==="Escape"&&serviceModal.classList.contains('open'))closeService();});
+
+function makeServiceText(o){
+  const lines=["🙏 નમસ્કાર, શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ","📋 સર્વિસ બુકિંગ વિનંતી","——————————————","નામ: "+o.name,"મોબાઈલ (WhatsApp): "+o.phone];
+  if(o.gram)lines.push("ગામ ／ શહેર: "+o.gram);
+  lines.push("","પસંદ કરેલી સર્વિસ: "+o.item.name);
+  lines.push("📅 બુકિંગની તારીખ: "+o.bookingDate);
+  lines.push("🕒 બુકિંગનો સમય: "+formatSlot(o.bookingTime));
+  if(o.bookingReference)lines.push("બુકિંગ રેફરન્સ: "+o.bookingReference);
+  lines.push("","📄 ડોક્યુમેન્ટ્સ: "+(o.docsStatus==="ready"?"તૈયાર છે — WhatsApp પર મોકલીશ":"ડોક્યુમેન્ટ્સ / માહિતી માટે મદદ જોઈએ છે"));
+  if(o.message)lines.push("","📝 વિગત: "+o.message);
+  lines.push("——————————————","ચાર્જ અને પેમેન્ટની વિગતો WhatsApp પર કન્ફર્મ થશે. આભાર 🙏");
+  return lines.join("\n");
+}
+
+
+async function uploadCustomerBookingDocuments(booking, input, button, status){
+  const files=Array.from(input.files||[]);
+  if(!files.length){status.textContent='કૃપા કરીને ઓછામાં ઓછી એક ફાઇલ પસંદ કરો.';return;}
+  if(files.length>8){status.textContent='એક વખતમાં વધુમાં વધુ 8 ફાઇલ અપલોડ કરી શકશો.';return;}
+  const allowed=new Set(['application/pdf','image/jpeg','image/png','image/webp','image/heic']);
+  for(const file of files){
+    const ext=(file.name.split('.').pop()||'').toLowerCase();
+    if(file.size>10*1024*1024){status.textContent=file.name+' 10 MBથી મોટી છે.';return;}
+    if(!allowed.has(file.type) && !['pdf','jpg','jpeg','png','webp','heic'].includes(ext)){status.textContent=file.name+' માન્ય PDF અથવા ફોટો નથી.';return;}
+  }
+  button.disabled=true;button.textContent='ડોક્યુમેન્ટ અપલોડ થઈ રહ્યા છે...';
+  try{
+    const client=await window.srkSupabaseReady;
+    for(let i=0;i<files.length;i++){
+      const file=files[i];
+      const safeName=file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'_').slice(-90)||('document-'+i);
+      const path=booking.booking_id+'/'+booking.booking_access_token+'/'+Date.now()+'-'+i+'-'+safeName;
+      const mime=file.type||({'pdf':'application/pdf','jpg':'image/jpeg','jpeg':'image/jpeg','png':'image/png','webp':'image/webp','heic':'image/heic'}[ext]||'application/octet-stream');
+      const {error}=await client.storage.from('booking-customer-documents').upload(path,file,{
+        contentType:mime,upsert:false
+      });
+      if(error)throw error;
+      status.textContent=(i+1)+' / '+files.length+' ફાઇલ અપલોડ થઈ.';
+    }
+    status.textContent='✓ બધા ડોક્યુમેન્ટ સફળતાપૂર્વક અપલોડ થયા. એડમિન હવે ચકાસી શકશે.';
+    input.value='';
+  }catch(err){
+    status.textContent='અપલોડ નિષ્ફળ: '+(err?.message||String(err));
+  }finally{
+    button.disabled=false;button.textContent='📤 ડોક્યુમેન્ટ અપલોડ કરો';
+  }
+}
+
+document.getElementById('serviceForm').addEventListener('submit',async e=>{
+  e.preventDefault();hideSvcErr();
+  const items=selectedServices();
+  if(!items.length){showSvcErr("કૃપા કરીને બુકિંગ માટે એક સર્વિસ પસંદ કરો.");svcServiceSelect.focus();return;}
+  const bookingDate=svcBookingDate.value;
+  if(!bookingDate){showSvcErr("કૃપા કરીને બુકિંગની તારીખ પસંદ કરો.");svcBookingDate.focus();return;}
+  if(bookingDate<localDateString(new Date())){showSvcErr("જૂની તારીખ પસંદ કરી શકાતી નથી.");svcBookingDate.focus();return;}
+  const bookingTime=svcBookingTime.value;
+  if(!bookingTime){showSvcErr("કૃપા કરીને ઉપલબ્ધ સમય પસંદ કરો.");svcBookingTime.focus();return;}
+  const [slotHour,slotMinute]=bookingTime.split(":").map(Number);
+  if(slotHour<12 || slotHour>21 || (slotHour===21 && slotMinute!==0) || ![0,30].includes(slotMinute)){showSvcErr("બુકિંગનો સમય બપોરે 12:00 થી રાત્રે 9:00 વચ્ચે દર 30 મિનિટે પસંદ કરો.");svcBookingTime.focus();return;}
+  if(bookingDate===localDateString(new Date())){
+    const [h,m]=bookingTime.split(":").map(Number);
+    if(new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate(),h,m)<=new Date()){
+      showSvcErr("પસંદ કરેલો સમય પસાર થઈ ગયો છે. બીજો સમય પસંદ કરો.");refreshAppointmentSlots();svcBookingTime.focus();return;
+    }
+  }
+  const docsStatus=document.getElementById('svcDocsStatus').value;
+  if(!docsStatus){showSvcErr("કૃપા કરીને ડોક્યુમેન્ટ્સની સ્થિતિ પસંદ કરો.");document.getElementById('svcDocsStatus').focus();return;}
+  const name=document.getElementById('sName').value.trim();
+  if(name.length<2){showSvcErr("કૃપા કરીને તમારું પૂરું નામ લખો.");document.getElementById('sName').focus();return;}
+  const phone=document.getElementById('sPhone').value.replace(/[^0-9]/g,"");
+  if(phone.length!==10){showSvcErr("કૃપા કરીને 10 અંકનો સાચો WhatsApp મોબાઈલ નંબર લખો.");document.getElementById('sPhone').focus();return;}
+  // Create a confirmed booking in Supabase. The database enforces the 15/day limit and prevents duplicate active slots.
+  const submitButton=document.querySelector('#serviceForm button[type="submit"]');
+  const originalButtonText=submitButton?.textContent||"";
+  if(submitButton){submitButton.disabled=true;submitButton.textContent="બુકિંગ ચકાસી રહ્યા છીએ...";}
+  let hold;
+  try{
+    const sb=await window.srkSupabaseReady;
+    let serviceId=null;
+    const {data:serviceRow,error:serviceLookupError}=await sb.from('services').select('id').eq('service_name',items[0].name).eq('is_active',true).maybeSingle();
+    if(serviceLookupError) throw new Error('સર્વિસ માહિતી લોડ થઈ નથી: '+serviceLookupError.message);
+    if(!serviceRow?.id) throw new Error('આ સર્વિસ હાલ બુકિંગ માટે ઉપલબ્ધ નથી. કૃપા કરીને WhatsApp પર સંપર્ક કરો.');
+    serviceId=serviceRow.id;
+    const notes=[
+      'Website booking',
+      'Service: '+items[0].name,
+      'Village/City: '+document.getElementById('sGram').value.trim(),
+      'Documents: '+docsStatus,
+      'Customer note: '+document.getElementById('sMessage').value.trim()
+    ].filter(Boolean).join(' | ');
+    const {data,error}=await sb.rpc('create_booking_hold',{
+      p_full_name:name, p_mobile:phone, p_booking_date:bookingDate,
+      p_booking_time:bookingTime, p_service_id:serviceId, p_email:null, p_notes:notes
+    });
+    if(error) throw error;
+    hold=Array.isArray(data)?data[0]:data;
+    if(!hold?.booking_id || !hold?.booking_access_token) throw new Error('બુકિંગની પુષ્ટિ મળી નથી. ફરી પ્રયાસ કરો.');
+  }catch(err){
+    const msg=String(err?.message||err);
+    const activeMatch=msg.match(/ACTIVE_BOOKING_EXISTS:([^:]+):([^:]+):([^:]+)/);
+    if(msg.includes('Daily booking limit reached')) showSvcErr('આ તારીખે 15 બુકિંગ પૂર્ણ થઈ ગયા છે. કૃપા કરીને બીજી તારીખ પસંદ કરો.');
+    else if(activeMatch) showSvcErr('તમારા મોબાઈલ નંબર પર પહેલેથી સક્રિય બુકિંગ છે. રેફરન્સ: '+activeMatch[1]+' | તારીખ: '+activeMatch[2]+' | સમય: '+activeMatch[3]+'. નવું બુકિંગ કરતા પહેલાં હાલનું બુકિંગ પૂર્ણ થયા પછી જ નવું બુકિંગ કરી શકાશે.');
+    else if(msg.includes('duplicate key') || msg.includes('idx_prevent_double_booking') || msg.includes('Slot already booked')) showSvcErr('આ સમય હમણાં જ બુક થઈ ગયો છે. કૃપા કરીને બીજો સમય પસંદ કરો.');
+    else showSvcErr('બુકિંગ નોંધાઈ શક્યું નથી: '+msg);
+    refreshAppointmentSlots();
+    if(submitButton){submitButton.disabled=false;submitButton.textContent=originalButtonText;}
+    return;
+  }
+  if(submitButton){submitButton.disabled=false;submitButton.textContent=originalButtonText;}
+  const o={name,phone,gram:document.getElementById('sGram').value.trim(),item:items[0],bookingDate,bookingTime,docsStatus,message:document.getElementById('sMessage').value.trim(),bookingId:hold.booking_id,bookingToken:hold.booking_access_token,bookingReference:hold.booking_reference};
+  const text=makeServiceText(o);
+  const sv=document.getElementById('serviceSuccessView'),fv=document.getElementById('serviceFormView');
+  fv.style.display="none";sv.style.display="block";
+  sv.innerHTML='<div class="success-head"><div class="big-check">✓</div><h2 style="color:var(--primary)">બુકિંગ સફળતાપૂર્વક નોંધાયું, '+esc(name.split(" ")[0])+'!</h2><p style="color:var(--muted)">તમારું બુકિંગ વેબસાઇટ પર નોંધાઈ ગયું છે. પસંદ કરેલી તારીખ પહેલાં અમારી ટીમ WhatsApp પર ચાર્જ અને આગળની પ્રક્રિયા કન્ફર્મ કરશે.</p></div>'
+    +'<div class="success-msg">🧾 બુકિંગ રેફરન્સ: <b>'+esc(o.bookingReference)+'</b><br>📋 <b>'+esc(o.item.name)+'</b><br>'
+    +'📅 તારીખ: '+esc(o.bookingDate)+'<br>🕒 સમય: '+esc(formatSlot(o.bookingTime))+'<br>'
+    +(o.docsStatus==="ready"?'📲 તમારા ડોક્યુમેન્ટ્સ WhatsApp પર મોકલો.':'ℹ️ ડોક્યુમેન્ટ્સ માટે અમારી ટીમ તમને માર્ગદર્શન આપશે.')+'<br>'
+    +'📞 ચાર્જ અને પેમેન્ટની વિગતો WhatsApp પર કન્ફર્મ થશે.</div>'
+    +'<div class="panel" style="margin:16px 0;border:1px solid #bfdbfe"><h3>📄 જરૂરી ડોક્યુમેન્ટ્સ અહીં અપલોડ કરો</h3><p class="hint">PDF, JPG, PNG, WEBP અથવા HEIC. દરેક ફાઇલ વધુમાં વધુ 10 MB. એક વખતમાં 8 ફાઇલ સુધી.</p><label for="svcCustomerDocs">ડોક્યુમેન્ટ પસંદ કરો</label><input id="svcCustomerDocs" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/jpeg,image/png,image/webp,image/heic"><button type="button" class="btn btn-green" id="svcUploadDocs" style="margin-top:12px">📤 ડોક્યુમેન્ટ અપલોડ કરો</button><p id="svcUploadStatus" class="hint" role="status" style="margin-top:10px"></p></div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(text)+'">💬 WhatsApp પર બુકિંગ મોકલો</a><button type="button" class="btn btn-outline" id="svcSuccClose" style="border-color:var(--primary);color:var(--primary)">બંધ કરો</button></div>'
+    +'<p style="color:var(--muted);font-size:.88rem;margin-top:14px;text-align:center">📞 સીધો કોલ: <a href="tel:+918511566026" style="color:var(--primary);font-weight:800">8511566026</a></p>';
+  serviceModal.scrollTop=0;
+  document.getElementById('svcUploadDocs').addEventListener('click',()=>uploadCustomerBookingDocuments(hold,document.getElementById('svcCustomerDocs'),document.getElementById('svcUploadDocs'),document.getElementById('svcUploadStatus')));
+  document.getElementById('svcSuccClose').addEventListener('click',closeService);
+});
+
+// Open the selected service's individual booking form.
+document.addEventListener('click',e=>{
+  const sb=e.target.closest('[data-book-service]');
+  if(sb){e.preventDefault();openServiceBooking(sb.dataset.bookService);}
+});
+
+
 async function loadWebsiteData(){let data;try{const r=await fetch("data.json");if(!r.ok)throw Error("HTTP "+r.status);data=await r.json();}catch(e){data={"pvcCards":[{"id":"pancard","icon":"💳","name":"પાનકાર્ડ","featured":true},{"id":"aadhaar","icon":"🆔","name":"આધારકાર્ડ","featured":true},{"id":"nirman","icon":"🏗️","name":"ઈ-નિર્માણ કાર્ડ","featured":true},{"id":"ayushman","icon":"❤️","name":"આયુષ્માન કાર્ડ","featured":true},{"id":"pf","icon":"💼","name":"PF કાર્ડ","featured":false},{"id":"voter","icon":"🗳️","name":"ચૂંટણી કાર્ડ","featured":true},{"id":"eshram","icon":"👷","name":"ઈ-શ્રમ કાર્ડ","featured":false},{"id":"abha","icon":"🏥","name":"ABHA કાર્ડ","featured":false},{"id":"license","icon":"🚗","name":"ડ્રાઇવિંગ લાઇસન્સ કાર્ડ","featured":false},{"id":"custom","icon":"🪪","name":"કસ્ટમ કાર્ડ (અન્ય કોઈ પણ)","featured":false}],"services":[{"icon":"💳","name":"નવું પાનકાર્ડ","en":"New PAN Card","cat":"id","featured":true,"docs":["આધારકાર્ડ","પાસપોર્ટ સાઇઝ ફોટો","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","સહી","Email ID","માતાનું પૂરું નામ","પિતાનું પૂરું નામ"]},{"icon":"✏️","name":"પાનકાર્ડમાં સુધારો","en":"PAN Card Correction","cat":"id","featured":false,"docs":["આધારકાર્ડ","જૂનું પાનકાર્ડ","પાસપોર્ટ સાઇઝ ફોટો","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","સહી","Email ID"]},{"icon":"👶","name":"Minor પાનકાર્ડ","en":"Minor PAN","cat":"id","featured":false,"docs":["બાળકનો આધારકાર્ડ","બાળકનો જન્મનો દાખલો","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","ફોટો","સહી","Email ID"]},{"icon":"🏗️","name":"ઈ-નિર્માણ કાર્ડ","en":"E-Nirman Card","cat":"yojana","featured":true,"docs":["આધારકાર્ડ","ફોટો","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","સહી","રેશનકાર્ડ","બેંક પાસબુક","Email ID"]},{"icon":"❤️","name":"આયુષ્માન કાર્ડ — નવું","en":"New Ayushman Card","cat":"yojana","featured":true,"docs":["આધારકાર્ડ","રેશનકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","આવકનો દાખલો","જાતિનો દાખલો","ફોટો"]},{"icon":"🔄","name":"આયુષ્માન કાર્ડ અપડેટ / KYC","en":"Ayushman Update / KYC","cat":"yojana","featured":false,"docs":["રેશનકાર્ડ","આધારકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)"]},{"icon":"🚜","name":"PM કિસાન સન્માન નિધિ","en":"PM Kisan","cat":"yojana","featured":true,"docs":["આધારકાર્ડ","8-અ / 7-12 ઉતારો","રેશનકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)"]},{"icon":"👰","name":"કુંવરબાઈનું મામેરું યોજના","en":"Kunvarbai Nu Mameru Yojana","cat":"yojana","featured":true,"docs":["દીકરીનો આધારકાર્ડ","પિતાનું આધારકાર્ડ","વરનું આધારકાર્ડ","રેશનકાર્ડ","આવકનો દાખલો","લગ્ન પ્રમાણપત્ર","લગ્નનો ફોટો","કન્યાનો ફોટો"]},{"icon":"🌾","name":"ખેડૂત નોંધણી","en":"Farmer Registration","cat":"yojana","featured":false,"docs":["આધારકાર્ડ","8-અ / 7-12 ઉતારો","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)"]},{"icon":"👷","name":"ઈ-શ્રમ","en":"E-Shram Card","cat":"yojana","featured":false,"docs":["આધારકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","બેંક પાસબુક"]},{"icon":"🏥","name":"ABHA કાર્ડ","en":"ABHA Card","cat":"yojana","featured":false,"docs":["આધારકાર્ડ","Email ID","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)"]},{"icon":"🗳️","name":"નવું ચૂંટણી કાર્ડ","en":"New Voter ID Card","cat":"id","featured":true,"docs":["આધારકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","ફોટો","માતા-પિતાનું ચૂંટણી કાર્ડ"]},{"icon":"📜","name":"આવકનો દાખલો","en":"Income Certificate","cat":"dakhlo","featured":false,"docs":["આધારકાર્ડ","રેશનકાર્ડ","લાઈટ બિલ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","પગાર સ્લીપ / ITR / 8-અ (લાગુ પડે તો)","પાનકાર્ડ"]},{"icon":"📄","name":"8-અ / 7-12 ઉતારો PDF ડાઉનલોડ","en":"Land Utara PDF","cat":"dakhlo","featured":true,"docs":["તાલુકો, જિલ્લો, ગામનું નામ","ખાતા નંબર","સર્વે નંબર","WhatsApp મોબાઈલ નંબર"]},{"icon":"💼","name":"PF Online Services","en":"PF Advance • Nomination • KYC • Withdraw","cat":"online","featured":false,"docs":["આધારકાર્ડ","પાનકાર્ડ","બેંક પાસબુક","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","UAN નંબર"]},{"icon":"🧾","name":"Income Tax Return","en":"ITR Filing","cat":"online","featured":false,"docs":["આધારકાર્ડ","પાનકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","બેંક પાસબુક"]},{"icon":"🏪","name":"Udyam Registration","en":"Udyam / MSME Certificate","cat":"online","featured":false,"docs":["આધારકાર્ડ","મોબાઈલ નંબર (આધારકાર્ડ સાથે લિંક હોવો જોઈએ)","બેંક પાસબુક","પાનકાર્ડ","Business નું નામ"]},{"icon":"🛡️","name":"પોલીસ વેરિફિકેશન (NOC)","en":"Police Verification / NOC","cat":"online","featured":false,"docs":["આધારકાર્ડ","ફોટો","મોબાઈલ નંબર","નજીકના પોલીસ સ્ટેશનનું નામ"]}]};}
- try{const sb=await window.srkSupabaseReady;const{data:managed,error}=await sb.from("services").select("service_name,english_name,is_active,icon,category,is_featured,required_documents,available_from,available_until").eq("is_active",true).order("service_name");if(error)throw error;const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"}),old=new Map((data.services||[]).map(x=>[x.name,x]));data.services=(managed||[]).filter(x=>!x.available_until||x.available_until>=today).map(x=>{const prev=old.get(x.service_name)||{};return{...prev,name:x.service_name,en:x.english_name||prev.en||"",icon:x.icon||prev.icon||"📋",cat:(x.category&&x.category!=="online"?x.category:prev.cat)||"online",featured:!!(x.is_featured||prev.featured),docs:Array.isArray(x.required_documents)&&x.required_documents.length?x.required_documents:(prev.docs||[])};});}catch(e){console.warn("Managed service catalogue unavailable; using published service list.",e);}renderApp(data);}
+ try{const sb=await window.srkSupabaseReady;const{data:managed,error}=await sb.from("services").select("service_name,english_name,is_active,icon,category,is_featured,required_documents,available_from,available_until").eq("is_active",true).order("service_name");if(error)throw error;const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Kolkata"}),old=new Map((data.services||[]).map(x=>[x.name,x]));data.services=(managed||[]).filter(x=>!x.available_until||x.available_until>=today).map(x=>{const prev=old.get(x.service_name)||{};return{...prev,name:x.service_name,en:x.english_name||prev.en||"",icon:x.icon||prev.icon||"📋",cat:(x.category&&x.category!=="online"?x.category:prev.cat)||"online",featured:!!(x.is_featured||prev.featured),docs:Array.isArray(x.required_documents)&&x.required_documents.length?x.required_documents:(prev.docs||[]),availableFrom:x.available_from||null,availableUntil:x.available_until||null};});}catch(e){console.warn("Managed service catalogue unavailable; using published service list.",e);}renderApp(data);}
 loadWebsiteData();
-document.getElementById("enquiryForm")?.addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("fName").value.trim(),phone=document.getElementById("fPhone").value.trim(),service=document.getElementById("fService").value,message=document.getElementById("fMessage").value.trim();const msg="નમસ્તે, મારે "+service+" માટે માહિતી અને બુકિંગ કરાવવું છે.\\nનામ: "+name+"\\nમોબાઈલ: "+phone+(message?"\\nવિગત: "+message:"");window.open(waLink(msg),"_blank","noopener");});
+document.getElementById("enquiryForm")?.addEventListener("submit",e=>{e.preventDefault();const name=document.getElementById("fName").value.trim(),phone=document.getElementById("fPhone").value.trim(),service=document.getElementById("fService").value,message=document.getElementById("fMessage").value.trim();openServiceBooking(service);document.getElementById("sName").value=name;document.getElementById("sPhone").value=phone;document.getElementById("sMessage").value=message;});
 </script>
 
 <script>
