@@ -151,6 +151,8 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 @media(max-width:420px){.brand-mini img{width:56px;height:56px;flex-basis:56px}.brand-mini h3{font-size:.9rem}.brand-mini p{font-size:.7rem}.promo-art{right:-2px;transform:scale(.62);transform-origin:top right}.promo-slide h2,.promo-slide p{max-width:65%}.promo-slider,.promo-track{min-height:285px}}
 @media(prefers-reduced-motion:reduce){.promo-slide{transition:none}}
 
+
+.pvc-booking-options{margin-top:18px;padding:16px;background:#f8fbff;border:1px solid #cbd8e8;border-radius:14px}.pvc-booking-options[hidden]{display:none!important}.pvc-booking-options .svc-picker{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -178,7 +180,7 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 <div class="badge"><span class="dot"></span> PVC કાર્ડ પ્રિન્ટિંગ • All India Courier</div>
 <h1>તમારું PVC કાર્ડ <span>ઘરબેઠાં મેળવો</span></h1>
 <p class="sub">પાનકાર્ડ, આધારકાર્ડ, આયુષ્માન કાર્ડ, ઈ-નિર્માણ, PF અને બીજી ડિજિટલ સેવાઓ — સરળ બુકિંગ અને વિશ્વસનીય સહાય.</p>
-<div class="hero-btns"><button type="button" class="btn btn-primary" data-book-service="">📅 એપોઇન્ટમેન્ટ</button><a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20%E0%AA%B8%E0%AA%B0%E0%AB%8D%E0%AA%B5%E0%AA%BF%E0%AA%B8%20%E0%AA%B5%E0%AA%BF%E0%AA%B6%E0%AB%87%20%E0%AA%AE%E0%AA%BE%E0%AA%B9%E0%AA%BF%E0%AA%A4%E0%AB%80%20%E0%AA%9C%E0%AB%8B%E0%AA%88%E0%AA%8F%20%E0%AA%9B%E0%AB%87.">WhatsApp સહાય</a><a href="#" class="btn btn-outline" data-nav="services">બધી સર્વિસો જુઓ →</a></div>
+<div class="hero-btns"><button type="button" class="btn btn-primary" data-book-service="">📅 એપોઇન્ટમેન્ટ</button><a href="#" class="btn btn-outline" data-nav="services">બધી સર્વિસો જુઓ →</a></div>
 <div class="brand-contact"><a href="tel:+918511566026">📞 85115 66026</a><span>✉️ khushidigitalseva11@gmail.com</span></div>
 </div>
 <div class="promo-slider" aria-label="સર્વિસ અને માર્કેટિંગ પ્રમોશન">
@@ -292,7 +294,7 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
   <div class="svc-top"><div class="svc-icon" id="svcSelectedIcon">📋</div><div style="min-width:0"><div class="svc-name" id="svcSelectedName">સર્વિસ પસંદ કરો</div><div class="svc-en" id="svcSelectedEn">Service selection</div></div></div>
 </div>
 <label class="svc-picker-label" for="svcServiceSelect">બીજી સર્વિસ પસંદ કરવી હોય તો અહીંથી બદલો</label>
-<select id="svcServiceSelect" class="svc-picker" required><option value="">-- સર્વિસ પસંદ કરો --</option></select>
+<select id="svcServiceSelect" class="svc-picker" required><option value="">-- સર્વિસ પસંદ કરો --</option></select><div class="order-section pvc-booking-options" id="pvcBookingOptions" hidden><h4>🪪 PVC કાર્ડની વિગતો</h4><label class="svc-picker-label" for="svcPvcCardSelect">કયું PVC કાર્ડ બનાવવું છે? *</label><select id="svcPvcCardSelect" class="svc-picker"><option value="">-- કાર્ડ પસંદ કરો --</option></select><label class="svc-picker-label" for="svcPvcSoftCopy">તમારી પાસે PDF / સોફ્ટ કોપી છે? *</label><select id="svcPvcSoftCopy" class="svc-picker"><option value="">-- વિકલ્પ પસંદ કરો --</option><option value="yes">હા, મારી પાસે PDF / સોફ્ટ કોપી છે</option><option value="no">ના, PDF ડાઉનલોડ કરવામાં મદદ જોઈએ છે</option></select><p class="hint" style="margin-top:8px">PDF ડાઉનલોડમાં મદદની ફી અને આગળની પ્રક્રિયા બુકિંગ પછી WhatsApp પર કન્ફર્મ થશે.</p></div>
 </div>
 
 <div class="order-section"><h4>2️⃣ જરૂરી ડોક્યુમેન્ટ્સ — Tick કરેલા સર્વિસ મુજબ</h4><p class="hint">નીચે Tick કરેલી સર્વિસ માટે જરૂરી ડોક્યુમેન્ટ્સ બતાવવામાં આવ્યા છે. WhatsApp પર આ જ ડોક્યુમેન્ટ્સ મોકલવા પડશે.</p><div class="svc-docs" id="svcDocsBox"></div></div>
@@ -336,9 +338,9 @@ function serviceWhatsApp(name){
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderApp(data){
  PVC_CARDS=data.pvcCards||[];SERVICES=data.services||[];
- const pvcCard=c=>'<article class="card">'+(c.featured?'<span class="featured-badge">Featured</span>':'')+'<div class="icon">'+esc(c.icon)+'</div><h3>'+esc(c.name)+'</h3><p>PVC કાર્ડ પ્રિન્ટિંગ — All India Courier</p><div class="card-foot"><a class="wa-btn" target="_blank" rel="noopener" href="'+serviceWhatsApp(c.name)+'">WhatsApp પર પૂછપરછ કરો</a></div></article>';
- const serviceCard=s=>'<article class="card searchable" data-cat="'+esc(s.cat||"online")+'" data-search="'+esc([s.name,s.en,...(s.docs||[])].join(" "))+'"><div class="icon">'+esc(s.icon||"📋")+'</div><h3>'+esc(s.name)+'</h3><div class="en">'+esc(s.en||"")+'</div><details><summary>📄 જરૂરી ડોક્યુમેન્ટ્સની યાદી જુઓ</summary><ul>'+(s.docs||[]).map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul></details><div class="card-foot"><div class="service-actions"><button type="button" class="order-btn" data-book-service="'+esc(s.name)+'">📅 એપોઇન્ટમેન્ટ</button><a class="wa-btn" target="_blank" rel="noopener" href="'+serviceWhatsApp(s.name)+'">WhatsApp સહાય</a></div></div></article>';
- document.getElementById("pvcHomeGrid").innerHTML=PVC_CARDS.map(pvcCard).join("");document.getElementById("featuredPvcGrid").innerHTML=PVC_CARDS.filter(c=>c.featured).map(pvcCard).join("");
+ const pvcCard=c=>'<article class="card">'+(c.featured?'<span class="featured-badge">Featured</span>':'')+'<div class="icon">'+esc(c.icon)+'</div><h3>'+esc(c.name)+'</h3><p>PVC કાર્ડ પ્રિન્ટિંગ — All India Courier</p><div class="card-foot"><button type="button" class="order-btn" data-book-service="PVC કાર્ડ પ્રિન્ટિંગ" data-pvc-card="'+esc(c.name)+'">📅 એપોઇન્ટમેન્ટ</button></div></article>';
+  const serviceCard=s=>'<article class="card searchable" data-cat="'+esc(s.cat||"online")+'" data-search="'+esc([s.name,s.en,...(s.docs||[])].join(" "))+'"><div class="icon">'+esc(s.icon||"📋")+'</div><h3>'+esc(s.name)+'</h3><div class="en">'+esc(s.en||"")+'</div><details><summary>📄 જરૂરી ડોક્યુમેન્ટ્સની યાદી જુઓ</summary><ul>'+(s.docs||[]).map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul></details><div class="card-foot"><button type="button" class="order-btn" data-book-service="'+esc(s.name)+'">📅 એપોઇન્ટમેન્ટ</button></div></article>';
+ document.getElementById("pvcHomeGrid").innerHTML=PVC_CARDS.map(pvcCard).join("");document.getElementById("featuredPvcGrid").innerHTML=PVC_CARDS.filter(c=>c.featured).map(pvcCard).join("");svcServiceSelect.innerHTML='<option value="">-- સર્વિસ પસંદ કરો --</option>'+SERVICES.map((x,i)=>'<option value="'+i+'">'+esc(x.name)+'</option>').join("");const pvcSelect=document.getElementById("svcPvcCardSelect");if(pvcSelect)pvcSelect.innerHTML='<option value="">-- કાર્ડ પસંદ કરો --</option>'+PVC_CARDS.map(c=>'<option value="'+esc(c.name)+'">'+esc(c.name)+'</option>').join("");
  const popular=SERVICES.filter(s=>s.name.includes("પાનકાર્ડ")||s.name.includes("આયુષ્માન")||s.name.includes("PM કિસાન")||s.name.includes("7-12"));
  document.getElementById("homePopularGrid").innerHTML=popular.map(serviceCard).join("");document.getElementById("featuredServicesGrid").innerHTML=SERVICES.filter(s=>s.featured).map(serviceCard).join("");document.getElementById("servicesGrid").innerHTML=SERVICES.map(serviceCard).join("");document.getElementById("schemesGrid").innerHTML=SERVICES.filter(s=>s.cat==="yojana").map(serviceCard).join("");document.getElementById("formsGrid").innerHTML=SERVICES.filter(s=>s.cat==="online"||s.cat==="dakhlo").map(serviceCard).join("");const fsel=document.getElementById("fService");if(fsel)fsel.innerHTML='<option value="">-- સર્વિસ પસંદ કરો --</option>'+SERVICES.map(x=>'<option>'+esc(x.name)+'</option>').join("");applyFilter();
 }
@@ -370,6 +372,8 @@ function selectedServices(){
 }
 
 function renderSelectedService(){
+  const pvcBox=document.getElementById("pvcBookingOptions");
+  if(pvcBox){const isPvc=selectedServices()[0]?.name==="PVC કાર્ડ પ્રિન્ટિંગ";pvcBox.hidden=!isPvc;document.getElementById("svcPvcCardSelect").required=!!isPvc;document.getElementById("svcPvcSoftCopy").required=!!isPvc;}
   const items=selectedServices();
   const icon=document.getElementById('svcSelectedIcon');
   const name=document.getElementById('svcSelectedName');
@@ -482,12 +486,14 @@ svcBookingTime.addEventListener('change',()=>{
   renderSvcSummary();
 });
 
+let pendingPvcCardName="";
 function openServiceBooking(preselect){
   document.getElementById('serviceFormView').style.display="block";
   document.getElementById('serviceSuccessView').style.display="none";
   hideSvcErr();
   const idx=SERVICES.findIndex(s=>s.name===preselect);
   svcServiceSelect.value=idx>=0?String(idx):"";
+  const pvcSelect=document.getElementById("svcPvcCardSelect");if(pvcSelect)pvcSelect.value=pendingPvcCardName||"";document.getElementById("svcPvcSoftCopy").value="";pendingPvcCardName="";
   document.getElementById('svcDocsStatus').value="";
   svcBookingDate.value="";
   refreshAppointmentSlots();
@@ -504,6 +510,8 @@ document.addEventListener('keydown',e=>{if(e.key==="Escape"&&serviceModal.classL
 function makeServiceText(o){
   const lines=["🙏 નમસ્કાર, શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ","📋 સર્વિસ બુકિંગ વિનંતી","——————————————","નામ: "+o.name,"મોબાઈલ (WhatsApp): "+o.phone];
   if(o.gram)lines.push("ગામ ／ શહેર: "+o.gram);
+  if(o.pvcCard)lines.push("PVC કાર્ડ પ્રકાર: "+o.pvcCard);
+  if(o.pvcSoftCopy)lines.push("PDF / સોફ્ટ કોપી: "+(o.pvcSoftCopy==="yes"?"ગ્રાહક પાસે તૈયાર છે":"ડાઉનલોડમાં મદદ જોઈએ છે"));
   lines.push("","પસંદ કરેલી સર્વિસ: "+o.item.name);
   lines.push("📅 બુકિંગની તારીખ: "+o.bookingDate);
   lines.push("🕒 બુકિંગનો સમય: "+formatSlot(o.bookingTime));
@@ -566,6 +574,11 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
     }
   }
   const docsStatus=document.getElementById('svcDocsStatus').value;
+  const isPvc=items[0].name==="PVC કાર્ડ પ્રિન્ટિંગ";
+  const pvcCard=isPvc?document.getElementById("svcPvcCardSelect").value:"";
+  const pvcSoftCopy=isPvc?document.getElementById("svcPvcSoftCopy").value:"";
+  if(isPvc&&!pvcCard){showSvcErr("કૃપા કરીને PVC કાર્ડનો પ્રકાર પસંદ કરો.");document.getElementById("svcPvcCardSelect").focus();return;}
+  if(isPvc&&!pvcSoftCopy){showSvcErr("કૃપા કરીને PDF / સોફ્ટ કોપીની સ્થિતિ પસંદ કરો.");document.getElementById("svcPvcSoftCopy").focus();return;}
   if(!docsStatus){showSvcErr("કૃપા કરીને ડોક્યુમેન્ટ્સની સ્થિતિ પસંદ કરો.");document.getElementById('svcDocsStatus').focus();return;}
   const name=document.getElementById('sName').value.trim();
   if(name.length<2){showSvcErr("કૃપા કરીને તમારું પૂરું નામ લખો.");document.getElementById('sName').focus();return;}
@@ -588,6 +601,8 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
       'Service: '+items[0].name,
       'Village/City: '+document.getElementById('sGram').value.trim(),
       'Documents: '+docsStatus,
+      isPvc?'PVC card: '+pvcCard:'',
+      isPvc?'PDF soft copy: '+(pvcSoftCopy==='yes'?'Customer has file':'Download assistance required'):'',
       'Customer note: '+document.getElementById('sMessage').value.trim()
     ].filter(Boolean).join(' | ');
     const {data,error}=await sb.rpc('create_booking_hold',{
@@ -609,7 +624,7 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
     return;
   }
   if(submitButton){submitButton.disabled=false;submitButton.textContent=originalButtonText;}
-  const o={name,phone,gram:document.getElementById('sGram').value.trim(),item:items[0],bookingDate,bookingTime,docsStatus,message:document.getElementById('sMessage').value.trim(),bookingId:hold.booking_id,bookingToken:hold.booking_access_token,bookingReference:hold.booking_reference};
+  const o={name,phone,gram:document.getElementById("sGram").value.trim(),item:items[0],bookingDate,bookingTime,docsStatus,pvcCard,pvcSoftCopy,message:document.getElementById("sMessage").value.trim(),bookingId:hold.booking_id,bookingToken:hold.booking_access_token,bookingReference:hold.booking_reference};
   const text=makeServiceText(o);
   const sv=document.getElementById('serviceSuccessView'),fv=document.getElementById('serviceFormView');
   fv.style.display="none";sv.style.display="block";
@@ -627,9 +642,9 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
 });
 
 // Open the selected service's individual booking form.
-document.addEventListener('click',e=>{
-  const sb=e.target.closest('[data-book-service]');
-  if(sb){e.preventDefault();openServiceBooking(sb.dataset.bookService);}
+document.addEventListener("click",e=>{
+  const sb=e.target.closest("[data-book-service]");
+  if(sb){e.preventDefault();pendingPvcCardName=sb.dataset.pvcCard||"";openServiceBooking(sb.dataset.bookService);}
 });
 
 
