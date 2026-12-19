@@ -674,11 +674,14 @@ document.getElementById("enquiryForm")?.addEventListener("submit",e=>{e.preventD
 </script>
 
 <script>
+  // Public customer pages must never reuse a saved Admin/Auth session. Keep this client anonymous.
   // Browser-safe Supabase publishable key. Never place a service-role/secret key here.
   const SRK_SUPABASE_URL = "https://ajdomjtvrwtunuzvetir.supabase.co";
   const SRK_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ZwmSeCNtHoGjI0Y8MFEloQ_RZz-5a-y";
   window.srkSupabaseReady = import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm")
-    .then(({ createClient }) => createClient(SRK_SUPABASE_URL, SRK_SUPABASE_PUBLISHABLE_KEY));
+    .then(({ createClient }) => createClient(SRK_SUPABASE_URL, SRK_SUPABASE_PUBLISHABLE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+    }));
 </script>
 
 <script>
