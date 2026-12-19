@@ -331,20 +331,5 @@
         "નજીકના પોલીસ સ્ટેશનનું નામ"
       ]
     }
-  ],
-  "payment": {
-    "upiId": "7202982766-2@okbizaxis",
-    "payeeName": "Mr. Vasava Kaushik Kumar",
-    "displayName": "Shri Radhe Krishna Digital Service",
-    "mobile": "+91 85115 66026",
-    "qrImage": "payment-qr.png",
-    "currency": "INR",
-    "screenshotRequiredWhenPaid": true,
-    "transactionIdRequiredWhenPaid": true,
-    "instructions": [
-      "Google Pay, PhonePe, Paytm અથવા કોઈપણ UPI એપથી QR સ્કેન કરો.",
-      "બુકિંગની કુલ રકમ જાતે દાખલ કરીને પેમેન્ટ કરો.",
-      "પેમેન્ટ સફળ થયા પછી UPI Transaction ID અને સ્ક્રીનશોટ WhatsApp પર મોકલો."
-    ]
-  }
+  ]
 }
