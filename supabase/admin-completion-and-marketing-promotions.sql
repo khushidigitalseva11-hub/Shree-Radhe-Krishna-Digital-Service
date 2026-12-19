@@ -85,7 +85,7 @@ create policy "Admins delete website promotion files"
 create or replace function public.admin_mark_booking_completed(p_booking_id uuid)
 returns text
 language plpgsql
-security definer
+security invoker
 set search_path to ''
 as $function$
 begin
