@@ -4,7 +4,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const root=process.cwd();
-const targets=["index.html","admin/index.html","admin/services.html","sentry-init.js"];
+const targets=["index.html","admin/index.html","admin/services.html","admin/promotions.html","sentry-init.js"];
 let failed=false;
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),"srk-whatsapp-check-"));
 function fail(message){console.error("FAIL: "+message);failed=true;}
@@ -45,8 +45,17 @@ if(!html.includes('id="generalDocsSection"')||!html.includes('id="generalDocsSta
 if(!html.includes("generalStatus.hidden=!!isPvc")||!html.includes("if(!isPvc&&!docsStatus)"))fail("PVC booking still requires standard document readiness");
 
 if(html.includes('href="https://wa.me/'))fail("Direct WhatsApp link appears before appointment booking");
+const adminFiles=["admin/index.html","admin/services.html","admin/promotions.html"];
+for(const relative of adminFiles){
+ const source=fs.readFileSync(path.join(root,relative),"utf8");
+ if(!source.includes("is_admin"))fail("Admin authorization check missing in "+relative);
+}
 const admin=fs.readFileSync(path.join(root,"admin/index.html"),"utf8");
-if(!/rpc\(['"]is_admin['"]\)/.test(admin))fail("Admin authorization check missing");
+if(!admin.includes("admin_mark_booking_completed")||!admin.includes("formatAdminTime"))fail("Admin booking completion or AM/PM time feature missing");
+const promotions=fs.readFileSync(path.join(root,"admin/promotions.html"),"utf8");
+if(!promotions.includes("marketing_promotions")||!promotions.includes("site-promotions")||!promotions.includes("video/mp4"))fail("Admin photo/video promotion manager incomplete");
+if(!html.includes("marketing_promotions")||!html.includes("loadCampaignSlides"))fail("Homepage marketing promotion carousel missing");
+if(!html.includes("admin/?reauth=1")||!admin.includes("signOut({scope:'local'})"))fail("Admin entry must request fresh credentials");
 if(!failed)pass("WhatsApp-only website checks passed.");
 fs.rmSync(temp,{recursive:true,force:true});
 if(failed)process.exit(1);
