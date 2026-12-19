@@ -190,7 +190,7 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 <div class="grid" id="servicesGrid"></div>
 <div class="no-result" id="noResult">😔 આ સર્વિસ મળી નથી. WhatsApp પર પૂછો — <a href="https://wa.me/918511566026" target="_blank" rel="noopener" style="color:var(--green-d);font-weight:800">8511566026</a></div>
 <div class="notice"><strong>નોંધ:</strong> ચાર્જ માટે WhatsApp પર પૂછો. આગળની પ્રક્રિયા WhatsApp પર સમજાવવામાં આવશે.</div>
-<div class="notice" style="margin-top:14px"><strong>બુકિંગની રીત:</strong> સર્વિસ પસંદ કરીને WhatsApp પર મેસેજ કરો. અમારી ટીમ આગળની પ્રક્રિયા સમજાવશે.</div>
+<div class="notice" style="margin-top:14px"><strong>બુકિંગની રીત:</strong> સર્વિસ પસંદ કરીને “વેબસાઇટ પર એપોઇન્ટમેન્ટ બુક કરો” બટન દબાવો. તારીખ અને સમય પસંદ કરીને બુકિંગ નોંધાવો. ચાર્જ, દસ્તાવેજો અંગે મદદ અને આગળની પ્રક્રિયા WhatsApp પર કન્ફર્મ થશે.</div>
 </div></section>
 
 <section class="page" id="page-schemes"><div class="container">
@@ -297,18 +297,32 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 <script>
 const WA_NUMBER="918511566026";let PVC_CARDS=[],SERVICES=[];
 function waLink(message){return "https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(message);}
-function serviceWhatsApp(name){return waLink("નમસ્તે, મારે "+name+" માટે માહિતી અને બુકિંગ કરાવવું છે.");}
+function serviceWhatsApp(name){
+ const service=SERVICES.find(s=>s.name===name);
+ const docs=Array.isArray(service?.docs)&&service.docs.length?service.docs.map((d,i)=>(i+1)+". "+d).join("\n"):"દસ્તાવેજોની યાદી કૃપા કરીને મોકલશો.";
+ return waLink("🙏 નમસ્તે, શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ\n\nમારે "+name+" માટે માહિતી જોઈએ છે.\n\n📄 જરૂરી દસ્તાવેજો વિશે:\n"+docs+"\n\nકૃપા કરીને આ સર્વિસના ચાર્જ, પ્રક્રિયા અને ઉપલબ્ધ એપોઇન્ટમેન્ટ વિશે જણાવશો.\n\nહું વેબસાઇટ પરથી એપોઇન્ટમેન્ટ બુક કરીશ. આભાર.");
+}
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function renderApp(data){
  PVC_CARDS=data.pvcCards||[];SERVICES=data.services||[];
  const pvcCard=c=>'<article class="card">'+(c.featured?'<span class="featured-badge">Featured</span>':'')+'<div class="icon">'+esc(c.icon)+'</div><h3>'+esc(c.name)+'</h3><p>PVC કાર્ડ પ્રિન્ટિંગ — All India Courier</p><div class="card-foot"><a class="wa-btn" target="_blank" rel="noopener" href="'+serviceWhatsApp(c.name)+'">WhatsApp પર પૂછપરછ કરો</a></div></article>';
- const serviceCard=s=>'<article class="card searchable" data-cat="'+esc(s.cat||"online")+'"><div class="icon">'+esc(s.icon||"📋")+'</div><h3>'+esc(s.name)+'</h3><div class="en">'+esc(s.en||"")+'</div><details><summary>જરૂરી ડોક્યુમેન્ટ્સ</summary><ul>'+(s.docs||[]).map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul></details><div class="card-foot"><button type="button" class="wa-btn" data-book-service="'+esc(s.name)+'">વેબસાઇટ પર એપોઇન્ટમેન્ટ બુક કરો</button><a class="wa-btn" target="_blank" rel="noopener" href="'+serviceWhatsApp(s.name)+'">WhatsApp પર પૂછપરછ કરો</a></div></article>';
+ const serviceCard=s=>'<article class="card searchable" data-cat="'+esc(s.cat||"online")+'" data-search="'+esc([s.name,s.en,...(s.docs||[])].join(" "))+'"><div class="icon">'+esc(s.icon||"📋")+'</div><h3>'+esc(s.name)+'</h3><div class="en">'+esc(s.en||"")+'</div><details><summary>📄 જરૂરી ડોક્યુમેન્ટ્સની યાદી જુઓ</summary><ul>'+(s.docs||[]).map(d=>'<li>'+esc(d)+'</li>').join("")+'</ul></details><div class="card-foot"><button type="button" class="order-btn" data-book-service="'+esc(s.name)+'">📅 વેબસાઇટ પર એપોઇન્ટમેન્ટ બુક કરો</button><a class="wa-btn" target="_blank" rel="noopener" href="'+serviceWhatsApp(s.name)+'">💬 WhatsApp Quick Support</a></div></article>';
  document.getElementById("pvcHomeGrid").innerHTML=PVC_CARDS.map(pvcCard).join("");document.getElementById("featuredPvcGrid").innerHTML=PVC_CARDS.filter(c=>c.featured).map(pvcCard).join("");
  const popular=SERVICES.filter(s=>s.name.includes("પાનકાર્ડ")||s.name.includes("આયુષ્માન")||s.name.includes("PM કિસાન")||s.name.includes("7-12"));
  document.getElementById("homePopularGrid").innerHTML=popular.map(serviceCard).join("");document.getElementById("featuredServicesGrid").innerHTML=SERVICES.filter(s=>s.featured).map(serviceCard).join("");document.getElementById("servicesGrid").innerHTML=SERVICES.map(serviceCard).join("");document.getElementById("schemesGrid").innerHTML=SERVICES.filter(s=>s.cat==="yojana").map(serviceCard).join("");document.getElementById("formsGrid").innerHTML=SERVICES.filter(s=>s.cat==="online"||s.cat==="dakhlo").map(serviceCard).join("");const fsel=document.getElementById("fService");if(fsel)fsel.innerHTML='<option value="">-- સર્વિસ પસંદ કરો --</option>'+SERVICES.map(x=>'<option>'+esc(x.name)+'</option>').join("");applyFilter();
 }
 let activeCat="all";const searchInput=document.getElementById("serviceSearch");
-function applyFilter(){const q=(searchInput?.value||"").trim().toLowerCase();let count=0;document.querySelectorAll("#servicesGrid .searchable").forEach(card=>{const show=(activeCat==="all"||card.dataset.cat===activeCat)&&card.textContent.toLowerCase().includes(q);card.style.display=show?"":"none";if(show)count++;});const no=document.getElementById("noResult");if(no)no.style.display=count?"none":"block";}
+function normalizeSearch(value){return String(value||"").toLocaleLowerCase("gu").normalize("NFKC").replace(/[\\s\\-_/\\.]+/g," ").trim();}
+function applyFilter(){
+ const q=normalizeSearch(searchInput?.value||"");let count=0;
+ document.querySelectorAll("#servicesGrid .searchable").forEach(card=>{
+  const searchable=normalizeSearch(card.dataset.search||card.textContent);
+  const matches=!q||q.split(" ").filter(Boolean).every(term=>searchable.includes(term));
+  const show=(activeCat==="all"||card.dataset.cat===activeCat)&&matches;
+  card.style.display=show?"":"none";if(show)count++;
+ });
+ const no=document.getElementById("noResult");if(no)no.style.display=count?"none":"block";
+}
 searchInput?.addEventListener("input",applyFilter);document.getElementById("searchBtn")?.addEventListener("click",applyFilter);document.querySelectorAll("#catChips .chip").forEach(ch=>ch.addEventListener("click",()=>{document.querySelectorAll("#catChips .chip").forEach(x=>x.classList.remove("active"));ch.classList.add("active");activeCat=ch.dataset.cat;applyFilter();}));
 // ===== PROFESSIONAL SINGLE-SERVICE BOOKING LOGIC =====
 const serviceModal=document.getElementById('serviceModal'),
