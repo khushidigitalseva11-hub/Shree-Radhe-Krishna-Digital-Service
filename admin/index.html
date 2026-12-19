@@ -39,6 +39,10 @@ main{max-width:1240px;margin:0 auto;padding:20px}
 #bookings th,#bookings td{padding:10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 #documents article{background:#fbfdff}
 #documents a{display:inline-block;margin:8px 12px 0 0;font-weight:700}
+.booking-actions{display:flex;gap:6px;align-items:center;min-width:230px}
+.booking-actions button,.booking-actions a{display:inline-block;width:auto;margin:0;padding:7px 9px;border:0;border-radius:7px;text-decoration:none;font-size:.82rem;font-weight:800;white-space:nowrap}
+.booking-actions button{background:#1763a6;color:#fff}.booking-actions a{background:#16a34a;color:#fff}
+.booking-actions button:disabled{opacity:.6;cursor:wait}
 .delete-document{width:auto!important}
 button:focus,input:focus{outline:3px solid #b9d8f6;outline-offset:1px}
 @media(max-width:760px){main{padding:10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.brandbar{align-items:flex-start}.actions{flex-wrap:wrap}.actions button,.actions a{flex:1}.search{max-width:none!important;width:100%}}
@@ -50,7 +54,7 @@ button:focus,input:focus{outline:3px solid #b9d8f6;outline-offset:1px}
 <div class="card brandbar"><div><h1>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ</h1><p>Admin Control Panel · બુકિંગ અને દસ્તાવેજો મેનેજમેન્ટ</p></div><div class="brandmark">🏢</div></div>
 <section id="login" class="card login-wrap"><div class="brandmark" style="margin:0 auto 12px;background:#eaf3fc;color:#1763a6">🔐</div><h2 style="text-align:center">Admin Login</h2><p class="muted" style="text-align:center">ફક્ત અધિકૃત Admin જ અહીં પ્રવેશી શકે છે.</p><label for="email">Admin Email</label><input id="email" type="email" autocomplete="username" placeholder="તમારું Admin Email"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="તમારો Password"><button type="button" id="togglePassword" class="secondary">પાસવર્ડ બતાવો</button><button id="loginBtn" class="primary">સુરક્ષિત Login કરો</button><div class="login-note">તમારું Admin Email અને Password Supabase Auth માંથી જ ચકાસવામાં આવે છે. વેબસાઇટમાં કોઈ નવો અથવા ડિફોલ્ટ પાસવર્ડ બનાવવામાં આવ્યો નથી.</div><p id="loginMsg" class="err"></p></section>
 <section id="dashboard" class="hidden">
-<div class="card"><div class="admin-top"><div><h2 style="margin:0">Admin Dashboard</h2><p id="msg" class="muted" style="margin:5px 0 0">ડેટા લોડ થઈ રહ્યો છે...</p></div><div class="actions"><a href="./services.html" style="display:inline-block;padding:12px;background:#eef3fa;color:#174a8b;border-radius:9px;text-decoration:none;font-weight:700">🛠️ સર્વિસ મેનેજમેન્ટ</a><button id="refresh" class="secondary" style="max-width:120px">↻ Refresh</button><button id="logout" class="secondary" style="max-width:100px">Logout</button></div></div><nav class="admin-nav"><a href="#bookingsPanel">📅 બુકિંગ</a><a href="#documentsPanel">📄 ગ્રાહક દસ્તાવેજો</a><a href="./services.html">🛠️ સર્વિસ મેનેજમેન્ટ</a></nav></div>
+<div class="card"><div class="admin-top"><div><h2 style="margin:0">Admin Dashboard</h2><p id="msg" class="muted" style="margin:5px 0 0">ડેટા લોડ થઈ રહ્યો છે...</p></div><div class="actions"><a href="./services.html" style="display:inline-block;padding:12px;background:#eef3fa;color:#174a8b;border-radius:9px;text-decoration:none;font-weight:700">🛠️ સર્વિસ મેનેજમેન્ટ</a><a href="./promotions.html" style="display:inline-block;padding:12px;background:#eef3fa;color:#174a8b;border-radius:9px;text-decoration:none;font-weight:700">🖼️ પ્રમોશન</a><button id="refresh" class="secondary" style="max-width:120px">↻ Refresh</button><button id="logout" class="secondary" style="max-width:100px">Logout</button></div></div><nav class="admin-nav"><a href="#bookingsPanel">📅 બુકિંગ</a><a href="#documentsPanel">📄 ગ્રાહક દસ્તાવેજો</a><a href="./services.html">🛠️ સર્વિસ મેનેજમેન્ટ</a><a href="./promotions.html">🖼️ ફોટો / વિડિયો પ્રમોશન</a></nav></div>
 <div class="stats"><div class="stat">કુલ બુકિંગ<strong id="statBookings">—</strong></div><div class="stat">દસ્તાવેજો<strong id="statDocuments">—</strong></div><div class="stat">આજના બુકિંગ<strong id="statToday">—</strong></div></div>
 <div class="card" id="bookingsPanel"><div class="section-head"><div><h2>📅 તમામ બુકિંગ</h2><p class="muted">ગ્રાહક, સેવા, તારીખ અને સમય.</p></div><input id="bookingSearch" class="search" type="search" placeholder="નામ, મોબાઈલ અથવા રેફરન્સ શોધો"></div><div id="bookings" style="overflow:auto"></div></div>
 <div class="card" id="documentsPanel"><div class="section-head"><div><h2>📄 Customer Documents</h2><p class="muted">કામ પૂર્ણ થયા પછી જ દસ્તાવેજ કાયમી ડિલીટ કરો.</p></div><input id="documentSearch" class="search" type="search" placeholder="ગ્રાહક અથવા ફાઇલ શોધો"></div><div id="documents" style="overflow:auto"></div></div>
@@ -62,6 +66,19 @@ import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2
 const sb=createClient('https://ajdomjtvrwtunuzvetir.supabase.co','sb_publishable_ZwmSeCNtHoGjI0Y8MFEloQ_RZz-5a-y');
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function formatAdminTime(value){
+ const parts=String(value||'').split(':');const hour=Number(parts[0]);const minute=String(parts[1]||'00').padStart(2,'0');
+ if(!Number.isInteger(hour)||hour<0||hour>23)return String(value||'—');
+ return String(hour%12||12).padStart(2,'0')+':'+minute+' '+(hour>=12?'PM':'AM');
+}
+async function markBookingComplete(id,button){
+ if(!confirm('શું આ બુકિંગનું કામ પૂર્ણ થઈ ગયું છે?\n\nકામ પૂર્ણ થયા પછી ગ્રાહકને WhatsApp પર જાણ કરી શકશો.'))return;
+ button.disabled=true;button.textContent='સેવ થઈ રહ્યું છે...';
+ const{error}=await sb.rpc('admin_mark_booking_completed',{p_booking_id:id});
+ if(error){alert('કામ પૂર્ણ તરીકે નોંધાયું નથી: '+error.message);button.disabled=false;button.textContent='✅ કામ પૂર્ણ';return;}
+ await load();
+ alert('બુકિંગ કામ પૂર્ણ તરીકે નોંધાયું. હવે આ બુકિંગની સામેનું WhatsApp બટન દબાવી ગ્રાહકને મેસેજ મોકલો.');
+}
 async function setSession(){
  const {data:{session}}=await sb.auth.getSession();
  if(session){
@@ -87,11 +104,17 @@ async function load(){
   const rows=safeBookings.map(b=>{
    const status=b.booking_status==='confirmed'?'કન્ફર્મ':b.booking_status==='pending'?'બાકી':b.booking_status==='cancelled'?'રદ':b.booking_status==='completed'?'પૂર્ણ':b.booking_status==='expired'?'સમય પૂર્ણ':b.booking_status==='payment_submitted'?'જૂનું પેમેન્ટ-સબમિટ બુકિંગ':b.booking_status;
    const phone=String(b.mobile||'').replace(/\\D/g,'');
-   const message='નમસ્કાર '+(b.customer_name||'')+', તમારું '+(b.service_name||'સર્વિસ')+' બુકિંગ નોંધાયું છે. તારીખ: '+b.booking_date+' | સમય: '+b.booking_time+'. પસંદ કરેલી તારીખે પેમેન્ટ અને આગળની પ્રક્રિયા માટે અમારી ટીમ સંપર્ક કરશે. બુકિંગ રેફરન્સ: '+(b.booking_reference||'—')+'. — શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ';
-   const wa=phone?'<a href="https://wa.me/91'+phone+'?text='+encodeURIComponent(message)+'" target="_blank" rel="noopener" style="display:inline-block;padding:7px 9px;background:#16a34a;color:#fff;border-radius:7px;text-decoration:none;font-weight:700;white-space:nowrap">WhatsApp</a>':'—';
-   return '<tr><td>'+esc(b.customer_name)+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.service_name)+'</td><td>'+esc(b.booking_date)+'</td><td>'+esc(b.booking_time)+'</td><td>'+esc(status)+'</td><td>'+esc(b.booking_reference||'—')+'</td><td>'+wa+'</td></tr>';
+   const time=formatAdminTime(b.booking_time);
+   const isCompleted=b.booking_status==='completed';
+   const message=isCompleted
+    ?'નમસ્તે '+(b.customer_name||'ગ્રાહક')+'જી, તમારું '+(b.service_name||'સર્વિસ')+'નું કામ સફળતાપૂર્વક પૂર્ણ થયું છે. બુકિંગ તારીખ: '+b.booking_date+' | સમય: '+time+'. બુકિંગ રેફરન્સ: '+(b.booking_reference||'—')+'. આભાર. — શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ'
+    :'નમસ્તે '+(b.customer_name||'')+'જી, તમારું '+(b.service_name||'સર્વિસ')+' બુકિંગ નોંધાઈ ગયું છે. તારીખ: '+b.booking_date+' | સમય: '+time+'. અમારી ટીમ ચાર્જ અને આગળની પ્રક્રિયા માટે WhatsApp પર સંપર્ક કરશે. બુકિંગ રેફરન્સ: '+(b.booking_reference||'—')+'. — શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ';
+   const wa=phone?'<a href="https://wa.me/91'+phone+'?text='+encodeURIComponent(message)+'" target="_blank" rel="noopener">'+(isCompleted?'✅ કામ પૂર્ણ મેસેજ':'WhatsApp મેસેજ')+'</a>':'—';
+   const completeButton=(!isCompleted&&['confirmed','payment_submitted'].includes(b.booking_status))?'<button type="button" data-booking-complete="'+esc(b.booking_id)+'">✅ કામ પૂર્ણ</button>':'';
+   return '<tr><td>'+esc(b.customer_name)+'</td><td>'+esc(b.mobile)+'</td><td>'+esc(b.service_name)+'</td><td>'+esc(b.booking_date)+'</td><td>'+esc(time)+'</td><td>'+esc(status)+'</td><td>'+esc(b.booking_reference||'—')+'</td><td><div class="booking-actions">'+completeButton+wa+'</div></td></tr>';
   }).join('');
-  $('bookings').innerHTML='<table id="bookingsTable" style="width:100%;border-collapse:collapse;min-width:760px"><thead><tr><th>ગ્રાહક</th><th>મોબાઈલ</th><th>સેવા</th><th>તારીખ</th><th>સમય</th><th>બુકિંગ સ્થિતિ</th><th>બુકિંગ રેફરન્સ</th><th>સંપર્ક</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  $('bookings').innerHTML='<table id="bookingsTable" style="width:100%;border-collapse:collapse;min-width:980px"><thead><tr><th>ગ્રાહક</th><th>મોબાઈલ</th><th>સેવા</th><th>તારીખ</th><th>સમય</th><th>બુકિંગ સ્થિતિ</th><th>બુકિંગ રેફરન્સ</th><th>કામ / ગ્રાહક મેસેજ</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  $('bookings').querySelectorAll('[data-booking-complete]').forEach(button=>{button.onclick=()=>markBookingComplete(button.dataset.bookingComplete,button);});
  }
  const {data:docs,error:docsError}=await sb.rpc('admin_get_booking_documents');
  if(docsError){$('documents').textContent='ડોક્યુમેન્ટ્સ લોડ કરવામાં ભૂલ: '+docsError.message;}
@@ -130,5 +153,14 @@ $('loginBtn').onclick=async()=>{
  if(error){$('loginMsg').textContent=error.message;return} $('password').value='';await setSession();
 };
 $('refresh').onclick=load;$('logout').onclick=async()=>{await sb.auth.signOut();await setSession()};
-await setSession();
+async function bootAdmin(){
+ const requireFreshLogin=new URLSearchParams(window.location.search).get('reauth')==='1';
+ if(requireFreshLogin){
+  const{error}=await sb.auth.signOut({scope:'local'});
+  window.history.replaceState({},document.title,window.location.pathname);
+  if(error){$('login').classList.remove('hidden');$('dashboard').classList.add('hidden');$('loginMsg').textContent='સુરક્ષિત રીતે ફરી Login કરી શકાયું નથી. પેજ રિફ્રેશ કરીને ફરી પ્રયાસ કરો.';return;}
+ }
+ await setSession();
+}
+bootAdmin();
 </script></body></html>
