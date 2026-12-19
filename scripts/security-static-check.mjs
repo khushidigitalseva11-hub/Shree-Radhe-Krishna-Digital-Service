@@ -39,6 +39,8 @@ for(const relative of publicFiles){
 }
 const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
 if(!html.includes("918511566026")||!html.includes("WhatsApp પર બુકિંગ મોકલો"))fail("Post-booking WhatsApp handoff missing");
+if(!html.includes("persistSession: false")||!html.includes("autoRefreshToken: false")||!html.includes("detectSessionInUrl: false"))fail("Public website Supabase client must not reuse Admin/Auth sessions");
+
 if(!html.includes('id="generalDocsSection"')||!html.includes('id="generalDocsStatusSection"')||!html.includes('id="pvcBookingOptions"'))fail("Separate standard-service and PVC booking sections missing");
 if(!html.includes("generalStatus.hidden=!!isPvc")||!html.includes("if(!isPvc&&!docsStatus)"))fail("PVC booking still requires standard document readiness");
 
