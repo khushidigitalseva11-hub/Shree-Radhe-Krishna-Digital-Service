@@ -119,4 +119,6 @@ end;
 $function$;
 
 revoke all on function public.admin_mark_booking_completed(uuid) from public, anon, authenticated;
+-- Row-level security policy 'Admin manages bookings' still restricts these privileges to admins.
+grant select, update on public.bookings to authenticated;
 grant execute on function public.admin_mark_booking_completed(uuid) to authenticated;
