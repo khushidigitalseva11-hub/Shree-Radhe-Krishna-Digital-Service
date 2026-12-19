@@ -187,6 +187,36 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 .modal-overlay.success-mode .panel .hint{font-size:.8rem}
 @media(max-width:640px){.modal-overlay.success-mode{padding:10px}.modal-overlay.success-mode .modal{max-height:calc(100dvh - 20px);border-radius:19px}.modal-overlay.success-mode #serviceSuccessView{padding:22px 16px}.booking-success h2{font-size:1.3rem}.success-details{gap:7px}.success-detail{padding:9px}.success-detail strong{font-size:.83rem}.success-reference{padding:10px 12px}}
 
+
+/* Admin-managed marketing campaigns appear in the existing homepage promo slider. */
+.promo-slide.promo-campaign{align-items:stretch;padding:24px 26px 48px;background:linear-gradient(135deg,#f7fbff,#e5f1ff)}
+.promo-campaign-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(155px,.95fr);gap:18px;align-items:center;width:100%;height:100%}
+.promo-campaign-copy{min-width:0;z-index:1}
+.promo-campaign-copy .promo-kicker{margin-bottom:8px}
+.promo-campaign-copy h2{max-width:none!important;font-size:clamp(1.3rem,2.15vw,1.9rem);margin:8px 0;color:#122c49}
+.promo-campaign-copy p{max-width:none!important;font-size:.9rem;line-height:1.5;color:#53677c}
+.promo-campaign-until{display:block;margin-top:11px;color:#a34b0a;font-weight:800;font-size:.78rem}
+.promo-campaign-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;padding:9px 13px;border:0;border-radius:999px;background:#18a957;color:#fff;text-decoration:none;font:inherit;font-size:.83rem;font-weight:900;cursor:pointer}
+.promo-campaign-cta:hover{background:#128746}
+.promo-campaign-media{height:225px;min-width:0;border-radius:16px;overflow:hidden;background:#dce7f1;box-shadow:0 12px 24px rgba(18,43,70,.17)}
+.promo-campaign-media img,.promo-campaign-media video{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){
+ .promo-slide.promo-campaign{padding:20px 20px 48px}
+ .promo-campaign-layout{grid-template-columns:minmax(0,1fr) minmax(120px,.85fr);gap:12px}
+ .promo-campaign-media{height:185px}
+ .promo-campaign-copy h2{font-size:1.25rem;line-height:1.22}
+ .promo-campaign-copy p{font-size:.8rem}
+}
+@media(max-width:420px){
+ .promo-slide.promo-campaign{padding:18px 15px 46px}
+ .promo-campaign-layout{grid-template-columns:minmax(0,1fr) 112px;gap:9px}
+ .promo-campaign-media{height:148px;border-radius:12px}
+ .promo-campaign-copy h2{font-size:1.08rem}
+ .promo-campaign-copy p{font-size:.75rem;line-height:1.35}
+ .promo-campaign-cta{font-size:.76rem;padding:8px 10px}
+ .promo-campaign-until{font-size:.7rem}
+}
+
 </style>
 </head>
 <body>
@@ -200,7 +230,7 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 <nav id="mainNav">
 <a href="#home" data-nav="home" class="active">Home</a><a href="#featured" data-nav="featured">Featured</a><a href="#services" data-nav="services">Services</a><a href="#schemes" data-nav="schemes">CSC Schemes</a><a href="#digital-gujarat" data-nav="digital-gujarat">Digital Gujarat</a><a href="#online-forms" data-nav="online-forms">Online Forms</a><a href="#contact" data-nav="contact">Contact</a>
 <a href="https://www.instagram.com/digital.gujarat.radhe_krishna/" target="_blank" rel="noopener">📷 Instagram</a>
-<a href="admin/" class="admin-nav-link" style="background:#174a8b;color:#fff!important;border-radius:999px;padding:9px 12px;font-weight:800;margin-left:6px">🔐 Admin Login</a>
+<a href="admin/?reauth=1" class="admin-nav-link style="background:#174a8b;color:#fff!important;border-radius:999px;padding:9px 12px;font-weight:800;margin-left:6px">🔐 Admin Login</a>
 <button type="button" class="nav-cta" data-book-service="">એપોઇન્ટમેન્ટ</button>
 </nav></div></header>
 <main>
@@ -223,7 +253,7 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 <article class="promo-slide promo-digital" aria-hidden="true"><span class="promo-kicker">ડિજિટલ સેવાઓ</span><div class="promo-art" aria-hidden="true"><span class="promo-symbol">✦</span><span class="promo-orbit">●</span></div><h2>સરકારી અને ડિજિટલ સેવાઓ</h2><p>PAN • આધાર • આયુષ્માન • PF • ઈ-શ્રમ અને વધુ.</p><span class="promo-foot">એક જ સ્થળે અનેક સેવાઓ</span></article>
 <article class="promo-slide promo-booking" aria-hidden="true"><span class="promo-kicker">સરળ પ્રક્રિયા</span><div class="promo-art" aria-hidden="true"><span class="promo-calendar">📅</span><span class="promo-check">✓</span></div><h2>ઓનલાઈન એપોઇન્ટમેન્ટ</h2><p>વેબસાઇટ પર તારીખ અને સમય પસંદ કરીને બુકિંગ કરો.</p><span class="promo-foot">બુકિંગ પછી WhatsApp પર સંપર્ક</span></article>
 </div>
-<div class="promo-controls"><div class="promo-dots" role="group" aria-label="પ્રમોશન પસંદ કરો"><button type="button" class="promo-dot active" aria-label="પ્રમોશન 1" aria-pressed="true"></button><button type="button" class="promo-dot" aria-label="પ્રમોશન 2" aria-pressed="false"></button><button type="button" class="promo-dot" aria-label="પ્રમોશન 3" aria-pressed="false"></button></div><span class="promo-caption">અમારી સેવાઓ • એક જ સ્થળે</span></div>
+<div class="promo-controls"><div class="promo-dots" role="group" aria-label="પ્રમોશન પસંદ કરો"></div><span class="promo-caption">અમારી સેવાઓ • એક જ સ્થળે</span></div>
 </div>
 </div></div>
 
@@ -774,21 +804,66 @@ document.getElementById("enquiryForm")?.addEventListener("submit",e=>{e.preventD
 (function(){
  const slider=document.querySelector('.promo-slider');
  if(!slider)return;
- const slides=[...slider.querySelectorAll('.promo-slide')];
- const dots=[...slider.querySelectorAll('.promo-dot')];
+ const dotsHost=slider.querySelector('.promo-dots');
  let active=0,timer=null;
+ function slides(){return [...slider.querySelectorAll('.promo-slide')];}
  function show(index){
-  active=(index+slides.length)%slides.length;
-  slides.forEach((slide,i)=>{const on=i===active;slide.classList.toggle('is-active',on);slide.setAttribute('aria-hidden',String(!on));});
-  dots.forEach((dot,i)=>{const on=i===active;dot.classList.toggle('active',on);dot.setAttribute('aria-pressed',String(on));});
+  const all=slides();if(!all.length)return;
+  active=(index+all.length)%all.length;
+  all.forEach((slide,i)=>{
+   const on=i===active;slide.classList.toggle('is-active',on);slide.setAttribute('aria-hidden',String(!on));
+   if(!on)slide.querySelectorAll('video').forEach(v=>v.pause());
+  });
+  dotsHost?.querySelectorAll('.promo-dot').forEach((dot,i)=>{const on=i===active;dot.classList.toggle('active',on);dot.setAttribute('aria-pressed',String(on));});
  }
- function restart(){if(timer)clearInterval(timer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(active+1),5000);}
- dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);restart();}));
+ function restart(){if(timer)clearInterval(timer);if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>show(active+1),6000);}
+ function init(){
+  if(timer)clearInterval(timer);
+  const all=slides();
+  if(dotsHost){
+   dotsHost.innerHTML=all.map((_,i)=>'<button type="button" class="promo-dot'+(i===0?' active':'')+'" aria-label="પ્રમોશન '+(i+1)+'" aria-pressed="'+(i===0?'true':'false')+'"></button>').join('');
+   dotsHost.querySelectorAll('.promo-dot').forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);restart();}));
+  }
+  active=0;show(0);restart();
+ }
  slider.addEventListener('mouseenter',()=>{if(timer)clearInterval(timer);});
  slider.addEventListener('mouseleave',restart);
  slider.addEventListener('focusin',()=>{if(timer)clearInterval(timer);});
  slider.addEventListener('focusout',restart);
- show(0);restart();
+ window.initPromoSlider=init;
+ init();
+
+ function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+ function displayDate(iso){return String(iso||'').split('-').reverse().join('/');}
+ async function loadCampaignSlides(){
+  try{
+   const sb=await window.srkSupabaseReady;
+   const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata'}).format(new Date());
+   const{data:campaigns,error}=await sb.from('marketing_promotions').select('*').eq('is_active',true).lte('start_date',today).gte('end_date',today).order('sort_order',{ascending:true}).order('created_at',{ascending:false});
+   if(error||!campaigns?.length)return;
+   const serviceIds=[...new Set(campaigns.map(p=>p.service_id).filter(Boolean))];
+   let serviceMap=new Map();
+   if(serviceIds.length){
+    const{data:serviceRows}=await sb.from('services').select('id,service_name').in('id',serviceIds);
+    serviceMap=new Map((serviceRows||[]).map(x=>[x.id,x.service_name]));
+   }
+   const track=slider.querySelector('.promo-track');
+   const html=campaigns.map(p=>{
+    const media=sb.storage.from('site-promotions').getPublicUrl(p.media_path).data.publicUrl;
+    const mediaHtml=p.media_type==='video'
+      ?'<video controls playsinline preload="metadata" aria-label="'+escapeHtml(p.title)+'"><source src="'+escapeHtml(media)+'"></video>'
+      :'<img loading="lazy" src="'+escapeHtml(media)+'" alt="'+escapeHtml(p.title)+'">';
+    const serviceName=p.service_id?serviceMap.get(p.service_id):"";
+    const cta=serviceName
+      ?'<button type="button" class="promo-campaign-cta" data-book-service="'+escapeHtml(serviceName)+'">'+escapeHtml(p.button_label||'એપોઇન્ટમેન્ટ')+' →</button>'
+      :'<a href="#services" data-nav="services" class="promo-campaign-cta">'+escapeHtml(p.button_label||'વધુ જાણો')+' →</a>';
+    return '<article class="promo-slide promo-campaign" aria-hidden="true"><div class="promo-campaign-layout"><div class="promo-campaign-copy"><span class="promo-kicker">નવી સેવા / હાલનું પ્રમોશન</span><h2>'+escapeHtml(p.title)+'</h2><p>'+escapeHtml(p.description||'વિગતો અને બુકિંગ માટે અમારી વેબસાઇટ જુઓ.')+'</p><span class="promo-campaign-until">આ તારીખ સુધી ઉપલબ્ધ: '+displayDate(p.end_date)+'</span>'+cta+'</div><div class="promo-campaign-media">'+mediaHtml+'</div></div></article>';
+   }).join('');
+   track.insertAdjacentHTML('afterbegin',html);
+   init();
+  }catch(error){console.warn('Website promotions could not be loaded.',error);}
+ }
+ loadCampaignSlides();
 })();
 </script>
 
