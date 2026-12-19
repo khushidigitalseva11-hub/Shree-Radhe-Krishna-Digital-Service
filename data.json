@@ -1,5 +1,4 @@
 {
-  "pvcPrice": 150,
   "pvcCards": [
     {
       "id": "pancard",
@@ -68,7 +67,6 @@
       "name": "નવું પાનકાર્ડ",
       "en": "New PAN Card",
       "cat": "id",
-      "charge": "₹150/-",
       "featured": true,
       "docs": [
         "આધારકાર્ડ",
@@ -85,7 +83,6 @@
       "name": "પાનકાર્ડમાં સુધારો",
       "en": "PAN Card Correction",
       "cat": "id",
-      "charge": "₹150/-",
       "featured": false,
       "docs": [
         "આધારકાર્ડ",
@@ -101,7 +98,6 @@
       "name": "Minor પાનકાર્ડ",
       "en": "Minor PAN",
       "cat": "id",
-      "charge": "₹150/-",
       "featured": false,
       "docs": [
         "બાળકનો આધારકાર્ડ",
@@ -117,7 +113,6 @@
       "name": "ઈ-નિર્માણ કાર્ડ",
       "en": "E-Nirman Card",
       "cat": "yojana",
-      "charge": "₹150/-",
       "featured": true,
       "docs": [
         "આધારકાર્ડ",
@@ -134,7 +129,6 @@
       "name": "આયુષ્માન કાર્ડ — નવું",
       "en": "New Ayushman Card",
       "cat": "yojana",
-      "charge": "₹150/-",
       "featured": true,
       "docs": [
         "આધારકાર્ડ",
@@ -150,7 +144,6 @@
       "name": "આયુષ્માન કાર્ડ અપડેટ / KYC",
       "en": "Ayushman Update / KYC",
       "cat": "yojana",
-      "charge": "₹50/-",
       "featured": false,
       "docs": [
         "રેશનકાર્ડ",
@@ -163,7 +156,6 @@
       "name": "PM કિસાન સન્માન નિધિ",
       "en": "PM Kisan — સહાય ₹2,000/-",
       "cat": "yojana",
-      "charge": "KYC ₹50/-",
       "featured": true,
       "docs": [
         "આધારકાર્ડ",
@@ -177,7 +169,6 @@
       "name": "કુંવરબાઈનું મામેરું યોજના",
       "en": "Kunvarbai Nu Mameru — સહાય ₹12,000/-",
       "cat": "yojana",
-      "charge": "₹200/-",
       "featured": true,
       "docs": [
         "દીકરીનો આધારકાર્ડ",
@@ -195,7 +186,6 @@
       "name": "ખેડૂત નોંધણી",
       "en": "Farmer Registration",
       "cat": "yojana",
-      "charge": "₹150/-",
       "featured": false,
       "docs": [
         "આધારકાર્ડ",
@@ -208,7 +198,6 @@
       "name": "ઈ-શ્રમ",
       "en": "E-Shram Card",
       "cat": "yojana",
-      "charge": "₹150/-",
       "featured": false,
       "docs": [
         "આધારકાર્ડ",
@@ -221,7 +210,6 @@
       "name": "ABHA કાર્ડ",
       "en": "ABHA Card",
       "cat": "yojana",
-      "charge": "₹150/-",
       "featured": false,
       "docs": [
         "આધારકાર્ડ",
@@ -234,7 +222,6 @@
       "name": "નવું ચૂંટણી કાર્ડ",
       "en": "New Voter ID Card",
       "cat": "id",
-      "charge": "₹150/-",
       "featured": true,
       "docs": [
         "આધારકાર્ડ",
@@ -248,7 +235,6 @@
       "name": "આવકનો દાખલો",
       "en": "Income Certificate",
       "cat": "dakhlo",
-      "charge": "₹150/-",
       "featured": false,
       "docs": [
         "આધારકાર્ડ",
@@ -264,7 +250,6 @@
       "name": "8-અ / 7-12 ઉતારો PDF ડાઉનલોડ",
       "en": "Land Utara PDF",
       "cat": "dakhlo",
-      "charge": "₹10/- <small>પ્રતિ ખાતા / સર્વે નંબર</small>",
       "featured": true,
       "docs": [
         "તાલુકો, જિલ્લો, ગામનું નામ",
@@ -278,7 +263,6 @@
       "name": "PF Online Services",
       "en": "PF Advance • Nomination • KYC • Withdraw",
       "cat": "online",
-      "charge": "₹150/-",
       "featured": false,
       "docs": [
         "આધારકાર્ડ",
@@ -293,7 +277,6 @@
       "name": "Income Tax Return",
       "en": "ITR Filing",
       "cat": "online",
-      "charge": "₹1500/-",
       "featured": false,
       "docs": [
         "આધારકાર્ડ",
@@ -307,7 +290,6 @@
       "name": "Udyam Registration",
       "en": "Udyam / MSME Certificate",
       "cat": "online",
-      "charge": "₹150/- <small>+ ડિલિવરી ₹30/-</small>",
       "featured": false,
       "docs": [
         "આધારકાર્ડ",
@@ -322,7 +304,6 @@
       "name": "પોલીસ વેરિફિકેશન (NOC)",
       "en": "Police Verification / NOC",
       "cat": "online",
-      "charge": "₹150/-",
       "featured": false,
       "docs": [
         "આધારકાર્ડ",
