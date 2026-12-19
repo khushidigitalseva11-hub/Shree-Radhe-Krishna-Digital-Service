@@ -48,6 +48,9 @@ button:focus,input:focus{outline:3px solid #b9d8f6;outline-offset:1px}
 @media(max-width:760px){main{padding:10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.brandbar{align-items:flex-start}.actions{flex-wrap:wrap}.actions button,.actions a{flex:1}.search{max-width:none!important;width:100%}}
 @media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat{padding:12px}.stat strong{font-size:1.35rem}.admin-nav a{font-size:.88rem;padding:8px 10px}}
 
+
+.export-panel{display:grid;grid-template-columns:minmax(220px,1fr) minmax(260px,1.2fr);gap:14px;align-items:center;padding:14px 16px;margin:14px 0;background:#f5f9ff;border:1px solid #d9e7f5;border-radius:13px}.export-panel strong{color:#173b60}.export-panel p{margin:5px 0;font-size:.86rem}.export-controls{display:grid;grid-template-columns:1fr 1fr;gap:7px;align-items:end}.export-controls label{grid-column:1/-1;font-size:.82rem;font-weight:800;color:#23415f}.export-controls input{grid-column:1/-1;max-width:220px;margin:0;padding:9px 11px;border:1px solid #c8d5e4;border-radius:8px;font:inherit;background:#fff}.export-controls button{margin:0;padding:9px 11px;font-size:.82rem;white-space:nowrap}.export-controls button.secondary{background:#e7eef7;color:#174a8b}.export-panel #exportMsg{grid-column:1/-1;min-height:18px;margin:0;font-size:.82rem}@media(max-width:760px){.export-panel{grid-template-columns:1fr}.export-controls{grid-template-columns:1fr 1fr}.export-controls input{max-width:none}}@media(max-width:430px){.export-controls{grid-template-columns:1fr}.export-controls label,.export-controls input{grid-column:1}}
+
 </style>
 </head>
 <body><main>
@@ -56,7 +59,9 @@ button:focus,input:focus{outline:3px solid #b9d8f6;outline-offset:1px}
 <section id="dashboard" class="hidden">
 <div class="card"><div class="admin-top"><div><h2 style="margin:0">Admin Dashboard</h2><p id="msg" class="muted" style="margin:5px 0 0">ડેટા લોડ થઈ રહ્યો છે...</p></div><div class="actions"><a href="./services.html" style="display:inline-block;padding:12px;background:#eef3fa;color:#174a8b;border-radius:9px;text-decoration:none;font-weight:700">🛠️ સર્વિસ મેનેજમેન્ટ</a><a href="./promotions.html" style="display:inline-block;padding:12px;background:#eef3fa;color:#174a8b;border-radius:9px;text-decoration:none;font-weight:700">🖼️ પ્રમોશન</a><button id="refresh" class="secondary" style="max-width:120px">↻ Refresh</button><button id="logout" class="secondary" style="max-width:100px">Logout</button></div></div><nav class="admin-nav"><a href="#bookingsPanel">📅 બુકિંગ</a><a href="#documentsPanel">📄 ગ્રાહક દસ્તાવેજો</a><a href="./services.html">🛠️ સર્વિસ મેનેજમેન્ટ</a><a href="./promotions.html">🖼️ ફોટો / વિડિયો પ્રમોશન</a></nav></div>
 <div class="stats"><div class="stat">કુલ બુકિંગ<strong id="statBookings">—</strong></div><div class="stat">દસ્તાવેજો<strong id="statDocuments">—</strong></div><div class="stat">આજના બુકિંગ<strong id="statToday">—</strong></div></div>
-<div class="card" id="bookingsPanel"><div class="section-head"><div><h2>📅 તમામ બુકિંગ</h2><p class="muted">ગ્રાહક, સેવા, તારીખ અને સમય.</p></div><input id="bookingSearch" class="search" type="search" placeholder="નામ, મોબાઈલ અથવા રેફરન્સ શોધો"></div><div id="bookings" style="overflow:auto"></div></div>
+<div class="card" id="bookingsPanel"><div class="section-head"><div><h2>📅 તમામ બુકિંગ</h2><p class="muted">ગ્રાહક, સેવા, તારીખ અને સમય.</p></div><input id="bookingSearch" class="search" type="search" placeholder="નામ, મોબાઈલ અથવા રેફરન્સ શોધો"></div>
+<div class="export-panel"><div><strong>📊 Excel રિપોર્ટ ડાઉનલોડ</strong><p class="muted">મહિનો પસંદ કરીને બુકિંગ અને કામ પૂર્ણ થયેલા રેકોર્ડ Excel ફાઇલમાં મેળવો.</p></div><div class="export-controls"><label for="exportMonth">મહિનો પસંદ કરો</label><input id="exportMonth" type="month"><button type="button" id="exportMonthBtn">📥 આ મહિનાનું Excel</button><button type="button" id="exportAllBtn" class="secondary">📥 બધા મહિનાનું Excel</button></div><p id="exportMsg" class="muted" role="status"></p></div>
+<div id="bookings" style="overflow:auto"></div></div>
 <div class="card" id="documentsPanel"><div class="section-head"><div><h2>📄 Customer Documents</h2><p class="muted">કામ પૂર્ણ થયા પછી જ દસ્તાવેજ કાયમી ડિલીટ કરો.</p></div><input id="documentSearch" class="search" type="search" placeholder="ગ્રાહક અથવા ફાઇલ શોધો"></div><div id="documents" style="overflow:auto"></div></div>
 </section>
 </main>
@@ -71,6 +76,118 @@ function formatAdminTime(value){
  if(!Number.isInteger(hour)||hour<0||hour>23)return String(value||'—');
  return String(hour%12||12).padStart(2,'0')+':'+minute+' '+(hour>=12?'PM':'AM');
 }
+function getBookingStatusLabel(status){
+ return status==='confirmed'?'કન્ફર્મ':status==='pending'?'બાકી':status==='cancelled'?'રદ':status==='completed'?'કામ પૂર્ણ':status==='expired'?'સમય પૂર્ણ':status==='payment_submitted'?'જૂનું પેમેન્ટ-સબમિટ બુકિંગ':String(status||'—');
+}
+function xmlEscape(value){
+ return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+}
+function excelColumn(index){
+ let name='';
+ while(index>0){const rem=(index-1)%26;name=String.fromCharCode(65+rem)+name;index=Math.floor((index-1)/26);}
+ return name;
+}
+function makeWorksheetXml(rows){
+ const rowXml=rows.map((row,r)=>{
+  const cells=row.map((value,c)=>{
+   const ref=excelColumn(c+1)+(r+1);
+   return '<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xmlEscape(value)+'</t></is></c>';
+  }).join('');
+  return '<row r="'+(r+1)+'">'+cells+'</row>';
+ }).join('');
+ const lastCol=excelColumn(Math.max(1,...rows.map(r=>r.length)));
+ return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+  +'<dimension ref="A1:'+lastCol+rows.length+'"/>'
+  +'<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>'
+  +'<sheetFormatPr defaultRowHeight="18"/><sheetData>'+rowXml+'</sheetData>'
+  +'<autoFilter ref="A1:'+lastCol+rows.length+'"/></worksheet>';
+}
+function crc32(bytes){
+ let crc=0xffffffff;
+ for(const byte of bytes){crc^=byte;for(let k=0;k<8;k++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
+ return (crc^0xffffffff)>>>0;
+}
+function zipXlsx(files){
+ const encoder=new TextEncoder(),localParts=[],centralParts=[];let offset=0;
+ const now=new Date(),year=Math.max(1980,now.getFullYear());
+ const dosTime=(now.getHours()<<11)|(now.getMinutes()<<5)|Math.floor(now.getSeconds()/2);
+ const dosDate=((year-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate();
+ for(const file of files){
+  const name=encoder.encode(file.name),data=encoder.encode(file.content),crc=crc32(data);
+  const local=new Uint8Array(30+name.length),lv=new DataView(local.buffer);
+  lv.setUint32(0,0x04034b50,true);lv.setUint16(4,20,true);lv.setUint16(6,0x0800,true);
+  lv.setUint16(8,0,true);lv.setUint16(10,dosTime,true);lv.setUint16(12,dosDate,true);
+  lv.setUint32(14,crc,true);lv.setUint32(18,data.length,true);lv.setUint32(22,data.length,true);
+  lv.setUint16(26,name.length,true);lv.setUint16(28,0,true);local.set(name,30);
+  localParts.push(local,data);
+  const central=new Uint8Array(46+name.length),cv=new DataView(central.buffer);
+  cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);
+  cv.setUint16(8,0x0800,true);cv.setUint16(10,0,true);cv.setUint16(12,dosTime,true);cv.setUint16(14,dosDate,true);
+  cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);
+  cv.setUint16(28,name.length,true);cv.setUint16(30,0,true);cv.setUint16(32,0,true);
+  cv.setUint16(34,0,true);cv.setUint16(36,0,true);cv.setUint32(38,0,true);cv.setUint32(42,offset,true);
+  central.set(name,46);centralParts.push(central);offset+=local.length+data.length;
+ }
+ const centralSize=centralParts.reduce((sum,p)=>sum+p.length,0),eocd=new Uint8Array(22),ev=new DataView(eocd.buffer);
+ ev.setUint32(0,0x06054b50,true);ev.setUint16(4,0,true);ev.setUint16(6,0,true);ev.setUint16(8,files.length,true);ev.setUint16(10,files.length,true);ev.setUint32(12,centralSize,true);ev.setUint32(16,offset,true);ev.setUint16(20,0,true);
+ return new Blob([...localParts,...centralParts,eocd],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+function makeExcelFile(bookings,filename){
+ const sorted=[...bookings].sort((a,b)=>String(a.booking_date).localeCompare(String(b.booking_date))||String(a.booking_time).localeCompare(String(b.booking_time)));
+ const rows=[
+  ['ક્રમ','બુકિંગ રેફરન્સ','ગ્રાહકનું નામ','મોબાઇલ નંબર','સર્વિસ','બુકિંગ તારીખ','સમય','બુકિંગ સ્થિતિ']
+ ];
+ sorted.forEach((b,index)=>rows.push([
+  String(index+1),b.booking_reference||'—',b.customer_name||'—',b.mobile||'—',
+  b.service_name||'—',b.booking_date||'—',formatAdminTime(b.booking_time),getBookingStatusLabel(b.booking_status)
+ ]));
+ const contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+  +'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+  +'<Default Extension="xml" ContentType="application/xml"/>'
+  +'<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+  +'<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+  +'</Types>';
+ const rootRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+ const workbook='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="બુકિંગ રિપોર્ટ" sheetId="1" r:id="rId1"/></sheets></workbook>';
+ const workbookRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+  +'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>';
+ const blob=zipXlsx([
+  {name:"[Content_Types].xml",content:contentTypes},
+  {name:"_rels/.rels",content:rootRels},
+  {name:"xl/workbook.xml",content:workbook},
+  {name:"xl/_rels/workbook.xml.rels",content:workbookRels},
+  {name:"xl/worksheets/sheet1.xml",content:makeWorksheetXml(rows)}
+ ]);
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+async function exportBookings(mode){
+ const month=$('exportMonth').value;
+ if(mode==='month'&&!/^\d{4}-\d{2}$/.test(month)){alert('કૃપા કરીને મહિનો પસંદ કરો.');return;}
+ const button=mode==='month' ? $('exportMonthBtn') : $('exportAllBtn');
+ const oldText=button.textContent;button.disabled=true;button.textContent='તૈયાર થઈ રહ્યું છે...';
+ $('exportMsg').textContent='તાજા બુકિંગ લોડ થઈ રહ્યા છે...';
+ try{
+  const{data,error}=await sb.rpc('admin_get_all_bookings');
+  if(error)throw error;
+  const all=Array.isArray(data)?data:[];
+  const selected=mode==='month'?all.filter(b=>String(b.booking_date||'').startsWith(month)):all;
+  if(!selected.length){$('exportMsg').textContent=mode==='month'?'આ મહિના માટે કોઈ બુકિંગ મળ્યું નથી.':'ડાઉનલોડ કરવા માટે કોઈ બુકિંગ નથી.';return;}
+  const filename=mode==='month'?'SRK_Bookings_'+month+'.xlsx':'SRK_All_Bookings_'+new Date().toISOString().slice(0,10)+'.xlsx';
+  makeExcelFile(selected,filename);
+  $('exportMsg').textContent=selected.length+' બુકિંગની Excel ફાઇલ તૈયાર થઈ: '+filename;
+ }catch(error){
+  $('exportMsg').textContent='Excel રિપોર્ટ બનાવી શકાયો નથી: '+(error.message||String(error));
+ }finally{
+  button.disabled=false;button.textContent=oldText;
+ }
+}
+
 async function markBookingComplete(id,button){
  if(!confirm('શું આ બુકિંગનું કામ પૂર્ણ થઈ ગયું છે?\n\nકામ પૂર્ણ થયા પછી ગ્રાહકને WhatsApp પર જાણ કરી શકશો.'))return;
  button.disabled=true;button.textContent='સેવ થઈ રહ્યું છે...';
@@ -153,6 +270,11 @@ $('loginBtn').onclick=async()=>{
  if(error){$('loginMsg').textContent=error.message;return} $('password').value='';await setSession();
 };
 $('refresh').onclick=load;$('logout').onclick=async()=>{await sb.auth.signOut();await setSession()};
+$('exportMonthBtn').onclick=()=>exportBookings('month');
+$('exportAllBtn').onclick=()=>exportBookings('all');
+const monthParts=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',timeZone:'Asia/Kolkata'}).formatToParts(new Date());
+$('exportMonth').value=monthParts.find(p=>p.type==='year').value+'-'+monthParts.find(p=>p.type==='month').value;
+
 async function bootAdmin(){
  const requireFreshLogin=new URLSearchParams(window.location.search).get('reauth')==='1';
  if(requireFreshLogin){

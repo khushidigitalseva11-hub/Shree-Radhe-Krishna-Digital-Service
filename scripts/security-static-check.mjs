@@ -52,6 +52,9 @@ for(const relative of adminFiles){
 }
 const admin=fs.readFileSync(path.join(root,"admin/index.html"),"utf8");
 if(!admin.includes("admin_mark_booking_completed")||!admin.includes("formatAdminTime"))fail("Admin booking completion or AM/PM time feature missing");
+if(!admin.includes('id="exportMonth"')||!admin.includes("exportMonthBtn")||!admin.includes("exportAllBtn"))fail("Monthly / all-time Excel export controls missing");
+if(!admin.includes("function zipXlsx")||!admin.includes("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")||!admin.includes("formatAdminTime(b.booking_time)"))fail("Excel workbook export or AM/PM formatting missing");
+
 const promotions=fs.readFileSync(path.join(root,"admin/promotions.html"),"utf8");
 if(!promotions.includes("marketing_promotions")||!promotions.includes("site-promotions")||!promotions.includes("video/mp4"))fail("Admin photo/video promotion manager incomplete");
 if(!html.includes("marketing_promotions")||!html.includes("loadCampaignSlides"))fail("Homepage marketing promotion carousel missing");
