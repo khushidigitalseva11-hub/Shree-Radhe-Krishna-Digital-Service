@@ -33,8 +33,8 @@ create policy "Public can view active dated promotions"
   to anon, authenticated
   using (
     is_active = true
-    and current_date >= start_date
-    and current_date <= end_date
+    and (now() at time zone 'Asia/Kolkata')::date >= start_date
+    and (now() at time zone 'Asia/Kolkata')::date <= end_date
   );
 
 create policy "Admins manage website promotions"
