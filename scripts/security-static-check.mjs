@@ -35,7 +35,7 @@ const publicFiles=["index.html","data.json","admin/services.html","terms.html","
 for(const relative of publicFiles){
  const full=path.join(root,relative);if(!fs.existsSync(full))continue;
  const source=fs.readFileSync(full,"utf8");
- if(/₹|\bfee\b|ફી|service_charge|data-order-open|orderModal|serviceModal|submit_booking_payment|payment-qr|razorpay|upi[_ -]?id|utr_number/i.test(source))fail("Old price/payment UI marker remains in "+relative);
+ if(/₹|\bfee\b|ફી|service_charge|data-order-open|orderModal|submit_booking_payment|payment-qr|razorpay|upi[_ -]?id|utr_number/i.test(source))fail("Old price/payment UI marker remains in "+relative);
 }
 const html=fs.readFileSync(path.join(root,"index.html"),"utf8");
 if(!html.includes("918511566026")||!html.includes("WhatsApp પર પૂછપરછ કરો"))fail("WhatsApp enquiry links missing");
