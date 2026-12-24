@@ -68,6 +68,7 @@ button.danger{background:#b42318}
   <p class="muted">ફોટો: JPG, PNG, WEBP, GIF · વિડિયો: MP4, WEBM, MOV · મહત્તમ 50 MB. સંપાદન વખતે જૂની ફાઇલ રાખવી હોય તો નવો ફાઇલ પસંદ કરવાની જરૂર નથી.</p>
   <div id="previewArea"></div>
   <label><input id="active" type="checkbox" checked style="width:auto;margin-right:7px"> આ પ્રમોશન સક્રિય રાખો</label>
+  <label><input id="gallerySample" type="checkbox" style="width:auto;margin-right:7px"> આ ફોટો / વિડિયો PVC કાર્ડના નમૂના ગેલેરીમાં પણ બતાવો</label>
   <div class="row">
    <button id="saveBtn">💾 પ્રમોશન સેવ કરો</button>
    <button type="button" id="resetBtn" class="secondary">ફોર્મ ખાલી કરો</button>
@@ -129,7 +130,7 @@ async function loadPromotions(){
   const preview=p.media_type==="video"?'<video controls preload="metadata" src="'+esc(url)+'"></video>':'<img loading="lazy" src="'+esc(url)+'" alt="'+esc(p.title)+'">';
   const status=p.is_active&&p.start_date<=today&&p.end_date>=today?'<span class="badge">હાલ વેબસાઇટ પર ચાલુ</span>':p.is_active?'<span class="badge off">હાલ તારીખ બહાર / શેડ્યૂલ</span>':'<span class="badge off">બંધ</span>';
   const service=services.find(s=>s.id===p.service_id);
-  return '<article class="promo-item"><div>'+preview+'</div><div><b>'+esc(p.title)+'</b> '+status+'<p class="muted">'+esc(p.description||"")+'</p><p class="muted">સર્વિસ: '+esc(service?.service_name||"લિંક કરેલી નથી")+'<br>સમયગાળો: '+esc(p.start_date)+' થી '+esc(p.end_date)+' · ક્રમ: '+esc(p.sort_order)+'</p><div class="promo-actions"><button type="button" data-edit="'+esc(p.id)+'">સુધારો</button><button type="button" class="secondary" data-toggle="'+esc(p.id)+'">'+(p.is_active?"બંધ કરો":"ચાલુ કરો")+'</button><button type="button" class="danger" data-delete="'+esc(p.id)+'">ડિલીટ</button></div></div></article>';
+  return '<article class="promo-item"><div>'+preview+'</div><div><b>'+esc(p.title)+'</b> '+status+'<p class="muted">'+esc(p.description||"")+'</p><p class="muted">સર્વિસ: '+esc(service?.service_name||"લિંક કરેલી નથી")+'<br>સમયગાળો: '+esc(p.start_date)+' થી '+esc(p.end_date)+' · ક્રમ: '+esc(p.sort_order)+'<br>'+(p.is_gallery_sample?'PVC નમૂના ગેલેરીમાં પણ દેખાશે':'માત્ર હોમપેજ પ્રમોશન')+'</p><div class="promo-actions"><button type="button" data-edit="'+esc(p.id)+'">સુધારો</button><button type="button" class="secondary" data-toggle="'+esc(p.id)+'">'+(p.is_active?"બંધ કરો":"ચાલુ કરો")+'</button><button type="button" class="danger" data-delete="'+esc(p.id)+'">ડિલીટ</button></div></div></article>';
  }).join("")||'<p class="muted">હજુ કોઈ પ્રમોશન ઉમેર્યું નથી. ઉપરના ફોર્મથી પહેલું પ્રમોશન ઉમેરો.</p>';
  $("list").querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editPromotion(b.dataset.edit));
  $("list").querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>togglePromotion(b.dataset.toggle));
@@ -138,7 +139,7 @@ async function loadPromotions(){
 function resetForm(){
  $("promoId").value="";$("oldPath").value="";$("oldType").value="";
  $("title").value="";$("serviceId").value="";$("startDate").value=localDate();$("endDate").value="";
- $("description").value="";$("buttonLabel").value="એપોઇન્ટમેન્ટ";$("sortOrder").value="0";$("active").checked=true;$("mediaFile").value="";
+ $("description").value="";$("buttonLabel").value="એપોઇન્ટમેન્ટ";$("sortOrder").value="0";$("active").checked=true;$("gallerySample").checked=false;$("mediaFile").value="";
  $("editorTitle").textContent="➕ નવું પ્રમોશન ઉમેરો";$("saveBtn").textContent="💾 પ્રમોશન સેવ કરો";$("previewArea").innerHTML="";
  if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null;}
  showMessage("formMsg","");
@@ -147,7 +148,7 @@ function editPromotion(id){
  const p=promotions.find(x=>x.id===id);if(!p)return;
  $("promoId").value=p.id;$("oldPath").value=p.media_path;$("oldType").value=p.media_type;
  $("title").value=p.title;$("serviceId").value=p.service_id||"";$("startDate").value=p.start_date;$("endDate").value=p.end_date;
- $("description").value=p.description||"";$("buttonLabel").value=p.button_label||"એપોઇન્ટમેન્ટ";$("sortOrder").value=p.sort_order??0;$("active").checked=p.is_active;
+ $("description").value=p.description||"";$("buttonLabel").value=p.button_label||"એપોઇન્ટમેન્ટ";$("sortOrder").value=p.sort_order??0;$("active").checked=p.is_active;$("gallerySample").checked=!!p.is_gallery_sample;
  $("mediaFile").value="";$("editorTitle").textContent="✏️ પ્રમોશન સુધારો";$("saveBtn").textContent="💾 ફેરફાર સેવ કરો";
  const url=mediaPublicUrl(p.media_path);
  $("previewArea").innerHTML=p.media_type==="video"?'<video class="preview" controls src="'+esc(url)+'"></video>':'<img class="preview" src="'+esc(url)+'" alt="હાલનું પ્રમોશન">';
@@ -182,7 +183,7 @@ async function savePromotion(){
  const payload={
   title,description:$("description").value.trim()||null,service_id:$("serviceId").value||null,
   media_path:newPath||oldPath,media_type:storedType,button_label:$("buttonLabel").value.trim()||"એપોઇન્ટમેન્ટ",
-  start_date:startDate,end_date:endDate,is_active:$("active").checked,sort_order:Math.max(0,Number($("sortOrder").value)||0)
+  start_date:startDate,end_date:endDate,is_active:$("active").checked,is_gallery_sample:$("gallerySample").checked,sort_order:Math.max(0,Number($("sortOrder").value)||0)
  };
  let query;
  if(id)query=sb.from("marketing_promotions").update(payload).eq("id",id);
