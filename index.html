@@ -483,8 +483,8 @@ function renderSvcSummary(){
   const timeValue=timeSelect?.value ? timeSelect.options[timeSelect.selectedIndex].text : "પસંદ કરેલો નથી";
   svcSummaryBox.innerHTML='<h4>🧾 બુકિંગનો સારાંશ</h4>'
     +'<div class="summary-row"><span>પસંદ કરેલી સર્વિસ</span><b>'+itemText+'</b></div>'
-    +(isPvc&&pvcSoftCopy!=="no"?'<div class="summary-row"><span>એપોઇન્ટમેન્ટ</span><b>જરૂરી નથી</b></div>':'<div class="summary-row"><span>તારીખ</span><b>'+esc(dateValue)+'</b></div><div class="summary-row"><span>સમય</span><b>'+esc(timeValue)+'</b></div>')
-    +(isPvc?'<div class="summary-row"><span>PVC કાર્ડ</span><b>'+esc(pvcCard||"પસંદ કરવાનું બાકી")+'</b></div><div class="summary-row"><span>PDF / સોફ્ટ કોપી</span><b>'+(pvcSoftCopy==="yes"?"ગ્રાહક પાસે છે":pvcSoftCopy==="no"?"ડાઉનલોડમાં મદદ જોઈએ":"પસંદ કરવાનું બાકી")+'</b></div>':'<div class="summary-row"><span>ડોક્યુમેન્ટ્સની સ્થિતિ</span><b>'+docsText+'</b></div>')
+    +(isPvc?(pvcSoftCopy==="no"?'<div class="summary-row"><span>તારીખ</span><b>'+esc(dateValue)+'</b></div><div class="summary-row"><span>સમય</span><b>'+esc(timeValue)+'</b></div>':pvcSoftCopy==="yes"||pvcSoftCopy==="hard"?'<div class="summary-row"><span>એપોઇન્ટમેન્ટ</span><b>જરૂરી નથી</b></div>':'<div class="summary-row"><span>એપોઇન્ટમેન્ટ</span><b>કોપીનો વિકલ્પ પસંદ કરો</b></div>'):'<div class="summary-row"><span>તારીખ</span><b>'+esc(dateValue)+'</b></div><div class="summary-row"><span>સમય</span><b>'+esc(timeValue)+'</b></div>')
+    +(isPvc?'<div class="summary-row"><span>PVC કાર્ડ</span><b>'+esc(pvcCard||"પસંદ કરવાનું બાકી")+'</b></div><div class="summary-row"><span>PDF / હાર્ડ કોપી</span><b>'+(pvcSoftCopy==="yes"?"PDF ગ્રાહક પાસે છે":pvcSoftCopy==="hard"?"હાર્ડ કોપી ગ્રાહક પાસે છે":pvcSoftCopy==="no"?"ડાઉનલોડમાં મદદ જોઈએ":"પસંદ કરવાનું બાકી")+'</b></div>':'<div class="summary-row"><span>ડોક્યુમેન્ટ્સની સ્થિતિ</span><b>'+docsText+'</b></div>')
 ;
 }
 
