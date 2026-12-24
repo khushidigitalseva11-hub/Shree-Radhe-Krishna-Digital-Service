@@ -4,7 +4,7 @@ import path from "node:path";
 import { spawnSync } from "node:child_process";
 
 const root=process.cwd();
-const targets=["index.html","admin/index.html","admin/services.html","admin/promotions.html","sentry-init.js"];
+const targets=["index.html","admin/index.html","admin/services.html","admin/promotions.html","admin/pvc-orders.html","sentry-init.js"];
 let failed=false;
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),"srk-whatsapp-check-"));
 function fail(message){console.error("FAIL: "+message);failed=true;}
@@ -21,6 +21,7 @@ for(const relative of targets){
  const scripts=/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;let match,index=0;
  while((match=scripts.exec(source))!==null){
   if(/\bsrc\s*=/.test(match[1]))continue;
+  if(/\btype\s*=\s*["']application\/ld\+json["']/.test(match[1]))continue;
   const code=match[2].trim();if(!code)continue;
   const ext=/\btype\s*=\s*["']module["']/.test(match[1])?".mjs":".js";
   const file=path.join(temp,path.basename(relative)+"-"+index+++ext);
@@ -31,7 +32,7 @@ for(const relative of targets){
  pass("Inline JavaScript parsed: "+relative);
  if(/sb_secret_[A-Za-z0-9_-]+/.test(source)||/service_role\s*[:=]\s*["'][^"']{20,}/i.test(source))fail("Potential secret key in "+relative);
 }
-const publicFiles=["index.html","data.json","admin/services.html","terms.html","refund-policy.html"];
+const publicFiles=["index.html","data.json","admin/services.html","terms.html","refund-policy.html","privacy-policy.html"];
 for(const relative of publicFiles){
  const full=path.join(root,relative);if(!fs.existsSync(full))continue;
  const source=fs.readFileSync(full,"utf8");
@@ -45,7 +46,7 @@ if(!html.includes('id="generalDocsSection"')||!html.includes('id="generalDocsSta
 if(!html.includes("generalStatus.hidden=!!isPvc")||!html.includes("if(!isPvc&&!docsStatus)"))fail("PVC booking still requires standard document readiness");
 
 if(html.includes('href="https://wa.me/'))fail("Direct WhatsApp link appears before appointment booking");
-const adminFiles=["admin/index.html","admin/services.html","admin/promotions.html"];
+const adminFiles=["admin/index.html","admin/services.html","admin/promotions.html","admin/pvc-orders.html"];
 for(const relative of adminFiles){
  const source=fs.readFileSync(path.join(root,relative),"utf8");
  if(!source.includes("is_admin"))fail("Admin authorization check missing in "+relative);
