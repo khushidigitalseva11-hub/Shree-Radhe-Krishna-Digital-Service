@@ -280,14 +280,14 @@ footer{background:var(--primary);color:#c3d4e6;margin-top:60px;padding:48px 0 22
 <div class="grid" id="pvcHomeGrid"></div>
 <section class="pvc-gallery-section" id="pvcSampleGallery" aria-labelledby="pvcGalleryTitle">
  <div class="section-head"><span class="tag">અમારા નમૂનાઓ</span><h2 id="pvcGalleryTitle">PVC કાર્ડના નમૂના જુઓ</h2><p>અહીં અમારા સેન્ટરના વાસ્તવિક PVC કાર્ડના ફોટા મૂકવામાં આવશે. ઓર્ડર પહેલાં ફિનિશિંગ અને પ્રિન્ટની ગુણવત્તા જોઈ શકશો.</p></div>
- <div class="pvc-sample-grid" id="pvcSampleGrid"><div class="pvc-sample-empty"><strong>નમૂનાના ફોટા ટૂંક સમયમાં ઉમેરાશે.</strong><p>હાલમાં નમૂના જોવા માટે WhatsApp પર સંપર્ક કરો.</p><a class="btn btn-wa" href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AB%82%E0%AA%A8%E0%AA%BE%20PVC%20%E0%AA%95%E0%AA%BE%E0%AA%B0%E0%AB%8D%E0%AA%A1%E0%ના%20%E0%AA%AB%E0%AB%8B%E0%AA%9F%E0%AA%BE%20%E0%AA%AE%E0%AB%8B%E0%AA%95%E0%AA%B2%E0%AA%B6%E0%ો" target="_blank" rel="noopener">WhatsApp પર નમૂના માંગો</a></div></div>
+ <div class="pvc-sample-grid" id="pvcSampleGrid"><div class="pvc-sample-empty"><strong>નમૂનાના ફોટા ટૂંક સમયમાં ઉમેરાશે.</strong><p>હાલમાં નમૂના જોવા માટે WhatsApp પર સંપર્ક કરો.</p><button type="button" class="btn btn-wa" data-sample-whatsapp>WhatsApp પર નમૂના માંગો</button></div></div>
 </section>
 
 <section class="customer-trust-section" aria-labelledby="trustTitle">
  <div class="section-head"><span class="tag">ગ્રાહકનો વિશ્વાસ</span><h2 id="trustTitle">અમારા વિશે સાચી માહિતી અને સંપર્ક</h2><p>અમે કામ શરૂ કરતાં પહેલાં જરૂરી વિગતો, પ્રક્રિયા અને લાગુ પડતા ચાર્જ WhatsApp પર સ્પષ્ટ કરીએ છીએ.</p></div>
  <div class="trust-actions">
   <a class="btn btn-outline-dark" href="https://www.google.com/maps/search/?api=1&query=Shree+Radhe+Krishna+Digital+Service+Kosamadi+Ankleshwar+Gujarat" target="_blank" rel="noopener">📍 Google Maps પર અમને શોધો</a>
-  <a class="btn btn-wa" href="https://wa.me/918511566026?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%8B%20%E0%AA%85%E0%AA%A8%E0%AB%81%E0%AA%AD%E0%AA%B5%20Google%20પર%20શેર%20કરવા%20માટે%20લિંક%20મોકલશો%3F" target="_blank" rel="noopener">⭐ Review માટે WhatsApp કરો</a>
+  <button type="button" class="btn btn-wa" data-review-whatsapp>⭐ Review માટે WhatsApp કરો</button>
  </div>
  <p class="trust-note">અમે વેબસાઇટ પર બનાવટી સ્ટાર રેટિંગ અથવા નકલી ગ્રાહક સમીક્ષાઓ બતાવતા નથી. Google પરનું સ્થાન અને ઉપલબ્ધ સમીક્ષાઓ સીધા Googleમાં તપાસો.</p>
 </section>
@@ -1057,6 +1057,8 @@ document.getElementById("enquiryForm")?.addEventListener("submit",e=>{
   }catch(error){console.warn('Website promotions could not be loaded.',error);}
  }
  loadCampaignSlides();
+ document.querySelectorAll("[data-sample-whatsapp]").forEach(button=>button.addEventListener("click",()=>window.open(waLink("નમસ્તે, PVC કાર્ડના વાસ્તવિક નમૂનાના ફોટા મોકલશો? આભાર."),"_blank","noopener")));
+ document.querySelectorAll("[data-review-whatsapp]").forEach(button=>button.addEventListener("click",()=>window.open(waLink("નમસ્તે, Google પર આપનો સાચો Review મૂકવા માટે યોગ્ય લિંક મોકલશો? આભાર."),"_blank","noopener")));
 })();
 </script>
 
