@@ -60,9 +60,10 @@
 
 ## Government Updates Portal
 - Public page: `government-updates.html` — only approved and non-expired items are visible.
-- Admin review: `admin/government-updates.html` — requires existing Supabase Admin login; supports manual submissions, source registry, RSS/Atom feed configuration, review, approve, reject, edit and unpublish.
+- Admin review: `admin/government-updates.html` — requires existing Supabase Admin login; supports manual submissions, source registry, RSS/Atom and official HTML notice-page monitoring, review, approve, reject, edit and unpublish.
 - Database: `public.government_updates` and `public.government_update_sources`, with RLS and explicit grants.
-- Collector: Supabase Edge Function `gov-update-collector`; it reads active official-domain RSS/Atom feeds and saves new entries as Pending. It never auto-publishes.
-- Add an official RSS/Atom feed URL to a source in Admin before enabling collection. Do not assume every government website publishes a feed.
-- A protected Supabase Cron job invokes the collector every 6 hours. It reads only active sources with configured RSS/Atom feed URLs. Initial source registry entries are inactive until their official feed URLs are confirmed and configured.
+- Collector: Supabase Edge Function `gov-update-collector`; reads active same-domain RSS/Atom feeds or public HTML notice pages and saves detected entries as Pending. It never auto-publishes. HTML monitoring only captures links whose text or URL matches recruitment / exam notice keywords; JavaScript-only pages may not expose links to this collector.
+- Current recruitment monitor URLs: OJAS `https://ojas.gujarat.gov.in/`, GPSC `https://gpsc.gujarat.gov.in/`, and GSSSB `https://gsssb.gujarat.gov.in/`. These official pages are registered as active monitors; the latest live fetch test from the Supabase Edge environment timed out for all three. Check the Admin source status and collector logs before treating the monitor as operational.
+- OJAS also has a published APISetu collection for upcoming/live advertisement and exam details. Consumption requires API Setu consumer registration, API subscription and provider approval/credentials; no credentials are stored in this repository. GSSSB's public tender clarification says API access for OJAS/iASS integrations is provided to the selected bidder, not as a documented anonymous public endpoint.
+- A protected Supabase Cron job invokes the collector every 6 hours. It reads only active sources with a configured official feed or notice-page URL. The PIB official RSS is active; its latest test fetched successfully but found no new entries.
 - Every item must include its official source URL. Admin approval requires a verification note; review eligibility, dates and official notice before publishing.
