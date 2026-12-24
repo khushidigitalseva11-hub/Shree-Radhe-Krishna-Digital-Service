@@ -38,3 +38,21 @@
 3. દરેક સર્વિસ, PVC કાર્ડ, schemes અને online forms પરના WhatsApp બટન 918511566026 પર ખુલે છે તેની તપાસ કરો.
 4. Admin login અને service catalogue management ચકાસો.
 5. GitHub Pages deployment સફળ થયા પછી લાઇવ મોબાઇલ બ્રાઉઝરથી પુનઃચકાસણી કરો.
+
+
+## PVC ઓર્ડર મેનેજમેન્ટ
+- PDF તૈયાર હોય અથવા હાર્ડ કોપી હોય તો ગ્રાહક PVC ઓર્ડર ફોર્મ ભરીને Supabaseમાં ઓર્ડર નોંધાવે અને WhatsApp પર ઓર્ડર મેસેજ મોકલે.
+- PDF ડાઉનલોડ માટે મદદ જોઈએ ત્યારે જ સામાન્ય Appointment બુકિંગ થાય છે.
+- PVC ઓર્ડર માટે Quantity (1–50), Pickup / Courier પસંદગી અને Courier સરનામું, શહેર તથા પિનકોડ નોંધાય છે.
+- Admin Dashboard માંથી **PVC ઓર્ડર** ખોલીને સ્થિતિ, કુરિયર કંપની, ટ્રેકિંગ નંબર અને આંતરિક નોંધ અપડેટ કરી શકાય છે.
+- Database schema/RPC: `supabase/pvc-order-tracking.sql`; PVC sample gallery flag: `supabase/pvc-sample-gallery-flag.sql`.
+
+## PVC Sample Gallery
+- Admin → Promotions માં ફોટો / વિડિયો ઉમેરો અને “PVC કાર્ડના નમૂના ગેલેરીમાં પણ બતાવો” પસંદ કરો.
+- સક્રિય અને તારીખની અંદર આવેલા gallery samples Homepage પર દેખાશે.
+- ફક્ત સેન્ટરના વાસ્તવિક નમૂનાના ફોટા ઉમેરવા; stock અથવા ખોટા customer review images ન ઉમેરવા.
+
+## Privacy and SEO
+- ગ્રાહક ડેટા ઉપયોગ અંગે `privacy-policy.html` પ્રકાશિત છે.
+- `sitemap.xml` અને `robots.txt` જાહેર પેજ માટે ઉપલબ્ધ છે; Admin path robots દ્વારા disallow છે.
+- Google Search Consoleમાં domain property verify કરીને `https://srkdigital.online/sitemap.xml` submit કરવાનું બાકી છે.
