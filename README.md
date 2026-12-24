@@ -56,3 +56,13 @@
 - ગ્રાહક ડેટા ઉપયોગ અંગે `privacy-policy.html` પ્રકાશિત છે.
 - `sitemap.xml` અને `robots.txt` જાહેર પેજ માટે ઉપલબ્ધ છે; Admin path robots દ્વારા disallow છે.
 - Google Search Consoleમાં domain property verify કરીને `https://srkdigital.online/sitemap.xml` submit કરવાનું બાકી છે.
+
+
+## Government Updates Portal
+- Public page: `government-updates.html` — only approved and non-expired items are visible.
+- Admin review: `admin/government-updates.html` — requires existing Supabase Admin login; supports manual submissions, source registry, RSS/Atom feed configuration, review, approve, reject, edit and unpublish.
+- Database: `public.government_updates` and `public.government_update_sources`, with RLS and explicit grants.
+- Collector: Supabase Edge Function `gov-update-collector`; it reads active official-domain RSS/Atom feeds and saves new entries as Pending. It never auto-publishes.
+- Add an official RSS/Atom feed URL to a source in Admin before enabling collection. Do not assume every government website publishes a feed.
+- Feed collection is currently admin-triggered. A recurring schedule is not enabled because the project does not currently have pg_net installed and a protected scheduler credential must be configured first.
+- Every item must include its official source URL. Admin approval requires a verification note; review eligibility, dates and official notice before publishing.
