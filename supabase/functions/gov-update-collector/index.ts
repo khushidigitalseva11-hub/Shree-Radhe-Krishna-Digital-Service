@@ -112,13 +112,13 @@ Deno.serve(async (req) => {
 
   let checked = 0, inserted = 0;
   const issues: string[] = [];
-  for (const source of sources ?? []) {
+  const processSource = async (source: any) => {
     try {
       if (!allowedFeed(source.feed_url, source.source_url))
         throw new Error("Feed URL must use the same official domain as the source URL.");
       const response = await fetch(source.feed_url, {
         headers: { "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml" },
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(20000),
         redirect: "follow"
       });
       if (!allowedFeed(response.url, source.source_url)) throw new Error("Feed redirected outside the registered official domain.");
@@ -165,6 +165,10 @@ Deno.serve(async (req) => {
       await db.from("government_update_sources")
         .update({ last_checked_at: new Date().toISOString(), last_error: message }).eq("id", source.id);
     }
+  };
+  const sourceList = sources ?? [];
+  for (let i = 0; i < sourceList.length; i += 4) {
+    await Promise.all(sourceList.slice(i, i + 4).map(processSource));
   }
   return json({ checked, inserted, issues });
 });
