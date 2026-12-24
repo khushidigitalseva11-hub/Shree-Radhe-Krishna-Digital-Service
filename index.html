@@ -505,6 +505,21 @@ function renderSelectedService(){
   const needsAppointment=!isPvc||pvcCopy==="no";
   const appointmentSection=document.getElementById("pvcAppointmentSection");
   if(appointmentSection)appointmentSection.hidden=!needsAppointment;
+  const pvcOrderFields=document.getElementById("pvcOrderFields");
+  const showPvcOrderFields=isPvc&&(pvcCopy==="yes"||pvcCopy==="hard");
+  if(pvcOrderFields)pvcOrderFields.hidden=!showPvcOrderFields;
+  const deliveryMode=document.getElementById("svcPvcDeliveryMode")?.value||"pickup";
+  const courierFields=document.getElementById("pvcCourierFields");
+  const needsCourier=showPvcOrderFields&&deliveryMode==="courier";
+  if(courierFields)courierFields.hidden=!needsCourier;
+  const quantityField=document.getElementById("svcPvcQuantity");
+  const addressField=document.getElementById("svcPvcAddress");
+  const cityField=document.getElementById("svcPvcCity");
+  const pincodeField=document.getElementById("svcPvcPincode");
+  if(quantityField)quantityField.required=showPvcOrderFields;
+  if(addressField)addressField.required=needsCourier;
+  if(cityField)cityField.required=needsCourier;
+  if(pincodeField)pincodeField.required=needsCourier;
   const dateField=document.getElementById("svcBookingDate"),timeField=document.getElementById("svcBookingTime");
   if(dateField)dateField.required=needsAppointment;
   if(timeField)timeField.required=needsAppointment;
@@ -538,7 +553,7 @@ function renderSvcSummary(){
   svcSummaryBox.innerHTML='<h4>🧾 બુકિંગનો સારાંશ</h4>'
     +'<div class="summary-row"><span>પસંદ કરેલી સર્વિસ</span><b>'+itemText+'</b></div>'
     +(isPvc?(pvcSoftCopy==="no"?'<div class="summary-row"><span>તારીખ</span><b>'+esc(dateValue)+'</b></div><div class="summary-row"><span>સમય</span><b>'+esc(timeValue)+'</b></div>':pvcSoftCopy==="yes"||pvcSoftCopy==="hard"?'<div class="summary-row"><span>એપોઇન્ટમેન્ટ</span><b>જરૂરી નથી</b></div>':'<div class="summary-row"><span>એપોઇન્ટમેન્ટ</span><b>કોપીનો વિકલ્પ પસંદ કરો</b></div>'):'<div class="summary-row"><span>તારીખ</span><b>'+esc(dateValue)+'</b></div><div class="summary-row"><span>સમય</span><b>'+esc(timeValue)+'</b></div>')
-    +(isPvc?'<div class="summary-row"><span>PVC કાર્ડ</span><b>'+esc(pvcCard||"પસંદ કરવાનું બાકી")+'</b></div><div class="summary-row"><span>PDF / હાર્ડ કોપી</span><b>'+(pvcSoftCopy==="yes"?"PDF ગ્રાહક પાસે છે":pvcSoftCopy==="hard"?"હાર્ડ કોપી ગ્રાહક પાસે છે":pvcSoftCopy==="no"?"ડાઉનલોડમાં મદદ જોઈએ":"પસંદ કરવાનું બાકી")+'</b></div>':'<div class="summary-row"><span>ડોક્યુમેન્ટ્સની સ્થિતિ</span><b>'+docsText+'</b></div>')
+    +(isPvc?'<div class="summary-row"><span>PVC કાર્ડ</span><b>'+esc(pvcCard||"પસંદ કરવાનું બાકી")+'</b></div><div class="summary-row"><span>PDF / હાર્ડ કોપી</span><b>'+(pvcSoftCopy==="yes"?"PDF ગ્રાહક પાસે છે":pvcSoftCopy==="hard"?"હાર્ડ કોપી ગ્રાહક પાસે છે":pvcSoftCopy==="no"?"ડાઉનલોડમાં મદદ જોઈએ":"પસંદ કરવાનું બાકી")+'</b></div>'+(pvcSoftCopy==="yes"||pvcSoftCopy==="hard"?'<div class="summary-row"><span>Quantity</span><b>'+esc(document.getElementById("svcPvcQuantity")?.value||"1")+'</b></div><div class="summary-row"><span>ડિલિવરી</span><b>'+(document.getElementById("svcPvcDeliveryMode")?.value==="courier"?"કુરિયર":"સેન્ટર પરથી")+'</b></div>':''):'<div class="summary-row"><span>ડોક્યુમેન્ટ્સની સ્થિતિ</span><b>'+docsText+'</b></div>')
 ;
 }
 
@@ -560,9 +575,13 @@ function hideSvcErr(){svcError.style.display="none"}
 svcServiceSelect.addEventListener('change',()=>{
   hideSvcErr();renderSelectedService();renderSvcSummary();renderSvcDocs();
 });
-['svcDocsStatus','svcPvcCardSelect','svcPvcSoftCopy'].forEach(id=>{
+['svcDocsStatus','svcPvcCardSelect','svcPvcSoftCopy','svcPvcDeliveryMode'].forEach(id=>{
   document.getElementById(id).addEventListener('change',()=>{hideSvcErr();renderSelectedService();renderSvcSummary();});
 });
+['svcPvcQuantity','svcPvcAddress','svcPvcCity','svcPvcPincode'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',()=>{hideSvcErr();renderSvcSummary();});
+});
+document.getElementById('svcPvcPincode').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,'').slice(0,6);});
 
 document.getElementById('sPhone').addEventListener('input',e=>{e.target.value=e.target.value.replace(/[^0-9]/g,"").slice(0,10);});
 
@@ -632,7 +651,13 @@ function openServiceBooking(preselect){
   hideSvcErr();
   const idx=SERVICES.findIndex(s=>s.name===preselect);
   svcServiceSelect.value=idx>=0?String(idx):"";
-  const pvcSelect=document.getElementById("svcPvcCardSelect");if(pvcSelect)pvcSelect.value=pendingPvcCardName||"";document.getElementById("svcPvcSoftCopy").value="";pendingPvcCardName="";
+  const pvcSelect=document.getElementById("svcPvcCardSelect");if(pvcSelect)pvcSelect.value=pendingPvcCardName||"";document.getElementById("svcPvcSoftCopy").value="";
+  document.getElementById("svcPvcQuantity").value="1";
+  document.getElementById("svcPvcDeliveryMode").value="pickup";
+  document.getElementById("svcPvcAddress").value="";
+  document.getElementById("svcPvcCity").value="";
+  document.getElementById("svcPvcPincode").value="";
+  pendingPvcCardName="";
   document.getElementById('svcDocsStatus').value="";
   svcBookingDate.value="";
   refreshAppointmentSlots();
@@ -731,35 +756,71 @@ document.getElementById('serviceForm').addEventListener('submit',async e=>{
   if(phone.length!==10){showSvcErr("કૃપા કરીને 10 અંકનો સાચો WhatsApp મોબાઈલ નંબર લખો.");document.getElementById('sPhone').focus();return;}
   if(isPvc&&!needsAppointment){
     const isPdf=pvcSoftCopy==="yes";
+    const quantity=Number(document.getElementById("svcPvcQuantity").value);
+    const deliveryMode=document.getElementById("svcPvcDeliveryMode").value;
+    const deliveryAddress=document.getElementById("svcPvcAddress").value.trim();
+    const deliveryCity=document.getElementById("svcPvcCity").value.trim();
+    const deliveryPincode=document.getElementById("svcPvcPincode").value.trim();
     const village=document.getElementById("sGram").value.trim();
     const customerNote=document.getElementById("sMessage").value.trim();
+    if(!Number.isInteger(quantity)||quantity<1||quantity>50){showSvcErr("કૃપા કરીને 1 થી 50 વચ્ચે PVC કાર્ડની સંખ્યા પસંદ કરો.");document.getElementById("svcPvcQuantity").focus();return;}
+    if(!["pickup","courier"].includes(deliveryMode)){showSvcErr("કૃપા કરીને ડિલિવરીની રીત પસંદ કરો.");return;}
+    if(deliveryMode==="courier"&&(!deliveryAddress||!deliveryCity||!/^[0-9]{6}$/.test(deliveryPincode))){showSvcErr("કુરિયર માટે પૂરું સરનામું, શહેર અને 6 અંકનો પિનકોડ લખો.");document.getElementById("svcPvcAddress").focus();return;}
+    const submitButton=document.getElementById("serviceSubmitButton");
+    const originalButtonText=submitButton.textContent;
+    submitButton.disabled=true;submitButton.textContent="PVC ઓર્ડર નોંધાઈ રહ્યો છે...";
+    let order;
+    try{
+      const client=await window.srkSupabaseReady;
+      const{data,error}=await client.rpc("create_pvc_order",{
+        p_full_name:name,p_mobile:phone,p_card_type:pvcCard,
+        p_copy_type:isPdf?"pdf":"hard_copy",p_quantity:quantity,
+        p_delivery_mode:deliveryMode,p_delivery_address:deliveryMode==="courier"?deliveryAddress:null,
+        p_city:deliveryMode==="courier"?deliveryCity:null,p_pincode:deliveryMode==="courier"?deliveryPincode:null,
+        p_notes:[village?"ગામ / શહેર: "+village:"",customerNote].filter(Boolean).join(" | ")||null
+      });
+      if(error)throw error;
+      order=Array.isArray(data)?data[0]:data;
+      if(!order?.order_id||!order?.order_reference)throw new Error("ઓર્ડર રેફરન્સ મળ્યો નથી. ફરી પ્રયાસ કરો.");
+    }catch(err){
+      showSvcErr("PVC ઓર્ડર નોંધાઈ શક્યો નથી: "+(err?.message||String(err)));
+      submitButton.disabled=false;submitButton.textContent=originalButtonText;return;
+    }
+    submitButton.disabled=false;submitButton.textContent=originalButtonText;
+    const deliveryText=deliveryMode==="courier"
+      ?"કુરિયરથી મોકલવું છે — "+deliveryAddress+", "+deliveryCity+" - "+deliveryPincode
+      :"સેન્ટર પરથી મેળવીશ";
     const message=[
       "🙏 નમસ્તે, શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ",
       "🪪 PVC કાર્ડ ઓર્ડર વિનંતી",
+      "ઓર્ડર રેફરન્સ: "+order.order_reference,
       "નામ: "+name,
       "WhatsApp મોબાઈલ: "+phone,
       village?"ગામ / શહેર: "+village:"",
       "PVC કાર્ડ: "+pvcCard,
+      "Quantity: "+quantity,
       "કોપીનો પ્રકાર: "+(isPdf?"PDF મારી પાસે છે":"હાર્ડ કોપી મારી પાસે છે"),
       isPdf?"હું PDF ફાઇલ આ WhatsApp ચેટમાં જોડીને મોકલીશ.":"હું હાર્ડ કોપી સેન્ટર પર લઈને આવીશ.",
+      "ડિલિવરી: "+deliveryText,
       customerNote?"વિગત: "+customerNote:"",
       "કૃપા કરીને ચાર્જ અને આગળની પ્રક્રિયા જણાવશો. આભાર 🙏"
     ].filter(Boolean).join("\n");
     const nextStep=isPdf
-      ?"WhatsApp ખુલ્યા પછી આ કાર્ડની PDF ફાઇલ જોડો અને Send દબાવો."
-      :"હાર્ડ કોપી સેન્ટર પર લઈને આવશો. જતાં પહેલાં WhatsApp પર સમય અને પ્રક્રિયા પુષ્ટિ કરો.";
+      ?"WhatsApp ખુલ્યા પછી PDF ફાઇલ જોડો અને Send દબાવો."
+      :"હાર્ડ કોપી સેન્ટર પર લાવો. તૈયાર કાર્ડ કુરિયરથી મેળવવાનું હોય તો સરનામું નોંધાયું છે.";
     const sv=document.getElementById("serviceSuccessView"),fv=document.getElementById("serviceFormView");
     fv.style.display="none";sv.style.display="block";serviceModal.classList.add("success-mode");
     sv.innerHTML='<div class="booking-success"><div class="success-mark">✓</div><div class="success-kicker">PVC ORDER REQUEST</div>'
-      +'<h2>તમારી PVC ઓર્ડર વિનંતી તૈયાર છે</h2>'
-      +'<p class="success-intro">આગળ વધવા માટે નીચેનું WhatsApp બટન દબાવો.</p>'
-      +'<div class="success-details"><div class="success-detail"><span>સર્વિસ</span><strong>PVC કાર્ડ પ્રિન્ટિંગ</strong></div>'
-      +'<div class="success-detail"><span>કાર્ડ</span><strong>'+esc(pvcCard)+'</strong></div>'
+      +'<h2>તમારી PVC ઓર્ડર વિનંતી નોંધાઈ ગઈ છે</h2>'
+      +'<p class="success-intro">ઓર્ડર રેફરન્સ સાચવી રાખો અને WhatsApp પર મેસેજ મોકલો.</p>'
+      +'<div class="success-reference"><span>ઓર્ડર રેફરન્સ</span><strong>'+esc(order.order_reference)+'</strong></div>'
+      +'<div class="success-details"><div class="success-detail"><span>કાર્ડ</span><strong>'+esc(pvcCard)+'</strong></div>'
+      +'<div class="success-detail"><span>Quantity</span><strong>'+quantity+'</strong></div>'
       +'<div class="success-detail"><span>કોપી</span><strong>'+(isPdf?"PDF તૈયાર છે":"હાર્ડ કોપી તૈયાર છે")+'</strong></div>'
-      +'<div class="success-detail"><span>નામ</span><strong>'+esc(name)+'</strong></div></div>'
+      +'<div class="success-detail"><span>ડિલિવરી</span><strong>'+(deliveryMode==="courier"?"કુરિયર":"સેન્ટર પરથી")+'</strong></div></div>'
       +'<div class="success-next-step">'+nextStep+'</div>'
       +'<a class="success-whatsapp" target="_blank" rel="noopener" href="'+waLink(message)+'"><span class="success-wa-icon">●</span><span><strong>WhatsApp પર ઓર્ડર મોકલો</strong><small>મેસેજ તૈયાર છે — WhatsAppમાં Send દબાવો</small></span><span class="success-arrow">→</span></a>'
-      +'<p class="success-whatsapp-note">આ હજી ઓર્ડર કન્ફર્મેશન નથી. WhatsAppમાં PDF જોડીને અથવા હાર્ડ કોપી લાવવાની પુષ્ટિ સાથે મેસેજ મોકલશો.</p>'
+      +'<p class="success-whatsapp-note">ઓર્ડર Adminમાં નોંધાયો છે, પરંતુ ચાર્જ અને ઓર્ડરની પુષ્ટિ WhatsApp પર થશે. PDF હોય તો ફાઇલ જોડવી જરૂરી છે.</p>'
       +'<button type="button" class="success-close" id="svcSuccClose">બંધ કરો</button>'
       +'<p class="success-call">મદદ માટે કોલ: <a href="tel:+918511566026">8511566026</a></p></div>';
     serviceModal.scrollTop=0;
