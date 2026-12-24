@@ -1,2 +1,3 @@
--- Enable pg_net for scheduled Edge Function invocation.
-create extension if not exists pg_net;
+-- Keep pg_net objects out of the exposed public schema.
+create schema if not exists extensions;
+create extension if not exists pg_net with schema extensions;
