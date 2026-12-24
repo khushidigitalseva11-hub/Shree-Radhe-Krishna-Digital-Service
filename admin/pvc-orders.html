@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="gu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PVC Orders — Admin | Shree Radhe Krishna Digital Service</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#172b43;font-family:system-ui,-apple-system,"Noto Sans Gujarati",sans-serif}main{max-width:1120px;margin:0 auto;padding:18px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 6px 20px #12345a0a}h1{font-size:1.35rem;color:#174a8b;margin:0 0 5px}h2{font-size:1.08rem;margin:0 0 8px}.muted{color:#64748b}.hidden{display:none!important}input,select,textarea,button{font:inherit;width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;margin:5px 0}button{background:#1763a6;color:#fff;border:0;font-weight:800;cursor:pointer}button:disabled{opacity:.6}.secondary{background:#eef3fa;color:#174a8b}.danger{background:#a83232}.head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.head a{color:#174a8b;font-weight:800}.login{max-width:460px;margin:40px auto}.orders{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.order{border:1px solid #dce5ef;border-radius:14px;padding:15px;background:#fbfdff}.ref{font-size:1.12rem;font-weight:900;color:#174a8b}.tag{display:inline-block;background:#eaf3fc;color:#174a8b;padding:4px 9px;border-radius:20px;font-size:.8rem;font-weight:800}.details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.details div{background:#f1f5f9;padding:9px;border-radius:9px;min-width:0}.details small{display:block;color:#64748b}.details strong{display:block;overflow-wrap:anywhere}.fields{border-top:1px solid #e2e8f0;padding-top:10px;margin-top:12px}.fields label{display:block;font-size:.86rem;font-weight:800;color:#23415f;margin-top:8px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions>*{flex:1}.wa{display:inline-block;text-align:center;text-decoration:none;background:#16a34a;color:#fff;padding:10px 12px;border-radius:9px;font-weight:800;margin-top:8px}.message{min-height:20px;font-size:.86rem;font-weight:700}.error{color:#b42318}.success{color:#087443}@media(max-width:520px){main{padding:9px}.card{padding:13px}.details{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body><main>
+<section class="card head"><div><h1>🪪 PVC કાર્ડ ઓર્ડર મેનેજમેન્ટ</h1><p class="muted">ગ્રાહકના ઓર્ડર, પ્રિન્ટિંગ અને કુરિયર સ્થિતિ અહીંથી અપડેટ કરો.</p></div><div class="actions" style="flex:0 1 320px"><a href="./index.html">← Admin Dashboard</a><button class="secondary" id="refresh" style="width:auto">↻ Refresh</button><button class="secondary" id="logout" style="width:auto">Logout</button></div></section>
+<section id="login" class="card login"><h2>🔐 Admin Login</h2><label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Admin Email"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password"><button id="loginBtn">સુરક્ષિત Login કરો</button><p id="loginMsg" class="message error"></p></section>
+<section id="app" class="hidden">
+ <section class="card"><div class="head"><div><h2>તમામ PVC ઓર્ડર</h2><p id="summary" class="muted">લોડ થઈ રહ્યા છે...</p></div><input id="search" type="search" placeholder="રેફરન્સ, નામ, મોબાઈલ શોધો" style="max-width:340px"></div></section>
+ <div id="orders" class="orders"></div>
+</section>
+</main>
+<script type="module">
+import "../sentry-init.js";
+import {createClient} from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const sb=createClient("https://ajdomjtvrwtunuzvetir.supabase.co","sb_publishable_ZwmSeCNtHoGjI0Y8MFEloQ_RZz-5a-y");
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const labels={pending:"નવો ઓર્ડર",confirmed:"ઓર્ડર કન્ફર્મ",printing:"પ્રિન્ટિંગ ચાલુ",ready:"તૈયાર",shipped:"કુરિયર મોકલ્યો",delivered:"ડિલિવરી પૂર્ણ",cancelled:"રદ"};
+let rows=[];
+function wa(phone,message){const n=String(phone||"").replace(/\D/g,"");return n?"https://wa.me/91"+n+"?text="+encodeURIComponent(message):"";}
+async function load(){
+ $("orders").innerHTML='<p class="muted">PVC ઓર્ડર લોડ થઈ રહ્યા છે...</p>';
+ const{data,error}=await sb.rpc("admin_get_pvc_orders");
+ if(error){$("orders").textContent="ઓર્ડર લોડ કરવામાં ભૂલ: "+error.message;return;}
+ rows=Array.isArray(data)?data:[];
+ $("summary").textContent="કુલ "+rows.length+" PVC ઓર્ડર";
+ if(!rows.length){$("orders").innerHTML='<div class="card">હજુ સુધી કોઈ PVC ઓર્ડર મળ્યો નથી.</div>';return;}
+ render();
+}
+function render(){
+ const q=$("search").value.trim().toLowerCase();
+ const filtered=rows.filter(o=>([o.order_reference,o.customer_name,o.mobile,o.card_type,o.city].join(" ")).toLowerCase().includes(q));
+ $("orders").innerHTML=filtered.map(o=>{
+  const address=o.delivery_mode==="courier"?[o.delivery_address,o.city,o.pincode].filter(Boolean).join(", "):"સેન્ટર પરથી";
+  const copy=o.copy_type==="pdf"?"PDF ગ્રાહક પાસે છે":"હાર્ડ કોપી ગ્રાહક આપશે";
+  const message="નમસ્તે "+(o.customer_name||"")+"જી, તમારો PVC ઓર્ડર "+o.order_reference+" હાલ: "+(labels[o.status]||o.status)+". "+(o.tracking_number?"કુરિયર ટ્રેકિંગ: "+o.tracking_number:"")+" — શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ";
+  return '<article class="order" data-search="'+esc([o.order_reference,o.customer_name,o.mobile].join(" "))+'">'
+   +'<div class="head"><div class="ref">'+esc(o.order_reference)+'</div><span class="tag">'+esc(labels[o.status]||o.status)+'</span></div>'
+   +'<h2>'+esc(o.customer_name)+'</h2><p class="muted">'+esc(o.mobile)+'</p>'
+   +'<div class="details"><div><small>કાર્ડ</small><strong>'+esc(o.card_type)+'</strong></div><div><small>Quantity</small><strong>'+esc(o.quantity)+'</strong></div><div><small>કોપી</small><strong>'+esc(copy)+'</strong></div><div><small>ડિલિવરી</small><strong>'+esc(address)+'</strong></div><div><small>ઓર્ડર તારીખ</small><strong>'+esc(new Date(o.created_at).toLocaleString("en-IN",{timeZone:"Asia/Kolkata"}))+'</strong></div><div><small>કસ્ટમર નોંધ</small><strong>'+esc(o.notes||"—")+'</strong></div></div>'
+   +'<div class="fields"><label>ઓર્ડર સ્થિતિ</label><select data-status="'+esc(o.order_id)+'">'+Object.entries(labels).map(([v,l])=>'<option value="'+v+'" '+(o.status===v?"selected":"")+'>'+l+'</option>').join("")+'</select>'
+   +'<label>કુરિયર કંપની</label><input data-courier="'+esc(o.order_id)+'" value="'+esc(o.courier_name||"")+'" placeholder="દા.ત. India Post / DTDC">'
+   +'<label>ટ્રેકિંગ નંબર</label><input data-tracking="'+esc(o.order_id)+'" value="'+esc(o.tracking_number||"")+'" placeholder="કુરિયર ટ્રેકિંગ નંબર">'
+   +'<label>Admin નોંધ</label><textarea data-note="'+esc(o.order_id)+'" rows="2" placeholder="આંતરિક નોંધ">'+esc(o.admin_note||"")+'</textarea>'
+   +'<div class="actions"><button type="button" data-save="'+esc(o.order_id)+'">💾 અપડેટ કરો</button>'
+   +(wa(o.mobile,message)?'<a class="wa" target="_blank" rel="noopener" href="'+wa(o.mobile,message)+'">WhatsApp ગ્રાહક</a>':'')+'</div>'
+   +'<p class="message" data-msg="'+esc(o.order_id)+'"></p></div></article>';
+ }).join("")||'<div class="card">આ શોધ માટે કોઈ ઓર્ડર મળ્યો નથી.</div>';
+ $("orders").querySelectorAll("[data-save]").forEach(btn=>btn.addEventListener("click",()=>save(btn.dataset.save,btn)));
+}
+async function save(id,btn){
+ const status=$("orders").querySelector('[data-status="'+id+'"]').value;
+ const courier=$("orders").querySelector('[data-courier="'+id+'"]').value.trim();
+ const tracking=$("orders").querySelector('[data-tracking="'+id+'"]').value.trim();
+ const note=$("orders").querySelector('[data-note="'+id+'"]').value.trim();
+ const msg=$("orders").querySelector('[data-msg="'+id+'"]');
+ if(status==="shipped"&&!tracking){msg.textContent="કુરિયર મોકલ્યો તરીકે સેવ કરતાં પહેલાં ટ્રેકિંગ નંબર લખો.";msg.className="message error";return;}
+ btn.disabled=true;btn.textContent="સેવ થઈ રહ્યું છે...";
+ const{error}=await sb.rpc("admin_update_pvc_order",{p_order_id:id,p_status:status,p_courier_name:courier||null,p_tracking_number:tracking||null,p_admin_note:note||null});
+ btn.disabled=false;btn.textContent="💾 અપડેટ કરો";
+ if(error){msg.textContent="અપડેટ નિષ્ફળ: "+error.message;msg.className="message error";return;}
+ msg.textContent="✓ ઓર્ડર સફળતાપૂર્વક અપડેટ થયો.";msg.className="message success";
+ await load();
+}
+async function session(){
+ const{data:{session}}=await sb.auth.getSession();
+ if(session){const{data,error}=await sb.rpc("is_admin");if(error||data!==true){await sb.auth.signOut();$("loginMsg").textContent="આ એકાઉન્ટને Admin પરવાનગી નથી.";return;}}
+ $("login").classList.toggle("hidden",!!session);$("app").classList.toggle("hidden",!session);
+ if(session)await load();
+}
+$("loginBtn").onclick=async()=>{const{error}=await sb.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){$("loginMsg").textContent=error.message;return;}await session();};
+$("refresh").onclick=load;$("logout").onclick=async()=>{await sb.auth.signOut();await session();};
+$("search").addEventListener("input",render);
+session();
+</script></body></html>
