@@ -64,5 +64,5 @@
 - Database: `public.government_updates` and `public.government_update_sources`, with RLS and explicit grants.
 - Collector: Supabase Edge Function `gov-update-collector`; it reads active official-domain RSS/Atom feeds and saves new entries as Pending. It never auto-publishes.
 - Add an official RSS/Atom feed URL to a source in Admin before enabling collection. Do not assume every government website publishes a feed.
-- Feed collection is currently admin-triggered. A recurring schedule is not enabled because the project does not currently have pg_net installed and a protected scheduler credential must be configured first.
+- A protected Supabase Cron job invokes the collector every 6 hours. It reads only active sources with configured RSS/Atom feed URLs. Initial source registry entries are inactive until their official feed URLs are confirmed and configured.
 - Every item must include its official source URL. Admin approval requires a verification note; review eligibility, dates and official notice before publishing.
