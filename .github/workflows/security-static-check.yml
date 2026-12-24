@@ -5,6 +5,7 @@ on:
     branches: ["main"]
   push:
     branches:
+      - "main"
       - "feature/security-foundation-phase-1-2026-12-13"
   workflow_dispatch:
 
