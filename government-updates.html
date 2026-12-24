@@ -44,7 +44,7 @@ function buildFilters(){
  $('filters').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;buildFilters();render();}));
 }
 async function load(){
- const{data,error}=await sb.from('government_updates').select('id,title,summary,content,category,source_name,source_url,application_url,application_start,application_end,verified_at,published_at').eq('status','approved').not('published_at','is',null).order('published_at',{ascending:false}).limit(150);
+ const{data,error}=await sb.from('government_updates').select('id,title,summary,content,category,source_name,source_url,application_url,application_start,application_end,verified_at,published_at').eq('status','approved').not('published_at','is',null).or('application_end.is.null,application_end.gte.'+new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'})).order('published_at',{ascending:false}).limit(150);
  if(error){$('status').textContent='માહિતી લોડ થઈ શકી નથી. થોડા સમય પછી ફરી પ્રયાસ કરો.';return;}
  rows=data||[];render();
 }
