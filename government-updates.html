@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="gu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>સરકારી યોજના અને ભરતી અપડેટ્સ | Shree Radhe Krishna Digital Service</title>
+<meta name="description" content="ગુજરાત અને ભારતની સરકારી યોજનાઓ, ભરતી, સ્કોલરશિપ અને નાગરિક સેવાઓની ચકાસેલી માહિતી.">
+<meta name="theme-color" content="#12263a"><link rel="canonical" href="https://srkdigital.online/government-updates.html">
+<style>
+:root{--navy:#12263a;--blue:#1b3a5c;--orange:#ffb020;--green:#149a4b;--bg:#f3f6fa;--line:#e2e8f0;--muted:#5b6b7f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1e293b;font-family:"Segoe UI","Noto Sans Gujarati",system-ui,sans-serif;line-height:1.6}
+header{background:var(--navy);color:#fff;padding:24px 0}.wrap{width:min(1120px,92%);margin:auto}
+header a{color:#fff;text-decoration:none;font-weight:700}.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(1.55rem,4vw,2.35rem);margin:18px 0 6px}header p{color:#d7e5f2;margin:0}
+main{padding:28px 0}.notice{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;padding:14px 16px;border-radius:14px;margin-bottom:20px}
+.tools{display:grid;grid-template-columns:1fr auto;gap:10px;margin:18px 0}.tools input{min-width:0}.tools input,.tools select{padding:13px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;background:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}.filters button{border:1px solid #cbd5e1;background:#fff;color:var(--navy);border-radius:999px;padding:9px 14px;font:inherit;font-weight:700;cursor:pointer}.filters button.active{background:var(--navy);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px;display:flex;flex-direction:column;box-shadow:0 5px 18px #12263a0a}
+.meta{display:flex;gap:8px;flex-wrap:wrap;font-size:.78rem;color:#526174}.pill{background:#eaf2fb;color:#174a8b;border-radius:999px;padding:4px 9px;font-weight:800}.card h2{font-size:1.13rem;color:var(--navy);line-height:1.4;margin:12px 0 7px}.card p{color:#526174;margin:0 0 12px}.dates{font-size:.84rem;color:#526174;margin-top:auto;padding:10px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions a{display:inline-block;text-decoration:none;font-weight:800;border-radius:10px;padding:9px 12px;font-size:.86rem}.official{background:#edf4fb;color:#174a8b}.apply{background:var(--green);color:#fff}
+.empty{background:#fff;border:1px dashed #cbd5e1;border-radius:15px;padding:30px;text-align:center;color:#526174}
+footer{background:var(--navy);color:#d7e5f2;padding:22px 0;margin-top:40px}footer a{color:#fff}
+@media(max-width:620px){.tools{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+</style></head>
+<body><header><div class="wrap"><div class="brand"><strong>શ્રી રાધે કૃષ્ણ ડિજિટલ સર્વિસ</strong><a href="/">મુખ્ય વેબસાઇટ ←</a></div><h1>સરકારી યોજના અને ભરતી અપડેટ્સ</h1><p>કેન્દ્ર સરકાર • ગુજરાત સરકાર • ભરતી • સ્કોલરશિપ • નાગરિક સેવાઓ</p></div></header>
+<main class="wrap"><div class="notice"><strong>માહિતી ચકાસણી:</strong> અહીં માત્ર Admin દ્વારા ચકાસીને મંજૂર કરેલી માહિતી પ્રકાશિત થાય છે. અરજી કરતા પહેલાં અધિકૃત જાહેરાત અને પાત્રતા ફરી તપાસો. કોઈપણ માહિતી સરકારી મંજૂરી કે લાભની ગેરંટી નથી.</div>
+<div class="tools"><input id="search" type="search" placeholder="યોજના, ભરતી અથવા સેવા શોધો…"><select id="sort"><option value="new">નવી માહિતી પહેલાં</option><option value="deadline">છેલ્લી તારીખ નજીક પહેલાં</option></select></div>
+<div class="filters" id="filters"></div><div id="status" class="empty">ચકાસેલી માહિતી લોડ થઈ રહી છે…</div><div id="cards" class="cards"></div>
+</main><footer><div class="wrap">Shree Radhe Krishna Digital Service · <a href="https://srkdigital.online/">srkdigital.online</a> · માહિતીનો અધિકૃત સ્ત્રોત દરેક અપડેટ સાથે આપેલો છે.</div></footer>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const sb=createClient('https://ajdomjtvrwtunuzvetir.supabase.co','sb_publishable_ZwmSeCNtHoGjI0Y8MFEloQ_RZz-5a-y');
+const labels={all:'બધા',scheme:'યોજનાઓ',recruitment:'ભરતી',identity:'આધાર / PAN / પાસપોર્ટ',certificate:'સર્ટિફિકેટ',farmer:'ખેડૂત',scholarship:'સ્કોલરશિપ',health:'આરોગ્ય',pension:'પેન્શન',business:'વ્યવસાય',notice:'જાહેરાત'};
+let rows=[],category='all';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function date(v){if(!v)return 'જાહેર નથી';return new Intl.DateTimeFormat('gu-IN',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(v));}
+function render(){
+ const q=$('search').value.trim().toLocaleLowerCase('gu');
+ let list=rows.filter(x=>(category==='all'||x.category===category)&&[x.title,x.summary,x.content,x.source_name].join(' ').toLocaleLowerCase('gu').includes(q));
+ if($('sort').value==='deadline')list.sort((a,b)=>(a.application_end||'9999').localeCompare(b.application_end||'9999'));
+ else list.sort((a,b)=>new Date(b.published_at)-new Date(a.published_at));
+ $('cards').innerHTML=list.map(x=>'<article class="card"><div class="meta"><span class="pill">'+esc(labels[x.category]||'અપડેટ')+'</span><span>ચકાસેલ: '+date(x.verified_at)+'</span></div><h2>'+esc(x.title)+'</h2><p>'+esc(x.summary||x.content||'વધુ માહિતી માટે અધિકૃત જાહેરાત જુઓ.')+'</p><div class="dates">અરજી શરૂ: '+date(x.application_start)+'<br>છેલ્લી તારીખ: <strong>'+date(x.application_end)+'</strong><br>સ્ત્રોત: '+esc(x.source_name)+'</div><div class="actions"><a class="official" href="'+esc(x.source_url)+'" target="_blank" rel="noopener noreferrer">અધિકૃત સ્ત્રોત ↗</a>'+(x.application_url?'<a class="apply" href="'+esc(x.application_url)+'" target="_blank" rel="noopener noreferrer">અરજી કરો ↗</a>':'')+'</div></article>').join('');
+ $('status').style.display=list.length?'none':'block';$('status').textContent='હાલમાં આ કેટેગરીમાં કોઈ ચકાસેલી માહિતી ઉપલબ્ધ નથી.';
+}
+function buildFilters(){
+ $('filters').innerHTML=Object.entries(labels).map(([k,v])=>'<button type="button" data-cat="'+k+'" class="'+(k===category?'active':'')+'">'+v+'</button>').join('');
+ $('filters').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.cat;buildFilters();render();}));
+}
+async function load(){
+ const{data,error}=await sb.from('government_updates').select('id,title,summary,content,category,source_name,source_url,application_url,application_start,application_end,verified_at,published_at').eq('status','approved').not('published_at','is',null).order('published_at',{ascending:false}).limit(150);
+ if(error){$('status').textContent='માહિતી લોડ થઈ શકી નથી. થોડા સમય પછી ફરી પ્રયાસ કરો.';return;}
+ rows=data||[];render();
+}
+$('search').addEventListener('input',render);$('sort').addEventListener('change',render);buildFilters();load();
+</script></body></html>
